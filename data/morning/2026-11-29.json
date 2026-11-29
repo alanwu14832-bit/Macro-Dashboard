@@ -1,0 +1,136 @@
+{
+ "date": "2026-11-29",
+ "written_at": "2026-11-29T11:18:42+08:00",
+ "model": "claude-opus-5-5",
+ "title": "美股寫一年多來最佳週 12月升息定價續撐",
+ "lede": "感恩節後的半日盤，美股在晶片與AI股帶動下大漲，標普500寫下2025年4月以來最好的一週；台股選前量縮，靠台積電尾盤翻紅。聯準會12月升息仍是主軸，本站判定維持「過熱、通膨優先」，與上一份相同。",
+ "stories": [
+  {
+   "headline": "美股黑色星期五半日盤大漲，標普寫一年多來最佳單週",
+   "paragraphs": [
+    "美東11月27日（週五）感恩節後的縮短交易時段在下午1點收盤。美聯社報導，標普500漲114.71點、約1.6%，收7,297.49點；道瓊漲591.99點至50,774.94點，那斯達克漲543.70點、約2.3%，收24,129.50點。標普單週漲5.6%，是2025年4月以來最強的一週。",
+    "美聯社指出，科技股再度領漲，但漲勢擴散，約五分之四的個股收高，博通漲3.8%、微軟漲0.6%；這和前一週標普跌到距歷史高點逾一成的走勢形成明顯反轉。Yahoo財經刊出的盤後整理則把這週的反彈歸因於AI股回神。"
+   ],
+   "sources": [
+    {
+     "title": "Stocks jump to close out an erratic week that was also Wall Street's best in more than a year",
+     "outlet": "美聯社（Spectrum News 轉載）",
+     "url": "https://spectrumlocalnews.com/us/snplus/business/2026/11/27/stocks-rally-wall-street-best-week-in-over-a-year"
+    },
+    {
+     "title": "Stock Market Today, Nov. 27: S&P 500 Posts Best Week in 19 Months as AI Stocks Rebound",
+     "outlet": "Yahoo財經",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-nov-27-215016732.html"
+    }
+   ]
+  },
+  {
+   "headline": "台股選前最後交易日量縮，台積電尾盤拉抬收漲156點",
+   "paragraphs": [
+    "11月27日是九合一選舉前最後一個交易日。台股以39,308.08點作收，漲156.27點；台積電漲35元收2,180元，以當日最高價作收，鴻海收219元。",
+    "經濟日報報導，美股感恩節休市加上選前觀望，成交值縮到新台幣6,660.69億元，盤中漲逾300點後在年線附近受壓。鉅亨網指出，指數尾盤拉了約197點才翻紅，ASIC、PCB與光通訊股轉弱，創意、金像電、聯亞跌幅較大；低軌衛星概念股則有多檔漲停。"
+   ],
+   "sources": [
+    {
+     "title": "台積電拉尾盤 台股選前量縮收漲156點",
+     "outlet": "經濟日報",
+     "url": "https://money.udn.com/money/story/5607/9905817"
+    },
+    {
+     "title": "〈台股盤後〉尾盤強拉197點由黑翻紅 收漲156點守3萬9 PCB、光通訊股走弱",
+     "outlet": "鉅亨網",
+     "url": "https://news.cnyes.com/news/id/6673677"
+    },
+    {
+     "title": "選前最後交易日！台股收盤上漲156點 台積電漲35元收在2180元",
+     "outlet": "NOWnews",
+     "url": "https://www.nownews.com/news/6896042"
+    }
+   ]
+  },
+  {
+   "headline": "台積電ADR漲3.21%，換算價高於台股收盤",
+   "paragraphs": [
+    "中央社報導，台積電ADR在11月27日收353.34美元，漲11.00美元、漲幅3.21%。以當天新台幣收盤匯率32.935元換算，每股相當於台股2,327.45元。",
+    "這個換算價明顯高於台積電當天在台股的收盤價2,180元。由於台股27日收盤時美股仍在休市，週五美國半導體股的反彈要等週一開盤才會反映到台股。"
+   ],
+   "sources": [
+    {
+     "title": "台積電ADR27日上漲11.00美元漲幅3.21%折台股2327.45元",
+     "outlet": "中央社（Yahoo股市轉載）",
+     "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BBadr27%E6%97%A5%E4%B8%8A%E6%BC%B211-00%E7%BE%8E%E5%85%83%E6%BC%B2%E5%B9%853-21-%E6%8A%98%E5%8F%B0%E8%82%A12327-45%E5%85%83-224108785.html"
+    }
+   ]
+  },
+  {
+   "headline": "核心PCE升到3.3%，12月升息幾乎底定",
+   "paragraphs": [
+    "美國10月核心PCE年增率從3.1%升到3.3%，月增0.3%。美國抵押貸款產業媒體MPA報導，這份數據讓聯準會12月再升息幾乎成定局；聯準會9月16日已把利率區間升到3.75%–4%，是2023年以來首度升息，10月則按兵不動。",
+    "CNBC報導，聯準會官員已表示需要進一步升息來壓抑通膨；理事華勒11月18日受訪時說，可能需要一次升息半個百分點。CNBC也指出，升息會推高消費者的借貸成本，但房貸利率不一定跟著上升，要看公債殖利率怎麼反應。"
+   ],
+   "sources": [
+    {
+     "title": "December Fed rate hike looks locked in after inflation climbs",
+     "outlet": "MPA",
+     "url": "https://www.mpamag.com/us/mortgage-industry/industry-trends/december-fed-rate-hike-looks-locked-in-after-inflation-climbs/598790"
+    },
+    {
+     "title": "The Fed is likely to raise rates in December. What it means for your holiday spending",
+     "outlet": "CNBC",
+     "url": "https://www.cnbc.com/2026/11/25/fed-december-rate-hike-consumer-impact.html"
+    }
+   ]
+  }
+ ],
+ "sections": {
+  "us": {
+   "heading": "最近一個交易日的美國市場（11/27 週五）",
+   "paragraphs": [
+    "11月28日美股休市，最近一次收盤是11月27日（週五）。那斯達克收24,129.50點、道瓊收50,774.94點；近一月那斯達克仍跌9.1%、道瓊跌3.2%，分別距一年高點12.6%與6.6%。VIX 26.80，已連續5個交易日在25以上；風險胃納指標11.9，落在恐慌區。",
+    "10年期公債殖利率4.85%，近一月下降0.15個百分點；30年期5.24%，10年減2年利差0.24個百分點，曲線呈熊平坦化。10年實質利率2.73%。廣體美元指數123.60（11月20日），近一月漲1.9%。",
+    "商品方面，WTI原油82.24美元，近一月跌21.9%；布蘭特91.80美元，近一月跌28.3%。黃金4,144.55美元，近一月跌9.3%。銅14,473.06美元，位在十年百分位100。"
+   ]
+  },
+  "markets": {
+   "heading": "台股美股",
+   "paragraphs": [
+    "台股11月27日收39,308.08點，漲156.27點；櫃買指數收285.77點，跌4.07點、跌1.4%。權值股方面，台積電收2,180元、漲35元，鴻海收219元、漲2.50元，台達電收1,125元、漲5元；聯發科收3,680元、跌25元，廣達收278元、跌3元。",
+    "美股權值股11月27日全面收高：亞馬遜收254.12美元、漲4.0%，Meta收628.96美元、漲3.1%，輝達收150.49美元、漲0.8%，蘋果收358.54美元、漲0.8%，Alphabet漲0.7%，微軟收492.85美元、漲0.6%。"
+   ]
+  },
+  "watch": {
+   "heading": "今天要看什麼",
+   "paragraphs": [
+    "今天美國與台灣都沒有重大數據或政策決議公布。",
+    "接下來的重點是12/9的FOMC。期貨定價（聯邦基金利率期貨）顯示升息機率65%、不變35%、降息0%，到2027/7累計升息36 bp（約1.4碼）。目前有效聯邦資金利率（EFFR）3.88%。",
+    "下一次通膨數據的模型預估（克里夫蘭聯準銀行 Inflation Nowcasting，11月27日估計）：CPI年增3.79%、核心CPI年增2.87%、核心PCE年增3.38%。模型預估（亞特蘭大聯準銀行 GDPNow）第4季年化季增2.9%。台灣央行下次理監事會在2026-12-17。"
+   ]
+  },
+  "verdict": {
+   "heading": "本站判定",
+   "paragraphs": [
+    "本站判定與上一份存檔相同，沒有變。九宮格仍在「過熱」（就業強×通膨高），政策重心通膨優先，政策傾向偏升息（score 6）；訊號共9條，偏升息4、偏降息2、中性3，沒有新增或消失的訊號。",
+    "關鍵讀數全部持平：核心PCE 3.26%、核心CPI 2.56%、核心服務除住房3.23%、失業率4.10%、10年期4.85%、衰退風險刻度51.47。台灣的景氣紅燈與外銷訂單動向指數49.0兩條規則仍在，不帶升降息方向。"
+   ]
+  }
+ },
+ "session": {
+  "us_date": "2026-11-27",
+  "overnight": false
+ },
+ "checks": {
+  "numbers": 96,
+  "sources": 8,
+  "searches": 4
+ },
+ "usage": {
+  "requests": 1,
+  "input_tokens": 12,
+  "output_tokens": 6559,
+  "cache_creation_input_tokens": 30453,
+  "cache_read_input_tokens": 70697,
+  "web_search_requests": 4,
+  "attempts": 1,
+  "cost_usd": 0.3376
+ }
+}
