@@ -1,0 +1,120 @@
+{
+ "date": "2026-11-30",
+ "written_at": "2026-11-30T11:44:09+08:00",
+ "model": "claude-opus-5-5",
+ "title": "選後首日台股重返4萬點",
+ "lede": "九合一選後第一個交易日，台股跟著美股科技股反彈重回 4 萬點之上。美股 11 月 27 日收完一年多來最好的一週；OPEC+ 沒有定下 2027 年產量目標。本站判定與上一份存檔相同，仍是過熱、偏升息。",
+ "stories": [
+  {
+   "headline": "九合一選後首個交易日，台股跳空大漲重返4萬點",
+   "paragraphs": [
+    "台股 30 日開盤就跳空上漲。中央社報導，加權指數開在 39,904.07 點；聯合報報導指數盤中最高到 40,692.56 點，一度大漲 1,384.48 點，收復 4 萬點，台積電領軍權值股上漲。",
+    "新頭殼報導，選舉不確定性消散，加上美股科技股回溫，買盤回籠。聯合報把動能歸給上週五費城半導體指數大漲 4.69%、台積電 ADR 漲 3.21%。"
+   ],
+   "sources": [
+    {
+     "title": "台股選後大漲逾千點重返4萬點 法人點名這族群可以買",
+     "outlet": "聯合報",
+     "url": "https://udn.com/news/story/7251/9910318"
+    },
+    {
+     "title": "台股重返4萬點！主動式ETF掀反彈潮 感恩節後行情怎麼走？",
+     "outlet": "新頭殼",
+     "url": "https://newtalk.tw/news/view/2026-11-30/1074560"
+    },
+    {
+     "title": "【台股開盤】漲595.99點",
+     "outlet": "中央社",
+     "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%96%8B%E7%9B%A4-%E6%BC%B2595-99%E9%BB%9E-010244368.html"
+    }
+   ]
+  },
+  {
+   "headline": "AI股反彈，美股收完一年多來最好的一週",
+   "paragraphs": [
+    "美國感恩節後的 11 月 27 日只交易半天。美聯社報導，標普 500 漲 1.6%、收 7,297.49 點，道瓊漲 1.2%，那斯達克漲 2.3%；標普整週漲 5.6%，是 2025 年 4 月以來最大週漲幅。",
+    "報導指出，科技龍頭股前幾天走勢反覆，週五買盤回到科技股。The Motley Fool 形容，AI 股反彈扭轉了先前的輪動與賣壓。"
+   ],
+   "sources": [
+    {
+     "title": "Stocks jump to end an erratic week that was Wall Street's best in over a year",
+     "outlet": "美聯社（Spectrum News 轉載）",
+     "url": "https://spectrumlocalnews.com/us/snplus/business/2026/11/27/stocks-rally-wall-street-best-week-in-over-a-year"
+    },
+    {
+     "title": "Stock Market Today, Nov. 27: S&P 500 Posts Best Week in 19 Months as AI Stocks Rebound",
+     "outlet": "The Motley Fool",
+     "url": "https://www.fool.com/coverage/stock-market-today/2026/11/27/stock-market-today-nov-27-s-and-p-500-posts-best-week-in-19-months-as-ai-stocks-rebound/"
+    }
+   ]
+  },
+  {
+   "headline": "OPEC+週日開會，沒有定下2027年產量目標",
+   "paragraphs": [
+    "OPEC+ 在 11 月 29 日開會。Benzinga 引述與會代表說法，產量配額維持不變；FX Leaders 報導，會議沒有設定 2027 年產量目標。",
+    "Benzinga 引述 CNBC，投資人押注中東出口恢復會讓市場供過於求，油價 11 月大跌；布蘭特上週反彈約 3%，週五結算 95.44 美元。FX Leaders 指出，政策收緊與美元走強壓抑需求，OPEC+ 未給產量承諾則讓供給面更不確定。"
+   ],
+   "sources": [
+    {
+     "title": "OPEC+ Warns On Attacks, Shipping Costs As Delegates Say Output Quotas Stay Flat",
+     "outlet": "Benzinga",
+     "url": "https://www.benzinga.com/markets/commodities/26/11/63690494/opec-warns-on-attacks-shipping-costs-as-delegates-say-output-quotas-stay-flat"
+    },
+    {
+     "title": "WTI and Brent Crude Oil Prices Extend as OPEC+ Delays 2027 Production Targets",
+     "outlet": "FX Leaders",
+     "url": "https://www.fxleaders.com/news/2026/11/29/wti-and-brent-crude-oil-prices-extend-as-opec-delays-2027-production-targets/"
+    }
+   ]
+  }
+ ],
+ "sections": {
+  "us": {
+   "heading": "最近一個交易日的美國市場（11/27 週五）",
+   "paragraphs": [
+    "美國 11 月 29 日休市，最近一次收盤是 11 月 27 日：道瓊收 50,775 點，那斯達克收 24,130 點。VIX 26.80，已連 5 個交易日在 25 以上。",
+    "10 年期殖利率 4.85%，近一月下降 0.15 個百分點；10 年實質利率 2.73%，10 減 2 利差 0.24 個百分點。廣體美元指數 123.60（11 月 20 日）。黃金每盎司 4,144.55 美元，近一月跌 9.3%。"
+   ]
+  },
+  "markets": {
+   "heading": "台股美股",
+   "paragraphs": [
+    "台股 30 日盤中（台北 11:42）加權指數 40,946.90 點，漲 4.2%；櫃買指數漲 5.9%。台積電 2,265 元，漲 3.9%；聯發科漲 7.9%，台達電漲 4.4%，鴻海漲 2.1%，廣達跌 0.4%。",
+    "美股權值股 11 月 27 日全數收紅：亞馬遜漲 4.0%，Meta 漲 3.1%，輝達、蘋果各漲 0.8%，微軟漲 0.6%。"
+   ]
+  },
+  "watch": {
+   "heading": "今天要看什麼",
+   "paragraphs": [
+    "今天美台都沒有重大數據或政策決議。12/9 聯準會會議，期貨定價升息機率 65%、不變 35%；到 2027/7 累計升息 36 bp。",
+    "模型預估（克里夫蘭聯準銀行 Inflation Nowcasting）下一次 CPI 年增 3.79%、核心 PCE 年增 3.38%；模型預估（亞特蘭大聯準銀行 GDPNow）Q4 年化季增 2.9%。台灣央行理監事會在 2026-12-17。"
+   ]
+  },
+  "verdict": {
+   "heading": "本站判定",
+   "paragraphs": [
+    "判定與上一份存檔（11 月 29 日）相同：九宮格「過熱」（就業 強 × 通膨 高），通膨優先，偏升息（score 6）。訊號 9 條，偏升息 4、偏降息 2、中性 3，沒有增減。",
+    "關鍵讀數不變：核心 PCE 3.26%、核心 CPI 2.56%、失業率 4.10%、10 年期 4.85%。台灣兩條規則不帶升降息方向，燈號是國發會的。"
+   ]
+  }
+ },
+ "session": {
+  "us_date": "2026-11-27",
+  "overnight": false
+ },
+ "checks": {
+  "numbers": 63,
+  "sources": 7,
+  "searches": 4
+ },
+ "usage": {
+  "requests": 1,
+  "input_tokens": 18,
+  "output_tokens": 11241,
+  "cache_creation_input_tokens": 34236,
+  "cache_read_input_tokens": 149835,
+  "web_search_requests": 4,
+  "attempts": 1,
+  "cost_usd": 0.466
+ }
+}
