@@ -1,0 +1,149 @@
+{
+ "date": "2026-12-04",
+ "written_at": "2026-12-04T06:10:05+08:00",
+ "model": "claude-opus-5-5",
+ "title": "今晚非農登場 Fed下週升息會議在即",
+ "lede": "今晚美國公布 11 月非農與失業率，是聯準會 12 月 9 日會議前的重要數據。週四美股漲跌互見、比特幣重挫；台股前一天大漲 791 點站上 4 萬 2 千點。本站判定沒有變，仍是「過熱」。",
+ "stories": [
+  {
+   "headline": "美股週四漲跌互見，比特幣重挫、黃仁勳赴國會",
+   "paragraphs": [
+    "Investrade 收盤回顧顯示，美東時間 12 月 3 日標普 500 小漲 0.06% 至 7,405 點，那斯達克漲 0.34%，道瓊跌 0.20%；比特幣重挫、貴金屬大漲、銀行股走低。",
+    "24/7 Wall St. 報導，輝達執行長黃仁勳當天赴國會接受質詢。Motley Fool 報導，美國國安局的資安警告帶動量子運算股，D-Wave 大漲約 13%。"
+   ],
+   "sources": [
+    {
+     "title": "Market Review: December 03, 2026 - Investrade",
+     "outlet": "Investrade",
+     "url": "https://investrade.com/market-review-december-03-2026/"
+    },
+    {
+     "title": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus in Morning Trading",
+     "outlet": "24/7 Wall St.",
+     "url": "https://247wallst.com/investing/2026/12/03/stock-market-today-dow-sp-500-and-nasdaq-in-focus-in-morning-trading/"
+    },
+    {
+     "title": "Stock Market Today, Dec. 3: D-Wave Quantum Jumps 13% After NSA Cybersecurity Warning Lifts Quantum Stocks",
+     "outlet": "Motley Fool",
+     "url": "https://www.fool.com/coverage/stock-market-today/2026/12/03/stock-market-today-dec-3-d-wave-quantum-jumps-13-after-nsa-cybersecurity-warning-lifts-quantum-stocks/"
+    }
+   ]
+  },
+  {
+   "headline": "台股 V 轉大漲 791 點，站上 4 萬 2 千點",
+   "paragraphs": [
+    "中央社報導，台股 12 月 3 日開低走高，終場漲 791.08 點，收 42,043.09 點，漲幅 1.92%，成交 7,592.34 億元。櫃買指數漲 4.5%，電子類股漲 5.46%。",
+    "Yahoo 新聞報導，三大法人合計買超 526.47 億元，台達電漲停。"
+   ],
+   "sources": [
+    {
+     "title": "台股漲791.08點",
+     "outlet": "中央社",
+     "url": "https://www.cna.com.tw/news/afe/202612030140.aspx"
+    },
+    {
+     "title": "12月台股期指漲882點",
+     "outlet": "中央社",
+     "url": "https://www.cna.com.tw/news/afe/202612030143.aspx"
+    },
+    {
+     "title": "12月台股期指漲882點",
+     "outlet": "Yahoo 新聞",
+     "url": "https://tw.news.yahoo.com/12%E6%9C%88%E5%8F%B0%E8%82%A1%E6%9C%9F%E6%8C%87%E6%BC%B2882%E9%BB%9E-060222468.html"
+    }
+   ]
+  },
+  {
+   "headline": "Fed 下週開會，華勒稱升息 2 碼「可能有必要」",
+   "paragraphs": [
+    "Chase 的會前整理指出，聯準會理事華勒表示 12 月升息 2 碼可能有必要，紐約聯準銀行總裁威廉斯等人則傾向漸進。",
+    "荷蘭銀行會前報告指出，10 月會議後發言的官員全都偏鷹，12 月爭論在幅度與訊號而非方向。"
+   ],
+   "sources": [
+    {
+     "title": "Will the Fed 'Shock People' With a 50-Basis-Point Hike at Its December 2026 Meeting?",
+     "outlet": "Chase",
+     "url": "https://www.chase.com/personal/investments/learning-and-insights/article/will-the-federal-reserve-hike-rates-at-december-2026-fomc-meeting"
+    },
+    {
+     "title": "FOMC Preview - December's hike should be the last",
+     "outlet": "ABN AMRO",
+     "url": "https://www.abnamro.com/research/en/our-research/fomc-preview-decembers-hike-should-be-the-last"
+    }
+   ]
+  },
+  {
+   "headline": "11 月非農今晚公布，ADP 與裁員數據先行",
+   "paragraphs": [
+    "CNBC 報導，勞工統計局將於美東時間週五 8 點半公布 11 月就業報告，10 月非農新增 16.5 萬人。",
+    "Kiplinger 報導 11 月 ADP 民間就業增加 7.6 萬人；Newsquawk 引述 Challenger 數據，11 月宣布裁員 75,321 人，比 10 月增加 71%。"
+   ],
+   "sources": [
+    {
+     "title": "The November 2026 jobs report will be released Friday. Here's what to expect",
+     "outlet": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/03/jobs-report-november-2026-expectation.html"
+    },
+    {
+     "title": "November Jobs Report Preview: Key Insights From Experts",
+     "outlet": "Kiplinger",
+     "url": "https://www.kiplinger.com/investing/economy/jobs-report-november-2026-what-to-expect"
+    },
+    {
+     "title": "PREVIEW: US November 2026 jobs data is due on 4th December at 13:30GMT/08:30EST",
+     "outlet": "Newsquawk",
+     "url": "https://www.newsquawk.com/headlines/preview-us-november-2026-jobs-data-is-due-on-4th-december-at-1330gmt0830est"
+    }
+   ]
+  }
+ ],
+ "sections": {
+  "us": {
+   "heading": "昨夜美國市場",
+   "paragraphs": [
+    "FRED 最新收盤：標普 500 為 7,401 點，近一月跌 1.9%；那斯達克 24,689 點，距一年高點 -10.5%；道瓊 51,257 點。VIX 18.38，風險胃納 23.3，屬「恐慌」。",
+    "10 年期殖利率 5.07%，較上一份的 5.06% 上升；10 減 2 利差 0.21 個百分點，曲線熊平坦化。WTI 原油 86.72 美元，近一月跌 19.4%；黃金 4,144.55 美元，近一月跌 9.3%。"
+   ]
+  },
+  "markets": {
+   "heading": "台股美股",
+   "paragraphs": [
+    "台股加權指數 12 月 3 日收 42,043 點，漲 1.9%；台積電漲 0.2% 收 2,315 元；台達電漲 9.8%；聯發科、鴻海均漲 1.8%；中華電跌 0.9%。",
+    "美股權值股昨夜多收低：Meta 跌 2.9%，微軟跌 2.0%，蘋果跌 1.2%，輝達跌 0.8%，Alphabet 持平。"
+   ]
+  },
+  "watch": {
+   "heading": "今天要看什麼",
+   "paragraphs": [
+    "今晚台北 21:30 公布美國非農與失業率；前一期非農 165 千人，失業率 4.10%。",
+    "聯準會 12/9 會議，期貨定價升息機率 59%、不變 41%；到 2027/7 累計升息 35 bp。模型預估（克里夫蘭聯準銀行 Inflation Nowcasting）CPI 年增 3.73%、核心 CPI 年增 2.87%；模型預估（亞特蘭大聯準銀行 GDPNow）第 4 季年化季增 3.1%。台灣央行理監事會在 12/17。"
+   ]
+  },
+  "verdict": {
+   "heading": "本站判定",
+   "paragraphs": [
+    "本站判定與上一份相同：九宮格「過熱」（就業強 × 通膨高），通膨優先，偏升息（score 10）。訊號 9 條，偏升息 5、偏降息 1、中性 3，沒有增減。",
+    "關鍵讀數只有長端變動：10 年期 5.07%（原 5.06）、10 年實質 2.91%（原 2.88）、10 減 2 為 0.21 pp（原 0.22）。"
+   ]
+  }
+ },
+ "session": {
+  "us_date": "2026-12-03",
+  "overnight": true
+ },
+ "checks": {
+  "numbers": 60,
+  "sources": 11,
+  "searches": 4
+ },
+ "usage": {
+  "requests": 1,
+  "input_tokens": 26,
+  "output_tokens": 15601,
+  "cache_creation_input_tokens": 41891,
+  "cache_read_input_tokens": 302603,
+  "web_search_requests": 4,
+  "attempts": 1,
+  "cost_usd": 0.6221
+ }
+}
