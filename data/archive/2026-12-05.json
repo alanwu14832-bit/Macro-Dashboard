@@ -1,6 +1,6 @@
 {
  "date": "2026-12-05",
- "generated_at": "2026-12-05T04:02:46+08:00",
+ "generated_at": "2026-12-05T07:34:06+08:00",
  "signals": [
   {
    "key": "core_pce_above_target",
@@ -31,7 +31,7 @@
    "headline": "實質利率高於實質成長，債務比會自動累積",
    "direction": "hawkish",
    "severity": "medium",
-   "evidence": "r−g 為 +0.6 個百分點，債務佔 GDP 121%",
+   "evidence": "r−g 為 +0.7 個百分點，債務佔 GDP 121%",
    "module": "債務"
   },
   {
@@ -63,7 +63,7 @@
    "headline": "10年實質利率處於限制性水準",
    "direction": "dovish",
    "severity": "medium",
-   "evidence": "10年實質利率 2.91%",
+   "evidence": "10年實質利率 2.95%",
    "module": "利率"
   },
   {
@@ -122,11 +122,11 @@
   "core_cpi": 2.5643583511686607,
   "core_pce": 3.26111744583808,
   "supercore": 3.2293721989494317,
-  "ten_year": 5.07,
-  "real_ten_year": 2.91,
+  "ten_year": 5.08,
+  "real_ten_year": 2.95,
   "policy_upper": 4.0,
-  "curve_10_2": 0.20999999999999996,
-  "recession_gauge": 51.8876550250229,
+  "curve_10_2": 0.21999999999999975,
+  "recession_gauge": 52.36968106086793,
   "composite_labor": -0.9804357932018055
  },
  "readings_tw": {
@@ -143,6 +143,6 @@
  "as_of": {
   "labor": "2026-11-01",
   "inflation": "2026-10-01",
-  "rates": "2026-12-02"
+  "rates": "2026-12-03"
  }
 }
