@@ -6,13 +6,13 @@
   "limit_down": 86.8,
   "limit_up": 106.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "元大台灣50",
   "open": null,
   "previous_close": 96.4,
   "price": 96.4,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "0056": {
@@ -22,13 +22,13 @@
   "limit_down": 43.4,
   "limit_up": 53.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "元大高股息",
   "open": null,
   "previous_close": 48.22,
   "price": 48.22,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "006208": {
@@ -38,13 +38,13 @@
   "limit_down": 195.6,
   "limit_up": 239.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "富邦台50",
   "open": null,
   "previous_close": 217.3,
   "price": 217.3,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "00878": {
@@ -54,13 +54,13 @@
   "limit_down": 26.34,
   "limit_up": 32.18,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "國泰永續高股息",
   "open": null,
   "previous_close": 29.26,
   "price": 29.26,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "009816": {
@@ -70,13 +70,13 @@
   "limit_down": 12.74,
   "limit_up": 15.56,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "凱基台灣TOP50",
   "open": null,
   "previous_close": 14.15,
   "price": 14.15,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "1301": {
@@ -86,13 +86,13 @@
   "limit_down": 55.3,
   "limit_up": 67.5,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "台塑",
   "open": null,
   "previous_close": 61.4,
   "price": 61.4,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "1303": {
@@ -102,13 +102,13 @@
   "limit_down": 237.0,
   "limit_up": 289.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "南亞",
   "open": null,
   "previous_close": 263.0,
   "price": 263.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "1326": {
@@ -118,13 +118,13 @@
   "limit_down": 57.9,
   "limit_up": 70.7,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "台化",
   "open": null,
   "previous_close": 64.3,
   "price": 64.3,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "1503": {
@@ -134,13 +134,13 @@
   "limit_down": 148.5,
   "limit_up": 181.5,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "士電",
   "open": null,
   "previous_close": 165.0,
   "price": 165.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "1513": {
@@ -150,13 +150,13 @@
   "limit_down": 125.5,
   "limit_up": 152.5,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "中興電",
   "open": null,
   "previous_close": 139.0,
   "price": 139.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "1519": {
@@ -166,13 +166,13 @@
   "limit_down": 495.0,
   "limit_up": 605.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "華城",
   "open": null,
   "previous_close": 550.0,
   "price": 550.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "1560": {
@@ -182,13 +182,13 @@
   "limit_down": 666.0,
   "limit_up": 812.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "中砂",
   "open": null,
   "previous_close": 739.0,
   "price": 739.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2002": {
@@ -198,13 +198,13 @@
   "limit_down": 15.7,
   "limit_up": 19.1,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "中鋼",
   "open": null,
   "previous_close": 17.4,
   "price": 17.4,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2027": {
@@ -214,13 +214,13 @@
   "limit_down": 41.75,
   "limit_up": 50.9,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "大成鋼",
   "open": null,
   "previous_close": 46.35,
   "price": 46.35,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2059": {
@@ -230,13 +230,13 @@
   "limit_down": 6490.0,
   "limit_up": 7930.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "川湖",
   "open": null,
   "previous_close": 7210.0,
   "price": 7210.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2301": {
@@ -246,13 +246,13 @@
   "limit_down": 196.5,
   "limit_up": 239.5,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "光寶科",
   "open": null,
   "previous_close": 218.0,
   "price": 218.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2303": {
@@ -262,13 +262,13 @@
   "limit_down": 82.4,
   "limit_up": 100.5,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "聯電",
   "open": null,
   "previous_close": 91.5,
   "price": 91.5,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2308": {
@@ -278,13 +278,13 @@
   "limit_down": 1080.0,
   "limit_up": 1320.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "台達電",
   "open": null,
   "previous_close": 1200.0,
   "price": 1200.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2317": {
@@ -294,13 +294,13 @@
   "limit_down": 201.0,
   "limit_up": 245.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "鴻海",
   "open": null,
   "previous_close": 223.0,
   "price": 223.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2330": {
@@ -310,13 +310,13 @@
   "limit_down": 2035.0,
   "limit_up": 2485.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "台積電",
   "open": null,
   "previous_close": 2260.0,
   "price": 2260.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2344": {
@@ -326,13 +326,13 @@
   "limit_down": 106.5,
   "limit_up": 129.5,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "華邦電",
   "open": null,
   "previous_close": 118.0,
   "price": 118.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2345": {
@@ -342,13 +342,13 @@
   "limit_down": 1410.0,
   "limit_up": 1720.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "智邦",
   "open": null,
   "previous_close": 1565.0,
   "price": 1565.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2356": {
@@ -358,13 +358,13 @@
   "limit_down": 37.7,
   "limit_up": 46.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "英業達",
   "open": null,
   "previous_close": 41.85,
   "price": 41.85,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2357": {
@@ -374,13 +374,13 @@
   "limit_down": 719.0,
   "limit_up": 877.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "華碩",
   "open": null,
   "previous_close": 798.0,
   "price": 798.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2360": {
@@ -390,13 +390,13 @@
   "limit_down": 1160.0,
   "limit_up": 1410.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "致茂",
   "open": null,
   "previous_close": 1285.0,
   "price": 1285.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2368": {
@@ -406,13 +406,13 @@
   "limit_down": 782.0,
   "limit_up": 954.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "金像電",
   "open": null,
   "previous_close": 868.0,
   "price": 868.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2376": {
@@ -422,13 +422,13 @@
   "limit_down": 233.0,
   "limit_up": 284.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "技嘉",
   "open": null,
   "previous_close": 258.5,
   "price": 258.5,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2379": {
@@ -438,13 +438,13 @@
   "limit_down": 627.0,
   "limit_up": 765.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "瑞昱",
   "open": null,
   "previous_close": 696.0,
   "price": 696.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2382": {
@@ -454,13 +454,13 @@
   "limit_down": 243.0,
   "limit_up": 297.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "廣達",
   "open": null,
   "previous_close": 270.0,
   "price": 270.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2383": {
@@ -470,13 +470,13 @@
   "limit_down": 4025.0,
   "limit_up": 4915.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "台光電",
   "open": null,
   "previous_close": 4470.0,
   "price": 4470.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2408": {
@@ -486,13 +486,13 @@
   "limit_down": 323.0,
   "limit_up": 394.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "南亞科",
   "open": null,
   "previous_close": 358.5,
   "price": 358.5,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2409": {
@@ -502,13 +502,13 @@
   "limit_down": 23.4,
   "limit_up": 28.6,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "友達",
   "open": null,
   "previous_close": 26.0,
   "price": 26.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2412": {
@@ -518,13 +518,13 @@
   "limit_down": 145.0,
   "limit_up": 177.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "中華電",
   "open": null,
   "previous_close": 161.0,
   "price": 161.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2421": {
@@ -534,13 +534,13 @@
   "limit_down": 112.5,
   "limit_up": 136.5,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "建準",
   "open": null,
   "previous_close": 124.5,
   "price": 124.5,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2449": {
@@ -550,13 +550,13 @@
   "limit_down": 181.0,
   "limit_up": 221.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "京元電子",
   "open": null,
   "previous_close": 201.0,
   "price": 201.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2451": {
@@ -566,13 +566,13 @@
   "limit_down": 217.5,
   "limit_up": 265.5,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "創見",
   "open": null,
   "previous_close": 241.5,
   "price": 241.5,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2454": {
@@ -582,13 +582,13 @@
   "limit_down": 3465.0,
   "limit_up": 4235.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "聯發科",
   "open": null,
   "previous_close": 3850.0,
   "price": 3850.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2603": {
@@ -598,13 +598,13 @@
   "limit_down": 240.0,
   "limit_up": 293.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "長榮",
   "open": null,
   "previous_close": 266.5,
   "price": 266.5,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2609": {
@@ -614,13 +614,13 @@
   "limit_down": 52.0,
   "limit_up": 63.4,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "陽明",
   "open": null,
   "previous_close": 57.7,
   "price": 57.7,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2610": {
@@ -630,13 +630,13 @@
   "limit_down": 19.05,
   "limit_up": 23.25,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "華航",
   "open": null,
   "previous_close": 21.15,
   "price": 21.15,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2615": {
@@ -646,13 +646,13 @@
   "limit_down": 93.6,
   "limit_up": 114.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "萬海",
   "open": null,
   "previous_close": 104.0,
   "price": 104.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2618": {
@@ -662,13 +662,13 @@
   "limit_down": 40.4,
   "limit_up": 49.3,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "長榮航",
   "open": null,
   "previous_close": 44.85,
   "price": 44.85,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2881": {
@@ -678,13 +678,13 @@
   "limit_down": 117.5,
   "limit_up": 143.5,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "富邦金",
   "open": null,
   "previous_close": 130.5,
   "price": 130.5,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2882": {
@@ -694,13 +694,13 @@
   "limit_down": 87.0,
   "limit_up": 106.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "國泰金",
   "open": null,
   "previous_close": 96.6,
   "price": 96.6,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2884": {
@@ -710,13 +710,13 @@
   "limit_down": 35.85,
   "limit_up": 43.75,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "玉山金",
   "open": null,
   "previous_close": 39.8,
   "price": 39.8,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2885": {
@@ -726,13 +726,13 @@
   "limit_down": 57.4,
   "limit_up": 70.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "元大金",
   "open": null,
   "previous_close": 63.7,
   "price": 63.7,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2886": {
@@ -742,13 +742,13 @@
   "limit_down": 42.75,
   "limit_up": 52.1,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "兆豐金",
   "open": null,
   "previous_close": 47.45,
   "price": 47.45,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "2891": {
@@ -758,13 +758,13 @@
   "limit_down": 57.3,
   "limit_up": 69.9,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "中信金",
   "open": null,
   "previous_close": 63.6,
   "price": 63.6,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "3006": {
@@ -774,13 +774,13 @@
   "limit_down": 193.0,
   "limit_up": 235.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "晶豪科",
   "open": null,
   "previous_close": 214.0,
   "price": 214.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "3008": {
@@ -790,13 +790,13 @@
   "limit_down": 3985.0,
   "limit_up": 4865.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "大立光",
   "open": null,
   "previous_close": 4425.0,
   "price": 4425.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "3013": {
@@ -806,13 +806,13 @@
   "limit_down": 56.7,
   "limit_up": 69.3,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "晟銘電",
   "open": null,
   "previous_close": 63.0,
   "price": 63.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "3017": {
@@ -822,13 +822,13 @@
   "limit_down": 2570.0,
   "limit_up": 3140.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "奇鋐",
   "open": null,
   "previous_close": 2855.0,
   "price": 2855.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "3023": {
@@ -838,13 +838,13 @@
   "limit_down": 256.5,
   "limit_up": 312.5,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "信邦",
   "open": null,
   "previous_close": 284.5,
   "price": 284.5,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "3034": {
@@ -854,13 +854,13 @@
   "limit_down": 404.5,
   "limit_up": 493.5,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "聯詠",
   "open": null,
   "previous_close": 449.0,
   "price": 449.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "3036": {
@@ -870,13 +870,13 @@
   "limit_down": 152.5,
   "limit_up": 185.5,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "文曄",
   "open": null,
   "previous_close": 169.0,
   "price": 169.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "3037": {
@@ -886,13 +886,13 @@
   "limit_down": 710.0,
   "limit_up": 866.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "欣興",
   "open": null,
   "previous_close": 788.0,
   "price": 788.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "3044": {
@@ -902,13 +902,13 @@
   "limit_down": 463.5,
   "limit_up": 566.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "健鼎",
   "open": null,
   "previous_close": 515.0,
   "price": 515.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "3045": {
@@ -918,13 +918,13 @@
   "limit_down": 110.0,
   "limit_up": 134.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "台灣大",
   "open": null,
   "previous_close": 122.0,
   "price": 122.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "3131": {
@@ -934,13 +934,13 @@
   "limit_down": 1465.0,
   "limit_up": 1785.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "弘塑",
   "open": null,
   "previous_close": 1625.0,
   "price": 1625.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "3231": {
@@ -950,13 +950,13 @@
   "limit_down": 148.0,
   "limit_up": 180.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "緯創",
   "open": null,
   "previous_close": 164.0,
   "price": 164.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "3324": {
@@ -966,13 +966,13 @@
   "limit_down": 828.0,
   "limit_up": 1010.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "雙鴻",
   "open": null,
   "previous_close": 920.0,
   "price": 920.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "3374": {
@@ -982,13 +982,13 @@
   "limit_down": 326.0,
   "limit_up": 398.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "精材",
   "open": null,
   "previous_close": 362.0,
   "price": 362.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "3406": {
@@ -998,13 +998,13 @@
   "limit_down": 702.0,
   "limit_up": 856.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "玉晶光",
   "open": null,
   "previous_close": 779.0,
   "price": 779.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "3443": {
@@ -1014,13 +1014,13 @@
   "limit_down": 6060.0,
   "limit_up": 7400.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "創意",
   "open": null,
   "previous_close": 6730.0,
   "price": 6730.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "3481": {
@@ -1030,13 +1030,13 @@
   "limit_down": 32.2,
   "limit_up": 39.3,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "群創",
   "open": null,
   "previous_close": 35.75,
   "price": 35.75,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "3529": {
@@ -1046,13 +1046,13 @@
   "limit_down": 2340.0,
   "limit_up": 2850.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "力旺",
   "open": null,
   "previous_close": 2595.0,
   "price": 2595.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "3532": {
@@ -1062,13 +1062,13 @@
   "limit_down": 184.5,
   "limit_up": 225.5,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "台勝科",
   "open": null,
   "previous_close": 205.0,
   "price": 205.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "3533": {
@@ -1078,13 +1078,13 @@
   "limit_down": 1480.0,
   "limit_up": 1800.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "嘉澤",
   "open": null,
   "previous_close": 1640.0,
   "price": 1640.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "3583": {
@@ -1094,13 +1094,13 @@
   "limit_down": 420.5,
   "limit_up": 513.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "辛耘",
   "open": null,
   "previous_close": 467.0,
   "price": 467.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "3596": {
@@ -1110,13 +1110,13 @@
   "limit_down": 124.5,
   "limit_up": 151.5,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "智易",
   "open": null,
   "previous_close": 138.0,
   "price": 138.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "3653": {
@@ -1126,13 +1126,13 @@
   "limit_down": 4590.0,
   "limit_up": 5610.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "健策",
   "open": null,
   "previous_close": 5100.0,
   "price": 5100.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "3661": {
@@ -1142,13 +1142,13 @@
   "limit_down": 3800.0,
   "limit_up": 4640.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "世芯-KY",
   "open": null,
   "previous_close": 4220.0,
   "price": 4220.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "3665": {
@@ -1158,13 +1158,13 @@
   "limit_down": 1500.0,
   "limit_up": 1830.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "貿聯-KY",
   "open": null,
   "previous_close": 1665.0,
   "price": 1665.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "3680": {
@@ -1174,13 +1174,13 @@
   "limit_down": 351.0,
   "limit_up": 428.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "家登",
   "open": null,
   "previous_close": 389.5,
   "price": 389.5,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "3702": {
@@ -1190,13 +1190,13 @@
   "limit_down": 72.6,
   "limit_up": 88.6,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "大聯大",
   "open": null,
   "previous_close": 80.6,
   "price": 80.6,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "3706": {
@@ -1206,13 +1206,13 @@
   "limit_down": 53.5,
   "limit_up": 65.3,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "神達",
   "open": null,
   "previous_close": 59.4,
   "price": 59.4,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "3711": {
@@ -1222,13 +1222,13 @@
   "limit_down": 522.0,
   "limit_up": 636.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "日月光投控",
   "open": null,
   "previous_close": 579.0,
   "price": 579.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "4904": {
@@ -1238,13 +1238,13 @@
   "limit_down": 92.7,
   "limit_up": 113.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "遠傳",
   "open": null,
   "previous_close": 103.0,
   "price": 103.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "4958": {
@@ -1254,13 +1254,13 @@
   "limit_down": 366.0,
   "limit_up": 447.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "臻鼎-KY",
   "open": null,
   "previous_close": 406.5,
   "price": 406.5,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "4977": {
@@ -1270,13 +1270,13 @@
   "limit_down": 123.0,
   "limit_up": 150.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "眾達-KY",
   "open": null,
   "previous_close": 136.5,
   "price": 136.5,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "5269": {
@@ -1286,13 +1286,13 @@
   "limit_down": 1045.0,
   "limit_up": 1275.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "祥碩",
   "open": null,
   "previous_close": 1160.0,
   "price": 1160.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "5347": {
@@ -1302,13 +1302,13 @@
   "limit_down": 111.5,
   "limit_up": 135.5,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "世界先進",
   "open": null,
   "previous_close": 123.5,
   "price": 123.5,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "5434": {
@@ -1318,13 +1318,13 @@
   "limit_down": 394.5,
   "limit_up": 481.5,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "崇越",
   "open": null,
   "previous_close": 438.0,
   "price": 438.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "6147": {
@@ -1334,13 +1334,13 @@
   "limit_down": 127.5,
   "limit_up": 155.5,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "頎邦",
   "open": null,
   "previous_close": 141.5,
   "price": 141.5,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "6196": {
@@ -1350,13 +1350,13 @@
   "limit_down": 330.0,
   "limit_up": 403.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "帆宣",
   "open": null,
   "previous_close": 366.5,
   "price": 366.5,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "6239": {
@@ -1366,13 +1366,13 @@
   "limit_down": 195.5,
   "limit_up": 238.5,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "力成",
   "open": null,
   "previous_close": 217.0,
   "price": 217.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "6285": {
@@ -1382,13 +1382,13 @@
   "limit_down": 186.5,
   "limit_up": 227.5,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "啟碁",
   "open": null,
   "previous_close": 207.0,
   "price": 207.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "6409": {
@@ -1398,13 +1398,13 @@
   "limit_down": 657.0,
   "limit_up": 803.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "旭隼",
   "open": null,
   "previous_close": 730.0,
   "price": 730.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "6442": {
@@ -1414,13 +1414,13 @@
   "limit_down": 1005.0,
   "limit_up": 1225.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "光聖",
   "open": null,
   "previous_close": 1115.0,
   "price": 1115.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "6488": {
@@ -1430,13 +1430,13 @@
   "limit_down": 521.0,
   "limit_up": 635.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "環球晶",
   "open": null,
   "previous_close": 578.0,
   "price": 578.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "6505": {
@@ -1446,13 +1446,13 @@
   "limit_down": 77.4,
   "limit_up": 94.4,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "台塑化",
   "open": null,
   "previous_close": 85.9,
   "price": 85.9,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "6669": {
@@ -1462,13 +1462,13 @@
   "limit_down": 1395.0,
   "limit_up": 1705.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "緯穎",
   "open": null,
   "previous_close": 1550.0,
   "price": 1550.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "6770": {
@@ -1478,13 +1478,13 @@
   "limit_down": 47.65,
   "limit_up": 58.1,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "力積電",
   "open": null,
   "previous_close": 52.9,
   "price": 52.9,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "8046": {
@@ -1494,13 +1494,13 @@
   "limit_down": 675.0,
   "limit_up": 825.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "南電",
   "open": null,
   "previous_close": 750.0,
   "price": 750.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "8210": {
@@ -1510,13 +1510,13 @@
   "limit_down": 445.0,
   "limit_up": 543.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "勤誠",
   "open": null,
   "previous_close": 494.0,
   "price": 494.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "8299": {
@@ -1526,13 +1526,13 @@
   "limit_down": 1585.0,
   "limit_up": 1935.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "群聯",
   "open": null,
   "previous_close": 1760.0,
   "price": 1760.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "8996": {
@@ -1542,13 +1542,13 @@
   "limit_down": 1175.0,
   "limit_up": 1435.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "高力",
   "open": null,
   "previous_close": 1305.0,
   "price": 1305.0,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "9958": {
@@ -1558,13 +1558,13 @@
   "limit_down": 51.6,
   "limit_up": 63.0,
   "low": null,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "世紀鋼",
   "open": null,
   "previous_close": 57.3,
   "price": 57.3,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "AAPL": {
@@ -1580,7 +1580,7 @@
   "previous_close": 346.85,
   "price": 345.87,
   "quoted_at": "2026-12-05T05:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "finnhub.io"
  },
  "AMZN": {
@@ -1596,7 +1596,7 @@
   "previous_close": 258.78,
   "price": 254.52,
   "quoted_at": "2026-12-05T05:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "finnhub.io"
  },
  "ASHR": {
@@ -1612,7 +1612,7 @@
   "previous_close": 30.63,
   "price": 30.24,
   "quoted_at": "2026-12-05T05:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "finnhub.io"
  },
  "AVGO": {
@@ -1628,7 +1628,7 @@
   "previous_close": 344.08,
   "price": 317.18,
   "quoted_at": "2026-12-05T05:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "finnhub.io"
  },
  "DIA": {
@@ -1644,7 +1644,7 @@
   "previous_close": 511.73,
   "price": 507.56,
   "quoted_at": "2026-12-05T05:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "finnhub.io"
  },
  "EEM": {
@@ -1660,7 +1660,7 @@
   "previous_close": 60.55,
   "price": 59.13,
   "quoted_at": "2026-12-05T05:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "finnhub.io"
  },
  "EWT": {
@@ -1676,7 +1676,7 @@
   "previous_close": 93.79,
   "price": 89.84,
   "quoted_at": "2026-12-05T05:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "finnhub.io"
  },
  "EWY": {
@@ -1692,7 +1692,7 @@
   "previous_close": 155.19,
   "price": 148.08,
   "quoted_at": "2026-12-05T05:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "finnhub.io"
  },
  "EWZ": {
@@ -1708,7 +1708,7 @@
   "previous_close": 31.36,
   "price": 31.15,
   "quoted_at": "2026-12-05T05:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "finnhub.io"
  },
  "FXI": {
@@ -1724,7 +1724,7 @@
   "previous_close": 31.23,
   "price": 31.06,
   "quoted_at": "2026-12-05T05:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "finnhub.io"
  },
  "GOOGL": {
@@ -1740,7 +1740,7 @@
   "previous_close": 291.71,
   "price": 285.39,
   "quoted_at": "2026-12-05T05:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "finnhub.io"
  },
  "INDA": {
@@ -1756,7 +1756,7 @@
   "previous_close": 52.52,
   "price": 52.59,
   "quoted_at": "2026-12-05T05:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "finnhub.io"
  },
  "IWM": {
@@ -1772,7 +1772,7 @@
   "previous_close": 276.71,
   "price": 275.8,
   "quoted_at": "2026-12-05T05:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "finnhub.io"
  },
  "JPM": {
@@ -1788,7 +1788,7 @@
   "previous_close": 320.91,
   "price": 317.85,
   "quoted_at": "2026-12-05T05:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "finnhub.io"
  },
  "META": {
@@ -1804,7 +1804,7 @@
   "previous_close": 627.51,
   "price": 625.7,
   "quoted_at": "2026-12-05T05:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "finnhub.io"
  },
  "MSFT": {
@@ -1820,7 +1820,7 @@
   "previous_close": 467.11,
   "price": 450,
   "quoted_at": "2026-12-05T05:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "finnhub.io"
  },
  "NVDA": {
@@ -1836,7 +1836,7 @@
   "previous_close": 150.57,
   "price": 138.81,
   "quoted_at": "2026-12-05T05:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "finnhub.io"
  },
  "QQQ": {
@@ -1852,7 +1852,7 @@
   "previous_close": 672.16,
   "price": 654.41,
   "quoted_at": "2026-12-05T05:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "finnhub.io"
  },
  "SPY": {
@@ -1868,7 +1868,7 @@
   "previous_close": 739.18,
   "price": 728.08,
   "quoted_at": "2026-12-05T05:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "finnhub.io"
  },
  "TSLA": {
@@ -1884,7 +1884,7 @@
   "previous_close": 424.76,
   "price": 410.65,
   "quoted_at": "2026-12-05T05:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "finnhub.io"
  },
  "VXX": {
@@ -1900,7 +1900,7 @@
   "previous_close": 19.13,
   "price": 20.54,
   "quoted_at": "2026-12-05T05:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "finnhub.io"
  },
  "XLE": {
@@ -1916,7 +1916,7 @@
   "previous_close": 62.83,
   "price": 62.91,
   "quoted_at": "2026-12-05T05:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "finnhub.io"
  },
  "XLF": {
@@ -1932,7 +1932,7 @@
   "previous_close": 56.6,
   "price": 56.45,
   "quoted_at": "2026-12-05T05:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "finnhub.io"
  },
  "XLI": {
@@ -1948,7 +1948,7 @@
   "previous_close": 172.3,
   "price": 170.65,
   "quoted_at": "2026-12-05T05:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "finnhub.io"
  },
  "XLK": {
@@ -1964,7 +1964,7 @@
   "previous_close": 167.09,
   "price": 160.81,
   "quoted_at": "2026-12-05T05:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "finnhub.io"
  },
  "XLP": {
@@ -1980,7 +1980,7 @@
   "previous_close": 91.7,
   "price": 92.62,
   "quoted_at": "2026-12-05T05:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "finnhub.io"
  },
  "XLU": {
@@ -1996,7 +1996,7 @@
   "previous_close": 44.65,
   "price": 44.41,
   "quoted_at": "2026-12-05T05:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "finnhub.io"
  },
  "XLV": {
@@ -2012,7 +2012,7 @@
   "previous_close": 182.52,
   "price": 185.38,
   "quoted_at": "2026-12-05T05:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "finnhub.io"
  },
  "XLY": {
@@ -2028,7 +2028,7 @@
   "previous_close": 120.77,
   "price": 119.95,
   "quoted_at": "2026-12-05T05:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "finnhub.io"
  },
  "XOM": {
@@ -2044,7 +2044,7 @@
   "previous_close": 161.37,
   "price": 162.3,
   "quoted_at": "2026-12-05T05:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "finnhub.io"
  },
  "^BSESN": {
@@ -2246,13 +2246,13 @@
   "limit_down": null,
   "limit_up": null,
   "low": 40963.77,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "台股加權指數",
   "open": 40963.77,
   "previous_close": 40963.46,
   "price": 40963.77,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "^TWOII": {
@@ -2262,13 +2262,13 @@
   "limit_down": null,
   "limit_up": null,
   "low": 317.89,
-  "market_status": "已收盤（本日收盤價）",
+  "market_status": "已收盤（2026-12-05 最後交易日資料）",
   "name": "櫃買指數",
   "open": 317.89,
   "previous_close": 317.9,
   "price": 317.89,
   "quoted_at": "2026-12-05T17:00:00+08:00",
-  "saved_at": "2026-12-05T22:07:18+08:00",
+  "saved_at": "2026-12-06T03:36:19+08:00",
   "source": "mis.twse.com.tw"
  },
  "^VIX": {
