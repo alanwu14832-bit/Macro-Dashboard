@@ -1,0 +1,144 @@
+{
+ "date": "2026-12-05",
+ "written_at": "2026-12-05T11:53:17+08:00",
+ "model": "claude-opus-5-5",
+ "title": "輝達財報延遲引爆AI賣壓，台美股齊挫",
+ "lede": "AI 族群接連傳出壞消息：輝達傳延遲申報季報、OpenAI 營收落後，美股科技股重挫，台股前一天已先跌掉千點。美國 11 月非農轉為減少，壓下部分升息疑慮，但下週聯準會會議的期貨定價仍偏向升息。",
+ "stories": [
+  {
+   "headline": "輝達傳延遲申報季報、OpenAI 營收落後，AI 股拖垮美股",
+   "paragraphs": [
+    "路透報導，美東時間 12 月 4 日，Semafor 記者在 X 發文指輝達預計延後提交季報，輝達股價重挫、市值蒸發約 2,700 億美元；《華爾街日報》同日引述知情人士報導，OpenAI 第四季營收落後內部目標。",
+    "美聯社指出，AI 股急跌抹去華爾街整週漲幅，但標普 500 內上漲家數多於下跌，是大型科技股把指數拉下來。"
+   ],
+   "sources": [
+    {
+     "title": "Wall Street sinks as Nvidia fuels fresh AI jitters",
+     "outlet": "路透（Yahoo Finance 轉載）",
+     "url": "https://finance.yahoo.com/technology/ai/articles/wall-st-futures-retreat-openai-103740450.html"
+    },
+    {
+     "title": "THE CLOSING BELL: Sharp drops for Nvidia and other AI stocks wipe out Wall Street’s gain for the week",
+     "outlet": "美聯社",
+     "url": "https://www.thenewpulsefm.com/2026/12/04/the-closing-bell-sharp-drops-for-nvidia-and-other-ai-stocks-wipe-out-wall-streets-gain-for-the-week/"
+    },
+    {
+     "title": "US stocks plunge on Friday as AI sell-off wipes out the week's gains; Nvidia drops 7.8%",
+     "outlet": "N環球",
+     "url": "https://nglobenews.com/en/article/us-stocks-close-dec4-ai-selloff-wipes-week-gains-2026-12-04"
+    }
+   ]
+  },
+  {
+   "headline": "美國 11 月非農就業減少 6 千人，升息疑慮稍降",
+   "paragraphs": [
+    "美國勞工統計局 12 月 4 日公布，11 月非農就業減少 6 千人；COT-Reports 整理的數據顯示，10 月初值為增加 16.5 萬人。",
+    "路透報導，疲弱的就業報告緩和了投資人對未來升息的擔憂；美聯社則說，報告讓債市的升息憂慮降溫，也讓人質疑經濟體質。"
+   ],
+   "sources": [
+    {
+     "title": "Non-Farm Payrolls: Release Dates and Latest Data",
+     "outlet": "COT-Reports",
+     "url": "https://cot-reports.com/economic-calendar/us-non-farm-payrolls/"
+    },
+    {
+     "title": "Nvidia and other AI stocks drag down Wall Street, even as most U.S. stocks rise",
+     "outlet": "BNN Bloomberg（美聯社）",
+     "url": "https://www.bnnbloomberg.ca/markets/2026/12/04/us-futures-mixed-as-cryptocurrencies-extend-losses-ahead-of-november-jobs-report/"
+    }
+   ]
+  },
+  {
+   "headline": "台股開高走低重挫 1,079 點，失守 4.1 萬點",
+   "paragraphs": [
+    "經濟日報報導，台股 4 日開高走低，終場跌 1,079 點、收 40,963 點，台積電跌 55 元收 2,260 元；中時新聞網指出，資金轉進資安股。",
+    "東森新聞引述國泰證券期證分析師郭經緯，指 OpenAI 營收未達標、黃仁勳國會作證風波與升息疑慮等因素，當天外資賣超 412 億元。"
+   ],
+   "sources": [
+    {
+     "title": "指數一路南下！台股收低1,079點跌破41K 台積電下挫55元收盤",
+     "outlet": "經濟日報",
+     "url": "https://udn.com/news/story/7251/9920224"
+    },
+    {
+     "title": "台股大跳水！收盤暴跌1079點 三大原因引爆賣壓",
+     "outlet": "中時新聞網",
+     "url": "https://www.chinatimes.com/realtimenews/20261204002776-260410"
+    },
+    {
+     "title": "台股反彈結束了？法人曝急殺主因：止穩再布局",
+     "outlet": "東森新聞",
+     "url": "https://news.ebc.net.tw/news/business/583928"
+    }
+   ]
+  },
+  {
+   "headline": "聯準會 12 月 9 日會議前，研究機構多看升息一碼",
+   "paragraphs": [
+    "荷蘭銀行會前分析預估，FOMC 將於 12 月 9 日升息 25 個基點至 4.00%–4.25%，且是本輪最後一次；RSM 也預估升息一碼。",
+    "荷銀指出，10 月會議後發言的官員都偏鷹，12 月的討論重點在幅度與訊號，不在方向。"
+   ],
+   "sources": [
+    {
+     "title": "FOMC Preview - December's hike should be the last",
+     "outlet": "荷蘭銀行",
+     "url": "https://www.abnamro.com/research/en/our-research/fomc-preview-decembers-hike-should-be-the-last"
+    },
+    {
+     "title": "Market Minute: A Fed rate hike for the holidays",
+     "outlet": "RSM",
+     "url": "https://realeconomy.rsmus.com/market-minute-a-fed-rate-hike-for-the-holidays/"
+    }
+   ]
+  }
+ ],
+ "sections": {
+  "us": {
+   "heading": "昨夜美國市場",
+   "paragraphs": [
+    "昨夜美股收低：標普 500 收 7,406 點，比一年高點低 5.3%；那斯達克收 24,773 點，比一年高點低 10.2%。VIX 18.46，本站風險胃納 23.1，屬恐慌區。",
+    "美債 10 年期殖利率 5.08%，比上一份存檔的 5.07% 上升，曲線呈熊平坦化。WTI 原油 86.72 美元，近一月跌 19.4%；黃金 4,144.55 美元，近一月跌 9.3%。"
+   ]
+  },
+  "markets": {
+   "heading": "台股美股",
+   "paragraphs": [
+    "台股昨天加權指數跌 1,079.63 點、收 40,963.46 點，跌 2.6%；台積電跌 55 元收 2,260 元，聯發科跌 3.6%，鴻海、台達電也下跌，中華電逆勢漲 0.9%。",
+    "美股權值股，輝達跌 7.8% 收 138.81 美元，微軟跌 3.7%，Alphabet 跌 2.2%，蘋果與 Meta 各跌 0.3%，賣壓集中在半導體與 AI 類股。"
+   ]
+  },
+  "watch": {
+   "heading": "今天要看什麼",
+   "paragraphs": [
+    "今天美國與台灣都沒有重大數據或政策決議。焦點是 12 月 9 日 FOMC：期貨定價升息 59%、不變 41%、降息 0%；到 2027 年 7 月累計升息 35 bp。",
+    "模型預估（克里夫蘭聯準銀行 Inflation Nowcasting）下一次 CPI 年增 3.73%、核心 CPI 年增 2.87%，核心 PCE 年增 3.38%。模型預估（亞特蘭大聯準銀行 GDPNow）Q4 年化季增 3.1%。台灣央行理監事會在 12 月 17 日。"
+   ]
+  },
+  "verdict": {
+   "heading": "本站判定",
+   "paragraphs": [
+    "本站判定與上一份存檔相同，沒有變：九宮格仍是「通膨未解」（就業中 × 通膨高），政策重心通膨優先，傾向偏升息（score 4）；訊號 12 條，偏升息 5、偏降息 4、中性 3，沒有增減。",
+    "關鍵讀數中，核心 PCE 3.26%、失業率 4.00%、最新非農 -6 千人持平；10 年期殖利率由 5.07% 升至 5.08%，10 年實質由 2.91% 升至 2.95%，10 減 2 由 0.21 升至 0.22 個百分點，衰退風險刻度由 51.89 升至 52.37。"
+   ]
+  }
+ },
+ "session": {
+  "us_date": "2026-12-04",
+  "overnight": true
+ },
+ "checks": {
+  "numbers": 57,
+  "sources": 10,
+  "searches": 4
+ },
+ "usage": {
+  "requests": 1,
+  "input_tokens": 20,
+  "output_tokens": 13543,
+  "cache_creation_input_tokens": 46036,
+  "cache_read_input_tokens": 230049,
+  "web_search_requests": 4,
+  "attempts": 1,
+  "cost_usd": 0.5871
+ }
+}
