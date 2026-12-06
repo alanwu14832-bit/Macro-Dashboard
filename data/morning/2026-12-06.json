@@ -1,0 +1,134 @@
+{
+ "date": "2026-12-06",
+ "written_at": "2026-12-06T11:33:02+08:00",
+ "model": "claude-opus-5-5",
+ "title": "非農轉負、輝達延財報，週三看聯準會",
+ "lede": "美國 11 月非農減少 6,000 人，輝達又宣布延後交季報，12 月 4 日美股科技股重挫。週三聯準會決議前，就業轉弱與通膨偏高往兩邊拉；台股週一也要面對輝達風波。本站判定沒有變，仍是通膨未解、偏升息。",
+ "stories": [
+  {
+   "headline": "輝達延後交季報，晶片股 12 月 4 日重挫",
+   "paragraphs": [
+    "輝達 12 月 4 日收跌 7.8%、報 138.81 美元。StockTitan 報導，輝達收盤後表示 10-Q 季報將延遲提交，原因是與執行長黃仁勳相關的董事會調查牽出內控缺失。",
+    "美聯社（BNN Bloomberg 刊出）報導，AI 股跌勢抹去華爾街整週漲幅，標普 500 跌 1.5%、那斯達克跌 2.4%，博通與 AMD 各跌約 8%。"
+   ],
+   "sources": [
+    {
+     "title": "Stock Market Today, December 4, 2026: Nvidia Delays Its Quarterly Report",
+     "outlet": "StockTitan",
+     "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-4-2026"
+    },
+    {
+     "title": "Sharp drops for Nvidia and other AI stocks wipe out Wall Street’s gain for the week",
+     "outlet": "BNN Bloomberg（美聯社）",
+     "url": "https://www.bnnbloomberg.ca/markets/2026/12/04/us-futures-mixed-as-cryptocurrencies-extend-losses-ahead-of-november-jobs-report/"
+    },
+    {
+     "title": "Stock Market Today, Dec. 4: Nvidia Stock Sinks 8% as SEC Filing Fears Spark a Semiconductor Sell-Off",
+     "outlet": "The Motley Fool",
+     "url": "https://www.fool.com/coverage/stock-market-today/2026/12/04/stock-market-today-dec-4-nvidia-stock-sinks-8-as-sec-filing-fears-spark-a-semiconductor-sell-off/"
+    }
+   ]
+  },
+  {
+   "headline": "美國 11 月非農減少 6,000 人，失業率降至 4%",
+   "paragraphs": [
+    "美國勞工統計局 12 月 4 日公布，11 月非農就業減少 6,000 人，失業率因勞動力縮減降到 4%。Axios 報導，前兩月合計下修 7.8 萬人。",
+    "CNBC 指出這是聯準會週三決議前最後一份關鍵數據，引述分析師說，高通膨支持升息、弱勞動市場支持降息。Axios 則認為這份報告不足以讓聯準會改變升息計畫。"
+   ],
+   "sources": [
+    {
+     "title": "Jobs market hits the brakes with 'shocking' 6,000 drop in November, clouding the picture for the Fed",
+     "outlet": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html"
+    },
+    {
+     "title": "The new low-job growth normal",
+     "outlet": "Axios",
+     "url": "https://www.axios.com/2026/12/04/payrolls-fed-rates-inflation-immigration"
+    }
+   ]
+  },
+  {
+   "headline": "輝達風波延燒，投顧點名台股週一開盤面臨考驗",
+   "paragraphs": [
+    "工商時報刊出中央社 12 月 5 日報導，富邦投顧董事長陳奕光表示，輝達因內控缺失延後交季報，下週一台股開盤將面臨考驗。",
+    "他認為 12 月 16 日台指期結算前不排除跌破 4 萬點，但仍維持明年底挑戰 5 萬 5000 點的看法，只是「過程將較為顛簸」。"
+   ],
+   "sources": [
+    {
+     "title": "台股短線恐破4萬？輝達內控風波延燒 投顧觀察3重點：明年底仍看5萬5",
+     "outlet": "工商時報（中央社）",
+     "url": "https://www.ctee.com.tw/news/20261205700569-430201"
+    }
+   ]
+  },
+  {
+   "headline": "彭博：外資對台積電持股降至約 68%，創 21 年新低",
+   "paragraphs": [
+    "東森新聞與自由時報引述彭博報導，受美國晶片限制與 AI 交易退潮影響，外資對台積電持股比率降至約 68%，為 2005 年以來最低；ADR 溢價也從今年稍早逾 20% 收窄到約 9%。",
+    "報導指出台積電今年股價仍漲約 50%，本益比約 15.8 倍、低於三年平均 18.5 倍；12 月 10 日將公布 11 月營收。"
+   ],
+   "sources": [
+    {
+     "title": "輝達風暴、美晶片禁令夾擊！外資對台積電持股創21年新低",
+     "outlet": "東森新聞",
+     "url": "https://news.ebc.net.tw/news/business/583825"
+    },
+    {
+     "title": "輝達事件連累 全球投資人加速拋售台積電",
+     "outlet": "自由時報",
+     "url": "https://stock.ltn.com.tw/article/hhasbu7tnyr7"
+    }
+   ]
+  }
+ ],
+ "sections": {
+  "us": {
+   "heading": "最近一個交易日的美國市場（12/4 週五）",
+   "paragraphs": [
+    "美股 12 月 4 日收盤，標普 500 報 7,406 點、距一年高點 5.3%；那斯達克 24,187 點、距高點 12.4%；道瓊 50,761 點、距高點 6.6%。VIX 18.46。",
+    "10 年期殖利率 5.08%，近一月上升 0.17 個百分點；30 年期 5.42%，曲線熊平坦化。廣體美元指數 123.99（11 月 27 日）。WTI 原油 86.72 美元，近一月跌 19.4%；黃金 4,144.55 美元。"
+   ]
+  },
+  "markets": {
+   "heading": "台股美股",
+   "paragraphs": [
+    "美股權值股 12 月 4 日收低：輝達 138.81 美元、跌 7.8%；微軟 450.00 美元、跌 3.7%；Alphabet 跌 2.2%；亞馬遜跌 1.6%；蘋果、Meta 各跌 0.3%。",
+    "台股今天週日休市，報價源仍標示盤中的數字本期不引用。國發會 10 月景氣對策信號 40 分、紅燈，連續 11 個月；10 月出口年增 58.9%。"
+   ]
+  },
+  "watch": {
+   "heading": "今天要看什麼",
+   "paragraphs": [
+    "今天美台都沒有重大數據。週三 12/9 聯準會決議，期貨定價升息 59%、不變 41%；到 2027/7 累計升息 35 bp。",
+    "模型預估（克里夫蘭聯準銀行 Inflation Nowcasting，2026-12-04 的估計）下一份 CPI 年增 3.73%、核心 CPI 年增 2.87%。模型預估（亞特蘭大聯準銀行 GDPNow）第四季年化季增 3.1%。台灣央行理監事會 12 月 17 日。"
+   ]
+  },
+  "verdict": {
+   "heading": "本站判定",
+   "paragraphs": [
+    "本站判定與上一份（2026-12-05）相同：九宮格「通膨未解」（就業 中 × 通膨 高），政策重心通膨優先，偏升息（score 4）。訊號 12 條，偏升息 5、偏降息 4、中性 3，沒有增減。",
+    "關鍵讀數都沒變：核心 PCE 3.26%、核心 CPI 2.56%、失業率 4.00%、三月均非農 47.00 千人、最新非農 -6.00 千人、10 年期 5.08%、衰退風險刻度 52.37。"
+   ]
+  }
+ },
+ "session": {
+  "us_date": "2026-12-04",
+  "overnight": false
+ },
+ "checks": {
+  "numbers": 62,
+  "sources": 8,
+  "searches": 4
+ },
+ "usage": {
+  "requests": 1,
+  "input_tokens": 22,
+  "output_tokens": 16388,
+  "cache_creation_input_tokens": 39495,
+  "cache_read_input_tokens": 234703,
+  "web_search_requests": 4,
+  "attempts": 1,
+  "cost_usd": 0.6123
+ }
+}
