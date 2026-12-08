@@ -1,6 +1,6 @@
 {
  "date": "2026-12-08",
- "generated_at": "2026-12-08T07:25:56+08:00",
+ "generated_at": "2026-12-08T15:07:52+08:00",
  "signals": [
   {
    "key": "core_pce_above_target",
@@ -67,14 +67,6 @@
    "module": "利率"
   },
   {
-   "key": "stock_bond_correlation_positive",
-   "headline": "股債同向，債券對股票的對沖效果變差",
-   "direction": "neutral",
-   "severity": "medium",
-   "evidence": "標普報酬與10年殖利率變動相關 -0.16（近一年）",
-   "module": "市場"
-  },
-  {
    "key": "supercore_sticky",
    "headline": "核心服務除住房卡在目標之上",
    "direction": "hawkish",
@@ -100,10 +92,10 @@
   }
  ],
  "summary": {
-  "total": 12,
+  "total": 11,
   "hawkish": 5,
   "dovish": 4,
-  "neutral": 3,
+  "neutral": 2,
   "score": 4,
   "tilt": "偏升息"
  },
