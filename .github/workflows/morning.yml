@@ -10,6 +10,13 @@ on:
     - cron: "5 23 * * *"
     - cron: "40 23 * * *"
   workflow_dispatch:          # 手動重寫（不受出刊時段限制）
+    inputs:
+      once:
+        # /morning/ 的補寫按鈕（api/morning.js）送 true：今天寫過一次沒成就不再花錢重寫，
+        # 跟排程同一條規矩。從 Actions 頁面手動觸發時留 false，照舊可以重寫。
+        description: 今天寫過一次沒成就不再重寫
+        type: boolean
+        default: false
 
 # 跟 build.yml 同一個並行群組：兩邊都會提交 site/，同一時間只准一個在跑，另一個排隊，
 # 不會兩邊搶推。（GitHub 的規則：同一群組裡排隊中的舊執行會被更新的取代，所以晨報偶爾
@@ -46,6 +53,8 @@ jobs:
 
       - name: 今天出刊了沒
         id: due
+        env:
+          MORNING_ONCE: ${{ inputs.once }}
         run: python3 tools/morning_brief.py --check
 
       # 以下照 build.py 的路子先建置一輪：晨報的數字只能來自這一輪抓到的資料。
