@@ -290,8 +290,11 @@ class Storage(unittest.TestCase):
         self.assertIn("已經出刊", why)
 
     def test_scheduled_runs_stay_in_the_morning_window(self):
-        self.assertFalse(morning_brief.due(DAY, scheduled=True, hour=15)[0])
-        self.assertTrue(morning_brief.due(DAY, scheduled=False, hour=15)[0])
+        self.assertTrue(morning_brief.due(DAY, scheduled=True, hour=15)[0])      # 排程被延後到下午也出刊
+        self.assertTrue(morning_brief.due(DAY, scheduled=True, hour=17)[0])
+        self.assertFalse(morning_brief.due(DAY, scheduled=True, hour=18)[0])
+        self.assertFalse(morning_brief.due(DAY, scheduled=True, hour=5)[0])
+        self.assertTrue(morning_brief.due(DAY, scheduled=False, hour=19)[0])
 
     def test_a_failure_that_cost_money_is_not_retried_by_the_schedule(self):
         self.put("failed-2026-10-15.json", {"reason": "檢查沒過", "usage": {"cost_usd": 0.7}})

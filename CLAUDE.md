@@ -403,7 +403,9 @@ bug：頁面上的「最後更新」標著台北卻差 8 小時；每日存檔�
 
 - 排程 `.github/workflows/morning.yml`：台北 06:30／07:05／07:40 各排一次（GitHub 排程會被
   延後或丟掉），**同一期只寫一次**——`tools/morning_brief.py --check` 看到當天那一期已存在就停。
-  花過錢卻沒寫成的那天，排程不再重試（手動觸發可以）。跟 `build.yml` 同一個並行群組，
+  花過錢卻沒寫成的那天，排程不再重試（手動觸發可以）。排程只在台北 06:00–18:00 之間寫
+  （`morning_brief.WINDOW`）：GitHub 常把排程延後八九個小時，上限 14 點時 2026-12-08、12-09
+  兩天都沒出刊，而且那種執行是綠的、不會寄信。跟 `build.yml` 同一個並行群組，
   不會兩邊搶推；`fresh_state.json` 不提交（那是 build.yml 判斷數據推播的基準）。
 - 流程：先 `build.py --ttl 3000` 抓新資料 → 寫稿 → `build.py --offline --no-archive` 重建 →
   提交 `data/morning/` 與 `site/` → 只有這一輪真的出刊才推播（`send_push.py --morning`，
