@@ -1,6 +1,6 @@
 {
  "date": "2026-12-10",
- "generated_at": "2026-12-10T15:08:15+08:00",
+ "generated_at": "2026-12-10T15:49:05+08:00",
  "signals": [
   {
    "key": "core_pce_above_target",
@@ -124,7 +124,7 @@
  "readings_tw": {
   "score": 40.0,
   "light": "紅",
-  "exports_yoy": 58.9,
+  "exports_yoy": 44.8,
   "orders_yoy": 78.3,
   "cpi": 2.53,
   "unemployment": 3.35,
