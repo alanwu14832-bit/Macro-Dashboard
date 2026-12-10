@@ -1,0 +1,119 @@
+"""半導體頁：手寫內容最容易壞的幾件事。
+
+步驟編號是三份檔案共用的（semi_fab.STEPS、semi_art 的 data-a/data-z、semi.js 的索引），
+公司代號是手打的，市占數字必須掛出處。這些都不會讓建置失敗，只會讓頁面悄悄講錯話，
+所以釘在這裡。
+"""
+import re
+import unittest
+
+from macro.render import layout, semi_art as art
+from macro.render.pages import semi, semi_data, semi_fab
+
+
+class Companies(unittest.TestCase):
+    def test_codes_and_market(self):
+        for code, (name, market) in semi_data.COMPANIES.items():
+            self.assertRegex(code, r"^\d{4}$")
+            self.assertTrue(name)
+            self.assertIn(market, ("L", "O"), code)
+
+    def test_yahoo_suffix_follows_market(self):
+        """上市 .TW、上櫃 .TWO；掛錯後綴 Yahoo 會開到空頁。"""
+        for code, (_name, market) in semi_data.COMPANIES.items():
+            url = semi_data.yahoo_url(code)
+            self.assertTrue(url.endswith(f"/{code}.TW" if market == "L" else f"/{code}.TWO"), url)
+
+    def test_every_company_is_placed_and_every_code_is_known(self):
+        used = semi.used_codes() | {c for step in semi_fab.STEPS for c in step["who"][1]}
+        self.assertEqual(used - set(semi_data.COMPANIES), set())
+        self.assertEqual(set(semi_data.COMPANIES) - used, set(), "名單裡有公司沒被任何環節用到")
+
+    def test_company_links_open_safely(self):
+        html = semi_data.co("2330")
+        self.assertIn('rel="noopener"', html)
+        self.assertIn("tw.stock.yahoo.com/quote/2330.TW", html)
+
+
+class Segments(unittest.TestCase):
+    def test_five_answers_each(self):
+        for key, seg in semi.SEGMENTS.items():
+            for field in ("name", "does", "money", "moat", "world"):
+                self.assertTrue(seg.get(field), f"{key} 缺 {field}")
+            self.assertIn("tw", seg, key)
+
+    def test_map_groups_and_segments_cover_the_same_set(self):
+        in_map = [k for _c, _n, _w, make, feed in semi.COLUMNS for k in make + feed]
+        in_groups = [k for _a, _n, keys in semi.GROUPS for k in keys]
+        self.assertEqual(sorted(in_map), sorted(semi.SEGMENTS))
+        self.assertEqual(sorted(in_groups), sorted(semi.SEGMENTS))
+        self.assertEqual(len(in_map), len(set(in_map)))
+
+    def test_numbers_carry_a_source(self):
+        """「全球主要廠商」那一格只要出現百分比或金額，就必須掛出處與期間。"""
+        for key, seg in semi.SEGMENTS.items():
+            if re.search(r"\d\s*%|億美元|排第", seg["world"]):
+                self.assertIn(seg.get("world_src"), semi_data.SOURCES, f"{key} 有數字沒出處")
+        for key, item in semi_data.SOURCES.items():
+            for field in ("what", "period", "by", "url"):
+                self.assertTrue(item.get(field), f"{key} 缺 {field}")
+            self.assertTrue(item["url"].startswith("https://"))
+
+    def test_path_links_point_at_real_segments(self):
+        for step in semi.PATH:
+            self.assertIn(step["scene"], art.SCENES)
+            for key in step["go"]:
+                self.assertIn(key, semi.SEGMENTS)
+
+    def test_no_advice_wording(self):
+        body = semi.render() + semi_fab.render()
+        for word in ("買進", "賣出", "看好", "看壞", "目標價", "推薦買", "值得投資"):
+            self.assertNotIn(word, body)
+        self.assertIn("不是投資建議", semi.render())
+
+
+class FabSteps(unittest.TestCase):
+    def test_step_count_matches_the_drawings(self):
+        """圖裡 data-a／data-z 的步數不能超過步驟數，最後一步的完成圖要是伺服器端的預設。"""
+        html = semi_fab.story()
+        steps = len(semi_fab.STEPS)
+        self.assertEqual(html.count('class="sx-step"'), steps)
+        marks = [int(n) for n in re.findall(r'data-[az]="(\d+)"', html)]
+        self.assertTrue(marks)
+        self.assertLessEqual(max(marks), steps)
+        covered = {int(n) for group in re.findall(r'class="sx-scene[^>]*data-steps="([\d,]+)"', html)
+                   for n in group.split(",")}
+        self.assertEqual(covered, set(range(steps)), "每一步都要有一台機器的圖")
+
+    def test_no_js_state_is_the_finished_transistor(self):
+        html = art.cross_section(semi_fab.FINAL)
+        self.assertRegex(html, r'class="[^"]*m-cu[^"]*\bon\b')        # 銅已經鋪上
+        self.assertNotRegex(html, r'class="[^"]*m-pr [^"]*\bon\b')     # 光阻已經去掉
+
+    def test_scenes_exist(self):
+        for step in semi_fab.STEPS:
+            self.assertIn(step["scene"], art.SCENES)
+
+
+class Wiring(unittest.TestCase):
+    def test_nav_and_subpage(self):
+        self.assertIn("/semi/", [href for href, *_ in layout.NAV])
+        self.assertEqual(layout.SUBPAGES["/semi/fab/"][0], "/semi/")
+
+    def test_assets_load_only_on_semi_pages(self):
+        semi_html = layout.page(title="t", path="/semi/fab/", body="", heading="h")
+        other = layout.page(title="t", path="/guide/", body="", heading="h")
+        self.assertIn("/semi.css", semi_html)
+        self.assertIn("/semi.js", semi_html)
+        self.assertNotIn("/semi.css", other)
+        self.assertNotIn("/semi.js", other)
+
+    def test_sections_have_anchors(self):
+        anchors = [a for a, _t, _l in layout.extract_sections(semi.render())]
+        self.assertEqual(len(anchors), len(set(anchors)))
+        for want in ("map", "path", "design", "manufacture", "backend", "upstream", "notes"):
+            self.assertIn(want, anchors)
+
+
+if __name__ == "__main__":
+    unittest.main()

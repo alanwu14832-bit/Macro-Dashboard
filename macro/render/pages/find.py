@@ -13,7 +13,7 @@ from __future__ import annotations
 import json
 
 from ..html import esc, section
-from ..layout import ICONS, NAV
+from ..layout import ICONS, NAV, SUBPAGES
 
 
 def _icon(name: str) -> str:
@@ -60,6 +60,9 @@ def build_index(section_map: dict | None = None,
         entries.append({"t": label, "u": href, "k": "page", "c": group or "總覽"})
 
     page_titles = {href: label for href, label, _i, _g in NAV}
+    for href, (parent, label) in SUBPAGES.items():
+        entries.append({"t": label, "u": href, "k": "page", "c": page_titles.get(parent, parent)})
+        page_titles[href] = label
     for path, sections in (section_map or {}).items():
         for anchor, title, _level in sections:
             entries.append({"t": title, "u": f"{path}#{anchor}", "k": "section",

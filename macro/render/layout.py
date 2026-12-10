@@ -41,7 +41,21 @@ ICONS = {
     "sources": "M12 3l8 4v6c0 4-3.4 7.2-8 8-4.6-.8-8-4-8-8V7zM9 12l2 2 4-4",
     # 一頁報紙摺起來：晨報
     "morning": "M4 4h12v16H6a2 2 0 0 1-2-2zM16 8h4v10a2 2 0 0 1-2 2h-2M7 8h6M7 12h6M7 16h3",
+    # 一顆晶片：方形本體加四邊的接腳
+    "semi": "M7 7h10v10H7zM10 10h4v4h-4zM9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4",
     "deepdive": "M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4M14 3l5 5M14 3v5h5M8 9h3M8 13h4M16 14a3 3 0 1 0 0 6 3 3 0 0 0 0-6M21 21l-2.2-2.2",
+}
+
+# 掛在某個 NAV 項目底下的子頁：自己有區塊目錄與搜尋條目，但不佔側欄一項。
+# 值是（側欄停在哪一項, 搜尋結果裡顯示的頁名）。
+SUBPAGES = {
+    "/semi/fab/": ("/semi/", "半導體｜晶圓製造前段"),
+}
+
+# 只有某些頁要載入的樣式與腳本（路徑前綴 → 檔名，不含副檔名）。
+# 半導體頁的圖與捲動敘事不該讓其他二十幾頁一起下載。
+PAGE_ASSETS = {
+    "/semi/": ("semi",),
 }
 
 # (href, label, icon, group). Grouping is what makes 15 items scannable.
@@ -58,6 +72,9 @@ NAV = [
     # 「循環走到哪裡」→「價格反映了多少」，跟美國那一組同一個順序。
     ("/taiwan/", "台灣總經", "twmacro", "台灣"),
     ("/tw/", "台股", "twstock", "台灣"),
+
+    # 產業：一個產業一頁總覽，底下的章節（/semi/fab/…）掛在它名下，不另佔一項。
+    ("/semi/", "半導體", "semi", "產業"),
 
     ("/news/", "國際新聞", "news", "全球與市場"),
     ("/global/", "全球對照", "global", "全球與市場"),
@@ -340,7 +357,8 @@ def asset_version() -> str:
     """
     stamp = 0.0
     for name in ("style.css", "margin.css", "front.js", "chart.js", "sidebar.js",
-                 "quotes.js", "explore.js", "account.js", "expense.js"):
+                 "quotes.js", "explore.js", "account.js", "expense.js",
+                 "semi.css", "semi.js"):
         candidate = os.path.join(paths.STATIC_DIR, name)
         if os.path.exists(candidate):
             stamp = max(stamp, os.path.getmtime(candidate))
@@ -368,14 +386,25 @@ def extract_sections(body: str) -> list[tuple[str, str, int]]:
 def page(*, title: str, path: str, body: str, lede: str = "",
          heading: str = "", updated: str = "", description: str = "",
          sections: dict[str, list[tuple[str, str]]] | None = None,
-         nav_path: str = "") -> str:
+         nav_path: str = "", assets: tuple[str, ...] = ()) -> str:
     """nav_path：側欄要標成「目前頁」的那一項。
+
+    assets：只有這一頁要載入的樣式與腳本（檔名不含副檔名，例如 ("semi",) 會載入
+    semi.css 與 semi.js）。不給就照 PAGE_ASSETS 依路徑決定。
 
     深度專題的文章頁各有各的網址，但在側欄裡應該仍然是「深度專題」亮著，
     否則讀者一點進文章，側欄就整個失去位置感。
     """
     version = asset_version()
     front = path == "/"
+    if not assets:
+        assets = tuple(name for prefix, names in PAGE_ASSETS.items()
+                       if path.startswith(prefix) for name in names)
+    nav_path = nav_path or SUBPAGES.get(path, ("",))[0]
+    extra_css = "".join(f'<link rel="stylesheet" href="/{esc(name)}.css?v={version}">\n'
+                        for name in assets)
+    extra_js = "".join(f'<script src="/{esc(name)}.js?v={version}" defer></script>\n'
+                       for name in assets)
     page_title = SITE_NAME if front else f"{title}｜{SITE_NAME}"
 
     head_block = ""
@@ -416,7 +445,7 @@ def page(*, title: str, path: str, body: str, lede: str = "",
 <link rel="preload" href="/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css?v={version}">
 <link rel="stylesheet" href="/margin.css?v={version}">
-<link rel="icon" href="data:image/svg+xml,{MARK_SVG}">
+{extra_css}<link rel="icon" href="data:image/svg+xml,{MARK_SVG}">
 <script>{BOOT}</script>
 </head>
 <body class="mg {'is-front' if front else 'is-page'}">
@@ -477,7 +506,7 @@ def page(*, title: str, path: str, body: str, lede: str = "",
 <script src="/explore.js?v={version}" defer></script>
 <script src="/notify.js?v={version}" defer></script>
 {f'<script src="/front.js?v={version}" defer></script>' if front else ""}
-<script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js"));</script>
+{extra_js}<script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js"));</script>
 </body>
 </html>
 """
