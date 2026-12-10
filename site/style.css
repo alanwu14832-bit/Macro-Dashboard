@@ -2034,6 +2034,16 @@ html.still .enter { opacity: 1; transform: none; transition: none; }   /* ?still
 .pg .mb-date { color: var(--ink); font-variant-numeric: tabular-nums; }
 .pg .mb-stale { margin: 0 0 var(--s4); padding: var(--s3) 0 var(--s3) var(--s3); border-left: 2px solid var(--critical); font-size: var(--t-15); line-height: var(--lh-15); color: var(--ink-2); }
 .pg .mb-stale strong { display: block; color: var(--critical-ink); font-weight: var(--w-bold); }
+/* 補寫按鈕（今天沒出刊才由 JS 打開）。線不是盒子；輸入框 16px 是為了 iOS 不自動放大 */
+.pg .mb-make { margin: 0 0 var(--s4); padding: var(--s3) 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); font-size: var(--t-15); line-height: var(--lh-15); color: var(--ink-2); }
+.pg .mb-make p { margin: 0; }
+.pg .mb-make form { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s3); }
+.pg .mb-make input { flex: 1 1 10em; min-width: 0; padding: var(--s2) var(--s3); font-size: var(--t-16); line-height: var(--lh-14); background: var(--surface); color: var(--ink); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); }
+.pg .mb-make button { padding: var(--s2) var(--s4); font-size: var(--t-15); line-height: var(--lh-14); font-weight: var(--w-semibold); cursor: pointer; background: var(--ink); color: var(--page); border: none; border-radius: var(--radius-sm); }
+.pg .mb-make form[hidden] { display: none; }
+.pg .mb-make button:disabled { opacity: .5; cursor: default; }
+.pg .mb-make-note:empty { display: none; }
+.pg .mb-make-note { margin-top: var(--s2); color: var(--critical-ink); }
 .pg .mb-title { margin: 0 0 var(--s3); font-family: var(--ming); font-size: var(--t-30); line-height: var(--lh-30); font-weight: var(--w-bold); text-wrap: balance; }
 .pg .mb-lede { margin: 0; font-size: var(--t-18); line-height: var(--lead-prose); color: var(--ink); }
 .pg .mb-story + .mb-story { margin-top: var(--s8); padding-top: var(--s6); border-top: 1px solid var(--hair); }
