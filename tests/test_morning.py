@@ -300,6 +300,7 @@ class Storage(unittest.TestCase):
         self.put("failed-2026-10-15.json", {"reason": "檢查沒過", "usage": {"cost_usd": 0.7}})
         self.assertFalse(morning_brief.due(DAY, scheduled=True, hour=7)[0])
         self.assertTrue(morning_brief.due(DAY, scheduled=False, hour=7)[0])      # 手動可以
+        self.assertFalse(morning_brief.due(DAY, scheduled=False, hour=7, once=True)[0])  # 補寫按鈕不行
         self.put("failed-2026-10-15.json", {"reason": "沒有金鑰", "usage": {"cost_usd": 0}})
         self.assertTrue(morning_brief.due(DAY, scheduled=True, hour=7)[0])       # 沒花錢就再試
 

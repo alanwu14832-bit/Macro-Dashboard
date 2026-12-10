@@ -374,15 +374,17 @@ def output(**values) -> None:
         print(lines, end="")
 
 
-def due(day: date, *, scheduled: bool, hour: int) -> tuple[bool, str]:
-    """今天該不該寫。同一期只寫一次；花過錢卻沒寫成的那天，排程不再重試（手動可以）。"""
+def due(day: date, *, scheduled: bool, hour: int, once: bool = False) -> tuple[bool, str]:
+    """今天該不該寫。同一期只寫一次；花過錢卻沒寫成的那天，排程不再重試（手動可以）。
+
+    once：頁面上的補寫按鈕觸發的那一輪。不受出刊時段限制，但跟排程一樣不重寫花過錢的那天。"""
     if os.path.exists(morning.path_for(day)):
         return False, f"{day} 這一期已經出刊"
     if scheduled and not WINDOW[0] <= hour < WINDOW[1]:
         return False, f"台北 {hour} 點不在排程的出刊時段（{WINDOW[0]}–{WINDOW[1]} 點）"
     record = morning.failure(day)
-    if scheduled and record and float(((record.get("usage") or {}).get("cost_usd")) or 0) > 0:
-        return False, f"{day} 已經寫過一次沒成（{record.get('reason')}），排程不再花錢重試；要重寫請手動觸發"
+    if (scheduled or once) and record and float(((record.get("usage") or {}).get("cost_usd")) or 0) > 0:
+        return False, f"{day} 已經寫過一次沒成（{record.get('reason')}），排程與補寫按鈕不再花錢重試；要重寫請到 Actions 手動觸發"
     return True, "今天還沒出刊"
 
 
@@ -428,7 +430,8 @@ def main() -> int:
     scheduled = os.environ.get("GITHUB_EVENT_NAME") == "schedule"
 
     if args.check:
-        ok, why = due(day, scheduled=scheduled, hour=now.hour)
+        once = os.environ.get("MORNING_ONCE", "").lower() == "true"
+        ok, why = due(day, scheduled=scheduled, hour=now.hour, once=once)
         print(f"晨報 {day}：{why}")
         output(due="true" if ok else "false", date=day.isoformat())
         return 0

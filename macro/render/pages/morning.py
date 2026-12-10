@@ -57,6 +57,75 @@ def stale_notice(latest: dict, today: date, reason: str = "") -> str:
             f'下面的市場與行程都停在 {_short(latest["day"])}。</p>')
 
 
+def make_box(latest: dict) -> str:
+    """今天沒有出刊時的補寫按鈕（api/morning.js）。
+
+    頁面是靜態的，建置當下的「今天」到了隔天就不是今天了，所以要不要顯示由瀏覽器決定：
+    最近一期的日期早於台北的今天、後端也說今天還能寫，才把這一塊打開。沒有 JS 就不出現。
+    """
+    return (f'<div class="mb-make" id="mb-make" data-latest="{esc(latest["date"])}" hidden>'
+            '<p id="mb-make-say"></p>'
+            '<form id="mb-make-form" hidden>'
+            '<label class="sr-only" for="mb-make-code">通行碼</label>'
+            '<input id="mb-make-code" type="password" autocomplete="off" placeholder="通行碼" required>'
+            '<button type="submit">產生今天的晨報</button></form>'
+            '<p class="mb-make-note" id="mb-make-note" role="status" aria-live="polite"></p>'
+            '</div>' + _MAKE_JS)
+
+
+_MAKE_JS = """<script>
+(function () {
+  var box = document.getElementById("mb-make");
+  if (!box || !window.fetch) return;
+  var say = document.getElementById("mb-make-say"), form = document.getElementById("mb-make-form"),
+      code = document.getElementById("mb-make-code"), note = document.getElementById("mb-make-note"),
+      button = form.querySelector("button");
+  var today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+  if (box.dataset.latest >= today) return;
+  var label = Number(today.slice(5, 7)) + "/" + Number(today.slice(8, 10));
+  var TEXT = {
+    published: "今天（" + label + "）這一期已經寫好，頁面正在更新，過幾分鐘重新整理。",
+    failed: "今天（" + label + "）已經寫過一次沒有成功，今天不再重寫。",
+    running: "今天（" + label + "）這一期正在寫，大約 15 分鐘後重新整理這一頁。",
+    early: "台北早上 6 點之後才能產生今天這一期。"
+  };
+  function stored() { try { return localStorage.getItem("morning-code") || ""; } catch (e) { return ""; } }
+  function store(v) { try { v ? localStorage.setItem("morning-code", v) : localStorage.removeItem("morning-code"); } catch (e) {} }
+  function show(state) {
+    box.hidden = false;
+    if (state === "idle") {
+      say.textContent = "可以現在產生今天（" + label + "）這一期，大約 15 分鐘後出現在這一頁；一天只能產生一次。";
+      form.hidden = false;
+      code.value = stored();
+    } else {
+      say.textContent = TEXT[state] || "";
+      form.hidden = true;
+    }
+  }
+  fetch("/api/morning", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+    if (d && d.configured && d.state) show(d.state);
+  }).catch(function () {});
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    button.disabled = true;
+    note.textContent = "送出中…";
+    fetch("/api/morning", { method: "POST", headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ code: code.value }) })
+      .then(function (r) { return r.json().then(function (d) { return { status: r.status, d: d }; }); })
+      .then(function (x) {
+        button.disabled = false;
+        note.textContent = "";
+        if (x.status === 202) { store(code.value); show("running"); }
+        else if (x.status === 409) { show(x.d.state); }
+        else if (x.status === 401) { store(""); code.value = ""; note.textContent = "通行碼不對，沒有送出。"; code.focus(); }
+        else { note.textContent = "沒有送出：" + ((x.d && x.d.error) || "伺服器沒有回應") + "。"; }
+      })
+      .catch(function () { button.disabled = false; note.textContent = "沒有送出：連不上伺服器。"; });
+  });
+})();
+</script>"""
+
+
 def article(issue: dict, *, notice: str = "") -> str:
     """一期的全文：抬頭、導言、要聞、四個固定欄目、這篇怎麼來的。"""
     out = [f'<div class="mb-head">{_meta(issue)}{notice}'
@@ -125,7 +194,7 @@ def render_index(issues: list[dict], *, today: date | None = None, reason: str =
                        '<p class="note">還沒有任何一期。晨報每天台北 7 點前後出刊，'
                        '第一期寫成之後會出現在這裡。</p>')
     latest = issues[0]
-    body = article(latest, notice=stale_notice(latest, today, reason))
+    body = article(latest, notice=stale_notice(latest, today, reason) + make_box(latest))
     body += section("past", "往期", _past(issues, current=latest),
                     note=f"共 {len(issues)} 期，新的在上面")
     return body
