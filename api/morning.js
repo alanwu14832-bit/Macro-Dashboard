@@ -122,11 +122,15 @@ module.exports = async (req, res) => {
     const { today, state } = await currentState();
     if (state !== "idle") return res.status(409).json({ today, state });
     lastDispatch = Date.now();
-    const r = await github(`/actions/workflows/${WORKFLOW}/dispatches`, {
+    const dispatch = (payload) => github(`/actions/workflows/${WORKFLOW}/dispatches`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ref: "main", inputs: { once: "true" } }),
+      body: JSON.stringify(payload),
     });
+    let r = await dispatch({ ref: "main", inputs: { once: "true" } });
+    // main 上的 morning.yml 還沒有 once 這個輸入時 GitHub 回 422（預覽分支先於合併的那段時間）：
+    // 不帶輸入再送一次。前面三道門已經擋過，少的只是 workflow 那一層保險。
+    if (r.status === 422) r = await dispatch({ ref: "main" });
     if (r.status !== 204) {
       lastDispatch = 0;
       return res.status(502).json({ error: `GitHub 沒有接受（${r.status}）` });
