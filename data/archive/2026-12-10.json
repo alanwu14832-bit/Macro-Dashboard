@@ -1,6 +1,6 @@
 {
  "date": "2026-12-10",
- "generated_at": "2026-12-10T21:44:45+08:00",
+ "generated_at": "2026-12-10T22:11:12+08:00",
  "signals": [
   {
    "key": "core_pce_above_target",
@@ -15,7 +15,15 @@
    "headline": "核心 CPI 近三月年化高於年增率，通膨在再加速",
    "direction": "hawkish",
    "severity": "high",
-   "evidence": "近三月年化 3.7%，年增 2.6%",
+   "evidence": "近三月年化 3.6%，年增 2.9%",
+   "module": "物價"
+  },
+  {
+   "key": "supercore_sticky",
+   "headline": "核心服務除住房卡在目標之上",
+   "direction": "hawkish",
+   "severity": "high",
+   "evidence": "年增 3.6%，已連 66 個月高於 2.5%",
    "module": "物價"
   },
   {
@@ -39,7 +47,7 @@
    "headline": "剔除極端值後通膨不比核心低，漲勢是全面性的",
    "direction": "hawkish",
    "severity": "medium",
-   "evidence": "核心 2.6%，剔除極端值均值 3.7%",
+   "evidence": "核心 2.9%，剔除極端值均值 3.7%",
    "module": "物價"
   },
   {
@@ -67,14 +75,6 @@
    "module": "利率"
   },
   {
-   "key": "supercore_sticky",
-   "headline": "核心服務除住房卡在目標之上",
-   "direction": "hawkish",
-   "severity": "medium",
-   "evidence": "年增 3.2%，已連 65 個月高於 2.5%",
-   "module": "物價"
-  },
-  {
    "key": "tw_export_orders_contracting",
    "headline": "台灣外銷訂單動向指數低於 50，看減家數多於看增",
    "direction": "neutral",
@@ -96,7 +96,7 @@
   "hawkish": 5,
   "dovish": 4,
   "neutral": 2,
-  "score": 4,
+  "score": 5,
   "tilt": "偏升息"
  },
  "scenario": {
@@ -111,9 +111,9 @@
   "payrolls_3m": 47.0,
   "breakeven": 57.64704,
   "unemployment": 4.0,
-  "core_cpi": 2.5643583511686607,
+  "core_cpi": 2.888098660815608,
   "core_pce": 3.26111744583808,
-  "supercore": 3.2293721989494317,
+  "supercore": 3.558642438515114,
   "ten_year": 5.01,
   "real_ten_year": 2.88,
   "policy_upper": 4.25,
@@ -134,7 +134,7 @@
  },
  "as_of": {
   "labor": "2026-11-01",
-  "inflation": "2026-10-01",
+  "inflation": "2026-11-01",
   "rates": "2026-12-08"
  }
 }
