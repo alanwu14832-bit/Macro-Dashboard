@@ -36,6 +36,7 @@ from macro.render.pages import (archive as archive_page,
                                 semi_design as semi_design_page,
                                 semi_fab as semi_fab_page,
                                 semi_packaging as semi_packaging_page,
+                                semi_pcb as semi_pcb_page,
                                 semi_segments as semi_segments_page,
                                 morning as morning_page,
                                 commodities as commodities_page,
@@ -404,7 +405,10 @@ def main() -> int:
         ("/semi/packaging/", "封裝與測試", "封裝與測試：晶圓怎麼變成一顆晶片",
          "測、磨、切、黏、打線、封膠、植球、再測。晶圓做好之後的十個步驟，以及把好幾顆晶片做成一顆的先進封裝。",
          lambda: semi_packaging_page.render(ctx)),
-        # 二十一個環節頁：/semi/seg/<鍵>/
+        ("/semi/pcb/", "電路板製程", "電路板製程：從玻纖布到一片多層板",
+         "含浸、熱壓、曝光、蝕刻、壓合、鑽孔、鍍銅、防焊。銅箔基板怎麼做出來，電路板廠又怎麼把它變成一片多層板。",
+         lambda: semi_pcb_page.render(ctx)),
+        # 環節頁：/semi/seg/<鍵>/
         *[(semi_segments_page.path(k), semi_page.SEGMENTS[k]["name"], semi_segments_page.title(k),
            semi_segments_page.lede(k), (lambda k=k: semi_segments_page.render(k, ctx)))
           for k in semi_segments_page.order()],

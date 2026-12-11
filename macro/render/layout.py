@@ -53,7 +53,8 @@ SUBPAGES = {
     "/semi/design/": ("/semi/", "半導體｜IC 設計流程"),
     "/semi/fab/": ("/semi/", "半導體｜晶圓製造前段"),
     "/semi/packaging/": ("/semi/", "半導體｜封裝與測試"),
-    # 二十一個環節頁（順序同總覽頁的分組；名稱要跟 semi.SEGMENTS 一致，測試會擋）
+    "/semi/pcb/": ("/semi/", "半導體｜電路板製程"),
+    # 環節頁（順序同總覽頁的分組；名稱要跟 semi.SEGMENTS 一致，測試會擋）
     "/semi/seg/fabless/": ("/semi/", "半導體｜IC 設計"),
     "/semi/seg/asic/": ("/semi/", "半導體｜設計服務"),
     "/semi/seg/ip/": ("/semi/", "半導體｜矽智財"),
@@ -75,6 +76,11 @@ SUBPAGES = {
     "/semi/seg/analysis/": ("/semi/", "半導體｜檢測分析與再生晶圓"),
     "/semi/seg/distribution/": ("/semi/", "半導體｜通路"),
     "/semi/seg/module/": ("/semi/", "半導體｜記憶體模組"),
+    "/semi/seg/pcb/": ("/semi/", "半導體｜印刷電路板"),
+    "/semi/seg/fpc/": ("/semi/", "半導體｜軟板"),
+    "/semi/seg/ccl/": ("/semi/", "半導體｜銅箔基板"),
+    "/semi/seg/pcbmat/": ("/semi/", "半導體｜基板原料"),
+    "/semi/seg/pcbeq/": ("/semi/", "半導體｜電路板設備與耗材"),
 }
 
 # 只有某些頁要載入的樣式與腳本（路徑前綴 → 檔名，不含副檔名）。
