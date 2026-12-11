@@ -42,7 +42,7 @@ def _group_table(keys: tuple[str, ...], groups: dict[str, list[str]]) -> str:
             continue
         seg = semi.SEGMENTS[key]
         bodies += (f'<tbody data-seg="{key}" id="cx-{key}"><tr class="cx-h"><th colspan="3">'
-                   f'<a href="/semi/#seg-{key}">{esc(seg["name"])}</a>'
+                   f'<a href="/semi/seg/{key}/">{esc(seg["name"])}</a>'
                    f'<span class="cx-n">{len(codes)} 家</span></th></tr>'
                    + "".join(_row(c) for c in codes) + "</tbody>")
     return ('<div class="table-wrap"><table class="sm-table cx"><thead><tr><th>公司</th>'

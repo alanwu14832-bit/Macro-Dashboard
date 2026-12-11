@@ -320,14 +320,15 @@ def _segment(key: str) -> str:
     n = segment_count(key)
     if n > len(seg["tw"]):
         tw += f'<a class="sg-all" href="/semi/companies/#cx-{key}">這一段全部 {n} 家 →</a>'
-    return (f'<article class="sg" id="seg-{key}"><h3>{esc(seg["name"])}</h3>'
+    return (f'<article class="sg" id="seg-{key}"><h3><a href="/semi/seg/{key}/">{esc(seg["name"])}</a></h3>'
             f'<p class="sg-does">{esc(seg["does"])}</p>'
             '<dl>'
             f'<dt>怎麼收錢</dt><dd>{esc(seg["money"])}</dd>'
             f'<dt>進入門檻</dt><dd>{esc(seg["moat"])}</dd>'
             f'<dt>全球主要廠商</dt><dd>{world}</dd>'
             f'<dt>台股公司</dt><dd>{tw}</dd>'
-            '</dl></article>')
+            '</dl>'
+            f'<a class="sg-more" href="/semi/seg/{key}/">概況、景氣循環、上下游與名詞 →</a></article>')
 
 
 def _chapters() -> str:

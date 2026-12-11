@@ -53,6 +53,28 @@ SUBPAGES = {
     "/semi/design/": ("/semi/", "半導體｜IC 設計流程"),
     "/semi/fab/": ("/semi/", "半導體｜晶圓製造前段"),
     "/semi/packaging/": ("/semi/", "半導體｜封裝與測試"),
+    # 二十一個環節頁（順序同總覽頁的分組；名稱要跟 semi.SEGMENTS 一致，測試會擋）
+    "/semi/seg/fabless/": ("/semi/", "半導體｜IC 設計"),
+    "/semi/seg/asic/": ("/semi/", "半導體｜設計服務"),
+    "/semi/seg/ip/": ("/semi/", "半導體｜矽智財"),
+    "/semi/seg/eda/": ("/semi/", "半導體｜設計軟體（EDA）"),
+    "/semi/seg/foundry/": ("/semi/", "半導體｜晶圓代工"),
+    "/semi/seg/memory/": ("/semi/", "半導體｜記憶體"),
+    "/semi/seg/compound/": ("/semi/", "半導體｜化合物半導體"),
+    "/semi/seg/power/": ("/semi/", "半導體｜功率與分離式元件"),
+    "/semi/seg/packaging/": ("/semi/", "半導體｜封裝"),
+    "/semi/seg/testing/": ("/semi/", "半導體｜測試"),
+    "/semi/seg/probe/": ("/semi/", "半導體｜測試介面"),
+    "/semi/seg/substrate/": ("/semi/", "半導體｜IC 載板"),
+    "/semi/seg/leadframe/": ("/semi/", "半導體｜導線架與散熱片"),
+    "/semi/seg/wafer/": ("/semi/", "半導體｜矽晶圓"),
+    "/semi/seg/mask/": ("/semi/", "半導體｜光罩"),
+    "/semi/seg/equipment/": ("/semi/", "半導體｜設備與零組件"),
+    "/semi/seg/materials/": ("/semi/", "半導體｜材料與化學品"),
+    "/semi/seg/facility/": ("/semi/", "半導體｜廠務與無塵室"),
+    "/semi/seg/analysis/": ("/semi/", "半導體｜檢測分析與再生晶圓"),
+    "/semi/seg/distribution/": ("/semi/", "半導體｜通路"),
+    "/semi/seg/module/": ("/semi/", "半導體｜記憶體模組"),
 }
 
 # 只有某些頁要載入的樣式與腳本（路徑前綴 → 檔名，不含副檔名）。
