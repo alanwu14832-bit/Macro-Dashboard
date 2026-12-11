@@ -29,13 +29,19 @@
   --m-sn: #d4d6da;      /* 錫球、凸塊 */
   --m-wire: #a27b2f;    /* 焊線（金或銅）：刻意比螢光筆黃暗很多 */
   --m-tape: #a7c7e6;    /* 研磨與切割用的膠帶 */
+  --m-fiber: #ebe8dc;   /* 玻纖 */
+  --m-resin: #e6c49a;   /* 樹脂、膠片 */
+  --m-core: #c4b48c;    /* 硬化後的基板 */
+  --m-mask: #6e9f83;    /* 防焊漆（實物多半是綠色；刻意壓低彩度，跟站上的綠分開） */
+  --m-pi: #c9a46a;      /* 聚醯亞胺薄膜 */
+  --m-au: #c7a249;      /* 金（表面處理） */
 }
 :root[data-theme="dark"] {
   --m-si: #5b6672; --m-wafer: #6466a0; --m-ox: #3f7379; --m-poly: #84753c; --m-pr: #aa5e42;
   --m-prx: #7459b0; --m-dope: #2f8878; --m-ild: #5f5a47; --m-w: #9ba1a9; --m-cu: #b8733c;
   --m-uv: #a58cff; --m-plasma: #e87fb0; --m-ion: #45c2b0; --m-gas: #86aed4; --m-liquid: #6aa3c4;
   --m-heat: #f08a3c; --m-glass: #5b8498; --m-pad: #5a5648;
-  --m-sub: #7a6a52; --m-mold: #2c2e32; --m-paste: #6c675d; --m-sn: #a4a8ae; --m-wire: #c9a35a; --m-tape: #4f7397;
+  --m-sub: #7a6a52; --m-mold: #2c2e32; --m-paste: #6c675d; --m-sn: #a4a8ae; --m-wire: #c9a35a; --m-tape: #4f7397; --m-fiber: #7d7a6c; --m-resin: #8c7448; --m-core: #6e6550; --m-mask: #3f6b52; --m-pi: #8a7044; --m-au: #c9a35a;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -43,7 +49,7 @@
     --m-prx: #7459b0; --m-dope: #2f8878; --m-ild: #5f5a47; --m-w: #9ba1a9; --m-cu: #b8733c;
     --m-uv: #a58cff; --m-plasma: #e87fb0; --m-ion: #45c2b0; --m-gas: #86aed4; --m-liquid: #6aa3c4;
     --m-heat: #f08a3c; --m-glass: #5b8498; --m-pad: #5a5648;
-    --m-sub: #7a6a52; --m-mold: #2c2e32; --m-paste: #6c675d; --m-sn: #a4a8ae; --m-wire: #c9a35a; --m-tape: #4f7397;
+    --m-sub: #7a6a52; --m-mold: #2c2e32; --m-paste: #6c675d; --m-sn: #a4a8ae; --m-wire: #c9a35a; --m-tape: #4f7397; --m-fiber: #7d7a6c; --m-resin: #8c7448; --m-core: #6e6550; --m-mask: #3f6b52; --m-pi: #8a7044; --m-au: #c9a35a;
   }
 }
 
@@ -287,7 +293,7 @@ i.m-ild { background: var(--m-ild); } i.m-w { background: var(--m-w); } i.m-cu {
 .sx-more { margin-top: var(--s25); font-size: var(--t-14); line-height: var(--lead-ui); font-weight: var(--w-semibold); }
 
 /* 供應鏈地圖：四個直欄，由左到右是晶片經過的順序 */
-.mp { display: grid; grid-template-columns: 2fr 3fr 2fr 1.3fr; gap: 0 var(--s4); align-items: start; border-top: 3px solid var(--ink); }
+.mp { display: grid; grid-template-columns: 2fr 3fr 2fr 1.3fr 2fr; gap: 0 var(--s4); align-items: start; border-top: 3px solid var(--ink); }
 .mp-col { position: relative; padding: var(--s25) 0 var(--s3); }
 .mp-col + .mp-col::before { content: "→"; position: absolute; left: calc(-1 * var(--s4)); width: var(--s4); top: var(--s25);
   text-align: center; font: var(--w-regular) var(--t-15)/var(--lh-18) var(--latin), serif; color: var(--ink-muted); }
@@ -338,13 +344,13 @@ a.ch:active { background: var(--ink); color: var(--page); }
   .mp { grid-template-columns: 1fr 1fr; gap: 0 var(--s4); }
   .mp-col { border-top: 1px solid var(--border); }
   .mp-col:nth-child(-n+2) { border-top: 0; }
-  .mp-col:nth-child(3)::before { content: none; }
+  .mp-col:nth-child(3)::before, .mp-col:nth-child(5)::before { content: none; }
 }
 @media (max-width: 760px) {
   .mp { grid-template-columns: minmax(0, 1fr); }
   .mp-col:nth-child(2) { border-top: 1px solid var(--border); }
   .mp-col + .mp-col::before { content: "↓"; position: static; display: block; width: auto; text-align: left; margin: calc(-1 * var(--s1)) 0 var(--s1); }
-  .mp-col:nth-child(3)::before { content: "↓"; }
+  .mp-col:nth-child(3)::before, .mp-col:nth-child(5)::before { content: "↓"; }
   .mp-end { justify-content: flex-start; }
   .sgs, .chs { grid-template-columns: minmax(0, 1fr); }
   .sg dl { grid-template-columns: 5.5em minmax(0, 1fr); }
@@ -510,4 +516,37 @@ a.fl-n:hover { background: var(--surface-sunken); }
   .fl-a { transform: rotate(90deg); justify-self: center; }
   .sgp { grid-template-columns: 1fr 1fr; }
   .sgp-h { grid-column: 1 / -1; grid-row: 2; text-align: center; }
+}
+
+/* ============================================================ 電路板 ==== */
+.m-fiber { fill: var(--m-fiber); stroke: var(--ink); stroke-width: .4; } .m-resin { fill: var(--m-resin); }
+.m-core { fill: var(--m-core); } .m-mask { fill: var(--m-mask); } .m-au { fill: var(--m-au); } .m-pi { fill: var(--m-pi); }
+i.m-fiber { background: var(--m-fiber); } i.m-resin { background: var(--m-resin); } i.m-core { background: var(--m-core); }
+i.m-mask { background: var(--m-mask); } i.m-au { background: var(--m-au); } i.m-pi { background: var(--m-pi); }
+.warp { fill: none; stroke: var(--ink); stroke-width: .6; opacity: .5; }
+.fiber .f-t, .fiber .f-l, .fiber .f-r, .resin .f-t, .resin .f-l, .resin .f-r, .cu .f-t, .cu .f-l, .cu .f-r,
+.film .f-t, .film .f-l, .film .f-r, .board .f-t, .board .f-l, .board .f-r, .anode .f-t, .anode .f-l, .anode .f-r { stroke: var(--ink); stroke-width: .8; }
+.fiber .f-t, .fiber .f-l { fill: var(--m-fiber); } .fiber .f-r { fill: var(--surface-sunken); }
+.resin .f-t { fill: var(--m-resin); } .resin .f-l, .resin .f-r { fill: var(--m-resin); filter: brightness(.88); }
+.cu .f-t { fill: var(--m-cu); } .cu .f-l, .cu .f-r { fill: var(--m-cu); filter: brightness(.85); }
+.film .f-t { fill: var(--m-pr); fill-opacity: .85; } .film .f-l, .film .f-r { fill: var(--m-pr); }
+.board .f-t { fill: var(--m-core); } .board .f-l { fill: var(--surface-sunken); } .board .f-r { fill: var(--grid); }
+.board.mask .f-t { fill: var(--m-mask); }
+.anode .f-t, .anode .f-l, .anode .f-r { fill: var(--m-cu); fill-opacity: .55; }
+.tank .f-t { fill: none; stroke: var(--ink); stroke-width: .8; }
+.tank .f-l, .tank .f-r { fill: var(--surface); fill-opacity: .25; stroke: var(--ink); stroke-width: .8; }
+.bath { fill: var(--m-liquid); opacity: .35; }
+.resin-top { fill: var(--m-resin); opacity: .9; }
+.mask-top { fill: var(--m-mask); }
+.web { fill: none; stroke: var(--m-fiber); stroke-width: 3.2; stroke-linejoin: round; }
+.weave line { stroke: var(--ink); stroke-width: .5; vector-effect: non-scaling-stroke; opacity: .35; }
+.ray { stroke: var(--m-uv); stroke-width: 2; stroke-dasharray: 4 4; opacity: .7; }
+.hole-d { fill: var(--ink); }
+.bit .f-l, .bit .f-t { fill: var(--ink-2); stroke: var(--ink); stroke-width: .5; }
+.rain.plate-x line { stroke: var(--m-cu); }
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not(.still) .sx-scene.on .ray { animation: sx-dash .7s linear infinite; }
+  html.js:not(.still) .sx-scene.on .probe-a { animation: sx-sweep 2.6s ease-in-out infinite alternate; }
+  html.js:not(.still) .sx-scene.on .probe-b { animation: sx-sweep 3.1s ease-in-out infinite alternate-reverse; }
+  html.js:not(.still) .sx-scene.on .web { stroke-dasharray: 6 4; animation: sx-dash 1s linear infinite reverse; }
 }
