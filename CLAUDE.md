@@ -521,9 +521,12 @@ bug：頁面上的「最後更新」標著台北卻差 8 小時；每日存檔�
 ## 產業頁（/semi/…，手寫內容，不吃資料）
 
 `/semi/` 是半導體產業總覽（供應鏈地圖、一顆晶片的六站、每個環節的說明），
-`/semi/fab/` 是「晶圓製造前段」、`/semi/packaging/` 是「封裝與測試」的圖解章節。
-之後的章節（IC 設計）照同一套做：頁面一個 `pages/semi_<章>.py`（`STEPS`、`FINAL`、`story()`），
+`/semi/design/` 是「IC 設計流程」、`/semi/fab/` 是「晶圓製造前段」、`/semi/packaging/` 是「封裝與測試」
+的圖解章節。每章一個 `pages/semi_<章>.py`（`STEPS`、`FINAL`、`story()`）。
 後段的圖在 `render/semi_art_back.py`（機台登記進 `semi_art.SCENES`）。
+設計沒有機台：圖在 `render/semi_art_design.py`，左邊是抽象層的階梯（`LEVELS`，每一步落在一層），
+右邊是那一層的平面示意，只用紙色與墨線（佈局的金屬線例外，用銅色）；
+右上角的工具名來自步驟的 `data-mach`。
 
 - **不是投資建議，也不評價公司。** 每個環節固定回答五件事：做什麼、怎麼收錢、進入門檻、
   全球主要廠商、台股公司。只描述產業怎麼運作。`tests/test_semi.py` 擋「買進、看好、目標價」這類字眼。

@@ -7,10 +7,11 @@
 import re
 import unittest
 
-from macro.render import layout, semi_art as art, semi_art_back as back
-from macro.render.pages import semi, semi_data, semi_fab, semi_packaging
+from macro.render import layout, semi_art as art, semi_art_back as back, semi_art_design as design_art
+from macro.render.pages import semi, semi_data, semi_design, semi_fab, semi_packaging
 
-CHAPTERS = (semi_fab, semi_packaging)
+CHAPTERS = (semi_fab, semi_packaging)          # 有機台圖的章節
+ALL_CHAPTERS = (semi_design, semi_fab, semi_packaging)
 
 
 class Companies(unittest.TestCase):
@@ -27,8 +28,8 @@ class Companies(unittest.TestCase):
             self.assertTrue(url.endswith(f"/{code}.TW" if market == "L" else f"/{code}.TWO"), url)
 
     def test_every_company_is_placed_and_every_code_is_known(self):
-        in_steps = {c for page in CHAPTERS for step in page.STEPS for c in step["who"][1]}
-        in_tables = {c for _n, _w, codes in semi_packaging.WHO for c in codes}
+        in_steps = {c for page in ALL_CHAPTERS for step in page.STEPS for c in step["who"][1]}
+        in_tables = {c for page in (semi_packaging, semi_design) for _n, _w, codes in page.WHO for c in codes}
         self.assertEqual((in_steps | in_tables) - set(semi_data.COMPANIES), set())
         used = semi.used_codes() | in_steps | in_tables
         self.assertEqual(set(semi_data.COMPANIES) - used, set(), "名單裡有公司沒被任何環節用到")
@@ -70,7 +71,7 @@ class Segments(unittest.TestCase):
                 self.assertIn(key, semi.SEGMENTS)
 
     def test_no_advice_wording(self):
-        body = semi.render() + "".join(page.render() for page in CHAPTERS)
+        body = semi.render() + "".join(page.render() for page in ALL_CHAPTERS)
         for word in ("買進", "賣出", "看好", "看壞", "目標價", "推薦買", "值得投資"):
             self.assertNotIn(word, body)
         self.assertIn("不是投資建議", semi.render())
@@ -109,10 +110,31 @@ class FabSteps(unittest.TestCase):
         self.assertNotIn('class="sx-el cut on"', html)                 # 刀片不在畫面上
 
 
+class DesignSteps(unittest.TestCase):
+    def test_step_count_matches_the_drawings(self):
+        html = semi_design.story()
+        steps = len(semi_design.STEPS)
+        self.assertEqual(html.count('class="sx-step"'), steps)
+        self.assertEqual(html.count('data-mach="'), steps, "每一步都要寫用什麼工具")
+        marks = [int(n) for n in re.findall(r'data-[az]="(\d+)"', html)]
+        self.assertLessEqual(max(marks), steps)
+        shown = {int(n) for n in re.findall(r'data-a="(\d+)"', design_art.view(0))}
+        self.assertEqual(shown, set(range(steps)), "每一步右邊都要有一張圖")
+
+    def test_every_step_sits_on_one_level(self):
+        levels = [i for _name, steps in design_art.LEVELS for i in steps]
+        self.assertEqual(levels, list(range(len(semi_design.STEPS))))
+
+    def test_no_js_state_is_the_tapeout(self):
+        html = design_art.view(semi_design.FINAL)
+        self.assertIn('class="sx-el tapeout on"', html)
+        self.assertNotIn('class="sx-el placed on"', html)
+
+
 class Wiring(unittest.TestCase):
     def test_nav_and_subpage(self):
         self.assertIn("/semi/", [href for href, *_ in layout.NAV])
-        for path in ("/semi/fab/", "/semi/packaging/"):
+        for path in ("/semi/design/", "/semi/fab/", "/semi/packaging/"):
             self.assertEqual(layout.SUBPAGES[path][0], "/semi/")
         ready = [href for href, _n, _w, ok in semi.CHAPTERS if ok]
         self.assertEqual(sorted(ready), sorted(layout.SUBPAGES))

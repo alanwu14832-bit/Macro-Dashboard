@@ -394,3 +394,59 @@ i.m-sn { background: var(--m-sn); } i.m-tape { background: var(--m-tape); } i.m-
 @media (max-width: 760px) {
   .pk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3) var(--s2); }
 }
+
+/* ============================================================ 設計 ==== */
+/* 設計圖不是材料：只用紙色與墨線，佈局裡的金屬線用銅色（它真的是銅） */
+.sx-ladder .k .f-t, .sx-ladder .k .f-l, .sx-ladder .k .f-r { stroke-width: .7; }
+.lv-p rect, .lv-p path, .lv-p line, .lv-p circle { fill: none; stroke: var(--ink-muted); stroke-width: .9; vector-effect: non-scaling-stroke; }
+.lv-p rect.ink { fill: var(--ink-muted); stroke: none; }
+.hl .f-t { fill: var(--ink); stroke: var(--ink); stroke-width: .8; }
+.hl .f-l, .hl .f-r { fill: var(--ink-2); stroke: var(--ink); stroke-width: .8; }
+.lv-p-on rect, .lv-p-on path, .lv-p-on line, .lv-p-on circle { stroke: var(--page); }
+.lv-p-on rect.ink { fill: var(--page); }
+.lv-t { font: var(--w-regular) 10px/1 var(--hei); fill: var(--ink-muted); }
+.lv-t-on { font-weight: var(--w-bold); fill: var(--ink); paint-order: stroke; stroke: var(--page); stroke-width: 4px; }
+.lv-axis line, .lv-axis path { fill: none; stroke: var(--ink-muted); stroke-width: .8; }
+.lv-axis text { font: var(--w-regular) 9px/1 var(--hei); fill: var(--ink-muted); }
+.d-sheet { fill: var(--surface); stroke: var(--ink); stroke-width: .8; }
+.d-bar { fill: var(--ink); }
+.on-bar { fill: var(--page); }
+.d-h { font: var(--w-bold) 13px/1 var(--ming); fill: var(--ink); }
+.d-t { font: var(--w-medium) 10.5px/1 var(--hei); fill: var(--ink); }
+.d-s { font: var(--w-regular) 9.5px/1 var(--hei); fill: var(--ink-muted); }
+.code { font: 9.5px/1 var(--mono); fill: var(--ink); }
+.d-ln { fill: var(--ink-muted); }
+.rule { stroke: var(--ink); stroke-width: .8; } .rule.thin { stroke: var(--border-strong); stroke-width: .6; }
+.blk-d { fill: var(--surface); stroke: var(--ink); stroke-width: .9; }
+.blk-d.ip { stroke-dasharray: 4 3; fill: none; }
+.bus { fill: var(--ink-2); }
+.wire-d { fill: none; stroke: var(--ink); stroke-width: .9; }
+.wire-d.d-dash { stroke-dasharray: 3 3; stroke: var(--ink-muted); }
+.dot-d { fill: var(--ink); }
+.wave { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
+.ck { font-weight: var(--w-bold); }
+.gate { fill: var(--surface); stroke: var(--ink); stroke-width: 1; }
+.gate-x { fill: none; stroke: var(--ink); stroke-width: 1; }
+.die-o { fill: var(--surface); stroke: var(--ink); stroke-width: 1.2; }
+.pad-d { fill: var(--ink-muted); }
+.macro { fill: var(--surface-sunken); stroke: var(--ink); stroke-width: .9; }
+.on-macro { fill: var(--ink-2); }
+.d-cell { fill: var(--surface-sunken); stroke: var(--ink-muted); stroke-width: .4; }
+.metal { stroke: var(--m-cu); stroke-width: 1.6; }
+.metal.v { stroke-width: 1.1; stroke-opacity: .7; }
+.via { fill: var(--ink); }
+.crit { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.crit-end { fill: var(--page); stroke: var(--ink); stroke-width: 1.4; }
+.note-box { fill: var(--page); stroke: var(--ink); stroke-width: .9; }
+.chrome-d rect { fill: var(--ink); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not(.still) .lv-on .hl, html.js:not(.still) .lv-on .lv-p-on { transition: transform .45s var(--fx); }
+  html.js:not(.still) .lv-on.on .hl, html.js:not(.still) .lv-on.on .lv-p-on { transform: translateY(-4px); }
+  html.js:not(.still) .sx-el.on .wave.draw { stroke-dasharray: 600; animation: sx-trace 2s linear both; }
+  html.js:not(.still) .placed.on .d-cell { animation: sx-pop .4s ease-out var(--d, 0s) both; }
+  html.js:not(.still) .routed.on .metal { stroke-dasharray: 220; animation: sx-trace 1.4s var(--fx) var(--d, 0s) both; }
+  html.js:not(.still) .timing.on .crit { stroke-dasharray: 8 5; animation: sx-dash .9s linear infinite reverse; }
+  html.js:not(.still) .tapeout.on .layer { animation: sx-drop .6s var(--fx) var(--d, 0s) both; }
+}
+@keyframes sx-trace { from { stroke-dashoffset: 600; } to { stroke-dashoffset: 0; } }
