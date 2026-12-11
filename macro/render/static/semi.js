@@ -43,6 +43,8 @@
       steps.forEach(function (s, k) { s.classList.toggle("now", k === i); });
       if (num) num.textContent = pad(i + base) + "／" + pad(last + base);
       if (name) name.textContent = steps[i].getAttribute("data-title");
+      // 設計那一章沒有機台：右上角改寫成這一步用的工具
+      if (mach && steps[i].hasAttribute("data-mach")) mach.textContent = steps[i].getAttribute("data-mach");
       if (prev) prev.disabled = i === 0;
       if (next) next.disabled = i === last;
     }
