@@ -36,6 +36,20 @@ def _sources(sources: list[dict]) -> str:
     return f'<ul class="mb-src" aria-label="來源">{links}</ul>'
 
 
+def _story(story: dict) -> str:
+    """一則要聞。2026-12-11 之前的期數只有「發生了什麼」，沒有的小節就不畫、也不留標題。"""
+    out = [f'<h3>{esc(story["headline"])}</h3>', _paragraphs(story["paragraphs"])]
+    for key, name in morning.DEPTH_FIELDS:
+        if story.get(key):
+            out.append(f'<h4 class="mb-part">{esc(name)}</h4>{_paragraphs(story[key])}')
+    if story.get("mechanism"):
+        out.append('<div class="mb-mech"><h4 class="mb-part">傳導路徑'
+                   '<span>一般機制的背景說明，由模型撰寫，不是對這件事的預測</span></h4>'
+                   f'<p>{esc(story["mechanism"])}</p></div>')
+    out.append(_sources(story["sources"]))
+    return f'<article class="mb-story">{"".join(out)}</article>'
+
+
 def _meta(issue: dict) -> str:
     written = morning.written_at(issue)
     stamp = written.astimezone(clock.TAIPEI) if written else None
@@ -132,12 +146,11 @@ def article(issue: dict, *, notice: str = "") -> str:
            f'<h2 class="mb-title">{esc(issue["title"])}</h2>'
            f'<p class="mb-lede">{esc(issue["lede"])}</p></div>']
 
-    stories = "".join(
-        f'<article class="mb-story"><h3>{esc(story["headline"])}</h3>'
-        f'{_paragraphs(story["paragraphs"])}{_sources(story["sources"])}</article>'
-        for story in issue["stories"])
+    stories = "".join(_story(story) for story in issue["stories"])
+    deep = any(s.get("mechanism") for s in issue["stories"])
     out.append(section("stories", "今日要聞", f'<div class="dd-prose mb-prose">{stories}</div>',
-                       note="新聞的出處列在每一則底下；說法歸報導者。"))
+                       note="新聞的出處列在每一則底下；原因與影響都是報導與受訪者的說法。"
+                            + ("「傳導路徑」是模型寫的一般機制說明。" if deep else "")))
 
     notes = {
         "us": "數字取自本站的建置資料，跟各頁同一份。",
@@ -163,7 +176,8 @@ def article(issue: dict, *, notice: str = "") -> str:
     out.append(section(
         "method", "這篇怎麼來的",
         f'<p class="note">{_seal()}由 {esc(model)} 讀完本站當天的建置資料、再用網頁搜尋找新聞後寫成，'
-        '只轉述、不另下判斷。' + "；".join(esc(f) for f in facts) + ("。" if facts else "")
+        + ('原因與影響只轉述來源的說法；「傳導路徑」是模型自己寫的一般機制說明，不是預測。' if deep
+           else '只轉述、不另下判斷。') + "；".join(esc(f) for f in facts) + ("。" if facts else "")
         + '程式檢查不了內容寫得對不對，只檢查數字、來源、長度與用語；'
           '以各頁的數字為準。個人資料整理，不構成投資建議。</p>'))
     return "".join(out)

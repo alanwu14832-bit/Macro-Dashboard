@@ -70,6 +70,8 @@ def sample(**over) -> dict:
         "lede": "今天的重點是台積電法說會與美國 PPI。" + LONG,
         "stories": [
             {"headline": f"要聞 {i}", "paragraphs": [LONG * 2, LONG * 2],
+             "why": [LONG * 3], "impact": [LONG * 3, LONG * 2],
+             "mechanism": "一般而言，政策利率上升會先反映在短天期公債殖利率，再傳到企業借款成本。",
              "sources": [{"title": f"原文標題 {i}", "outlet": "路透",
                           "url": f"https://www.reuters.com/markets/story-{i}/"}]}
             for i in range(1, 4)
@@ -181,13 +183,56 @@ class Shape(unittest.TestCase):
     def test_length_bounds(self):
         short = sample()
         for story in short["stories"]:
-            story["paragraphs"] = ["短。"]
+            story["paragraphs"] = story["why"] = story["impact"] = ["短。"]
         for block in short["sections"].values():
             block["paragraphs"] = ["短。"]
         self.assertTrue(any("全文" in p for p in morning.problems(short)))
         long = sample()
-        long["lede"] = "字" * 2100
+        long["lede"] = "字" * 3500
         self.assertTrue(any("全文" in p for p in morning.problems(long)))
+
+    def test_new_stories_need_why_and_impact(self):
+        bad = sample()
+        bad["stories"][0]["why"] = []
+        bad["stories"][1]["impact"] = [LONG] * 3
+        found = morning.problems(bad)
+        self.assertTrue(any("第 1 則要聞的「為什麼」0 段" in p for p in found))
+        self.assertTrue(any("第 2 則要聞的「影響」3 段" in p for p in found))
+
+    def test_the_mechanism_is_optional_short_and_never_a_forecast(self):
+        none = sample()
+        none["stories"][0]["mechanism"] = ""
+        self.assertEqual(morning.problems(none), [])
+        forecast = sample()
+        forecast["stories"][0]["mechanism"] = "升息之後台股可望走高。"
+        self.assertTrue(any("傳導路徑」出現「可望」" in p for p in morning.problems(forecast)))
+        essay = sample()
+        essay["stories"][0]["mechanism"] = "字" * (morning.MECHANISM_MAX + 1)
+        self.assertTrue(any("傳導路徑" in p and "上限" in p for p in morning.problems(essay)))
+
+    def test_banned_phrases_are_caught_in_the_new_parts_too(self):
+        bad = sample()
+        bad["stories"][0]["impact"][0] = "分析師說這是進場時機。" + LONG
+        self.assertTrue(any("進場時機" in p for p in morning.problems(bad)))
+
+    def test_issues_written_before_the_deep_format_still_load_and_render(self):
+        old = sample()
+        for story in old["stories"]:
+            story.pop("why"), story.pop("impact"), story.pop("mechanism")
+        old = morning.normalise(old)
+        self.assertEqual(morning.problems(old, content=False), [])
+        old["day"] = DAY
+        html = page.article(old)
+        self.assertNotIn("mb-part", html)
+        self.assertIn("只轉述、不另下判斷", html)
+
+    def test_the_page_labels_who_is_speaking_in_each_part(self):
+        issue = sample()
+        issue["day"] = DAY
+        html = page.article(issue)
+        for label in ("為什麼", "影響", "傳導路徑"):
+            self.assertIn(f'<h4 class="mb-part">{label}', html)
+        self.assertIn("由模型撰寫，不是對這件事的預測", html)
 
     def test_banned_phrases(self):
         bad = sample()

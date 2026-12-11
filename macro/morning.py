@@ -8,8 +8,10 @@
 程式判斷不了文章寫得好不好，這裡只做機械的檢查——每一條都是「壞了不會報錯、只會讓
 頁面說謊」的那一類，所以寧可不出刊：
 
-  形狀  三到五則要聞、每則兩三段、每則至少一個實際來源；四個固定欄目都要有
-  長度  全文（不含標題與來源）800–2,000 字，說明書寫的是 1,000–1,500
+  形狀  三到五則要聞、每則至少一個實際來源；四個固定欄目都要有
+  深度  每則要聞除了「發生了什麼」，還要有「為什麼」與「影響」（各一兩段，說法歸來源）；
+        「傳導路徑」是唯一讓模型自己講的一段，只准講教科書式的機制，不准寫預測的字
+  長度  全文（不含標題與來源）1,500–3,400 字，說明書寫的是 2,200–2,800
   數字  「昨夜美國市場」「台股美股」「今天要看什麼」「本站判定」四欄裡的每個阿拉伯數字，
         都要能在寫稿時餵給模型的素材（tools/daily_digest.py 的輸出）裡找到——可以照常
         四捨五入，不能換算、不能自己加減。這一關只在寫稿時跑（要有素材），通過的才會存檔
@@ -46,10 +48,15 @@ CHECKED_SECTIONS = ("us", "markets", "watch", "verdict")   # 數字要對得上�
 
 STORIES_MIN, STORIES_MAX = 3, 5
 STORY_PARAGRAPHS = (1, 3)
+# 2026-12-11 起每則要聞加深：為什麼發生、影響到誰，各一兩段；傳導路徑一段、可以沒有。
+# 之前的期數沒有這三欄——讀檔時不查（content=False），頁面照舊登。
+DEPTH_FIELDS = [("why", "為什麼"), ("impact", "影響")]
+DEPTH_PARAGRAPHS = (1, 2)
+MECHANISM_MAX = 220               # 傳導路徑是背景說明，不是另一篇文章
 SECTION_PARAGRAPHS = (1, 3)
 SOURCES_MAX = 3
-LENGTH_TARGET = (1000, 1500)      # 說明書上寫的
-LENGTH_HARD = (800, 2000)         # 超出就不出刊
+LENGTH_TARGET = (2200, 2800)      # 說明書上寫的
+LENGTH_HARD = (1500, 3400)        # 超出就不出刊
 
 # 全文都不准出現：本站不替任何人說「預期」是什麼，也不給操作建議
 BANNED = ["優於預期", "不如預期", "符合預期", "高於預期", "低於預期", "好於預期", "差於預期",
@@ -58,13 +65,16 @@ BANNED = ["優於預期", "不如預期", "符合預期", "高於預期", "低�
 # 固定欄目不准出現：新聞段可以轉述「路透報導，市場預期……」，本站自己的欄目不行
 SECTION_BANNED = ["市場預期", "共識"]
 OVERNIGHT_WORDS = ["昨夜", "昨晚", "隔夜"]
+# 傳導路徑那一段不准出現：它講的是「這類事情通常經由什麼管道影響什麼」，不是這一次會怎樣
+MECHANISM_BANNED = ["預料", "料將", "勢必", "看漲", "看跌", "看多", "看空", "可望", "恐將",
+                    "將上漲", "將下跌", "將走高", "將走低", "將會漲", "將會跌"]
 
 # 估計花費（美元／百萬 token）。只拿來印在紀錄裡與月度守門，帳單以 Console 為準。
 PRICES = {
     "claude-opus-5-5": {"input": 4.00, "output": 20.00, "cache_write": 5.00, "cache_read": 0.20},
 }
 SEARCH_PRICE = 0.01               # 每次網頁搜尋 $10／1,000 次
-MONTHLY_BUDGET_USD = 18.0         # 使用者給這個功能的額度是每月 15–20 美元
+MONTHLY_BUDGET_USD = 30.0         # 2026-12-11 每則要聞加深時，使用者把額度從 18 提高到 30
 
 
 # --------------------------------------------------------- 美股交易日 --
@@ -227,6 +237,9 @@ def normalise(raw: dict) -> dict:
         stories.append({
             "headline": " ".join(str(item.get("headline") or "").split()),
             "paragraphs": _paragraphs(item.get("paragraphs")),
+            "why": _paragraphs(item.get("why")),
+            "impact": _paragraphs(item.get("impact")),
+            "mechanism": " ".join(str(item.get("mechanism") or "").split()),
             "sources": [s for s in (_clean_source(x) for x in item.get("sources") or []) if s],
         })
     sections = {}
@@ -250,11 +263,21 @@ def normalise(raw: dict) -> dict:
     return out
 
 
+def story_text(story: dict) -> list[str]:
+    """一則要聞的全部內文：發生了什麼、為什麼、影響、傳導路徑。"""
+    out = list(story.get("paragraphs") or [])
+    for key, _name in DEPTH_FIELDS:
+        out += story.get(key) or []
+    if story.get("mechanism"):
+        out.append(story["mechanism"])
+    return out
+
+
 def body_length(issue: dict) -> int:
     """全文字數：導言、要聞內文、四個欄目（不含標題與來源），不算空白。"""
     parts = [issue.get("lede") or ""]
     for story in issue.get("stories") or []:
-        parts += story.get("paragraphs") or []
+        parts += story_text(story)
     for block in (issue.get("sections") or {}).values():
         parts += block.get("paragraphs") or []
     return len(re.sub(r"\s", "", "".join(parts)))
@@ -314,6 +337,19 @@ def problems(issue: dict, *, content: bool = True) -> list[str]:
     if not content:
         return out
 
+    for i, story in enumerate(stories, 1):
+        lo, hi = DEPTH_PARAGRAPHS
+        for key, name in DEPTH_FIELDS:
+            count = len(story.get(key) or [])
+            if not lo <= count <= hi:
+                out.append(f"第 {i} 則要聞的「{name}」{count} 段，要 {lo}–{hi} 段")
+        mechanism = story.get("mechanism") or ""
+        if len(mechanism) > MECHANISM_MAX:
+            out.append(f"第 {i} 則要聞的「傳導路徑」{len(mechanism)} 字，上限 {MECHANISM_MAX}")
+        for word in MECHANISM_BANNED:
+            if word in mechanism:
+                out.append(f"第 {i} 則要聞的「傳導路徑」出現「{word}」（這一段只講機制，不講這次會怎樣）")
+
     length = body_length(issue)
     lo, hi = LENGTH_HARD
     if not lo <= length <= hi:
@@ -322,7 +358,7 @@ def problems(issue: dict, *, content: bool = True) -> list[str]:
 
     everything = "\n".join([issue.get("title") or "", issue.get("lede") or ""]
                            + [s.get("headline") or "" for s in stories]
-                           + [p for s in stories for p in s.get("paragraphs") or []]
+                           + [p for s in stories for p in story_text(s)]
                            + [p for b in (issue.get("sections") or {}).values()
                               for p in b.get("paragraphs") or []])
     for word in BANNED:
