@@ -23,12 +23,19 @@
   --m-heat: #e0792a;    /* 加熱線圈 */
   --m-glass: #9fc4d6;   /* 石英、光罩玻璃 */
   --m-pad: #d8d3c4;     /* 研磨墊 */
+  --m-sub: #b9a283;     /* 載板 */
+  --m-mold: #4f5257;    /* 封膠 */
+  --m-paste: #9a9488;   /* 黏晶膠 */
+  --m-sn: #d4d6da;      /* 錫球、凸塊 */
+  --m-wire: #a27b2f;    /* 焊線（金或銅）：刻意比螢光筆黃暗很多 */
+  --m-tape: #a7c7e6;    /* 研磨與切割用的膠帶 */
 }
 :root[data-theme="dark"] {
   --m-si: #5b6672; --m-wafer: #6466a0; --m-ox: #3f7379; --m-poly: #84753c; --m-pr: #aa5e42;
   --m-prx: #7459b0; --m-dope: #2f8878; --m-ild: #5f5a47; --m-w: #9ba1a9; --m-cu: #b8733c;
   --m-uv: #a58cff; --m-plasma: #e87fb0; --m-ion: #45c2b0; --m-gas: #86aed4; --m-liquid: #6aa3c4;
   --m-heat: #f08a3c; --m-glass: #5b8498; --m-pad: #5a5648;
+  --m-sub: #7a6a52; --m-mold: #2c2e32; --m-paste: #6c675d; --m-sn: #a4a8ae; --m-wire: #c9a35a; --m-tape: #4f7397;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -36,6 +43,7 @@
     --m-prx: #7459b0; --m-dope: #2f8878; --m-ild: #5f5a47; --m-w: #9ba1a9; --m-cu: #b8733c;
     --m-uv: #a58cff; --m-plasma: #e87fb0; --m-ion: #45c2b0; --m-gas: #86aed4; --m-liquid: #6aa3c4;
     --m-heat: #f08a3c; --m-glass: #5b8498; --m-pad: #5a5648;
+    --m-sub: #7a6a52; --m-mold: #2c2e32; --m-paste: #6c675d; --m-sn: #a4a8ae; --m-wire: #c9a35a; --m-tape: #4f7397;
   }
 }
 
@@ -254,7 +262,7 @@ i.m-ild { background: var(--m-ild); } i.m-w { background: var(--m-w); } i.m-cu {
 
 /* ============================================================ 總覽頁 ==== */
 /* 總覽頁新增的物件圖 */
-.sub .f-t { fill: var(--m-ild); } .sub .f-l { fill: var(--surface-sunken); } .sub .f-r { fill: var(--grid); }
+.sub .f-t { fill: var(--m-sub); } .sub .f-l { fill: var(--surface-sunken); } .sub .f-r { fill: var(--grid); }
 .sub .f-t, .sub .f-l, .sub .f-r, .chip .f-t, .chip .f-l, .chip .f-r { stroke: var(--ink); stroke-width: .8; }
 .chip .f-t { fill: var(--ink-2); } .chip .f-l { fill: var(--ink); } .chip .f-r { fill: var(--ink); }
 .wf .f-r { fill: var(--m-si); stroke: var(--ink); stroke-width: .8; }
@@ -342,4 +350,47 @@ a.ch:active { background: var(--ink); color: var(--page); }
   .sg dl { grid-template-columns: 5.5em minmax(0, 1fr); }
   .sx-one .sx-svg { max-width: 250px; }
   .sx-one.sx-live .sx-step { min-height: 40vh; }
+}
+
+/* ============================================================ 後段 ==== */
+.m-sub { fill: var(--m-sub); } .m-mold { fill: var(--m-mold); } .m-paste { fill: var(--m-paste); }
+.m-sn { fill: var(--m-sn); stroke: var(--ink); stroke-width: .6; } .m-tape { fill: var(--m-tape); fill-opacity: .85; }
+i.m-sub { background: var(--m-sub); } i.m-mold { background: var(--m-mold); } i.m-paste { background: var(--m-paste); }
+i.m-sn { background: var(--m-sn); } i.m-tape { background: var(--m-tape); } i.m-wire { background: var(--m-wire); }
+.wire { fill: none; stroke: var(--m-wire); stroke-width: 1.6; stroke-linecap: round; }
+.tt-svg .wire { stroke-width: 2; }
+.needle { stroke: var(--ink); stroke-width: .9; stroke-linecap: round; }
+.blade { fill: var(--ink-muted); stroke: var(--ink); stroke-width: .7; }
+.kerf { fill: var(--page); }
+.sock, .lid { fill: var(--surface); stroke: var(--ink); stroke-width: .8; }
+.tape { fill: var(--m-tape); fill-opacity: .55; stroke: var(--ink); stroke-width: .5; }
+.kerfs line { stroke: var(--ink); stroke-width: .7; vector-effect: non-scaling-stroke; }
+.k-tip { fill: var(--surface); stroke: var(--ink); stroke-width: .8; }
+.ball { fill: var(--m-sn); stroke: var(--ink); stroke-width: .4; vector-effect: non-scaling-stroke; }
+.mold .f-t, .mold .f-l, .mold .f-r, .grind .f-t, .grind .f-l { stroke: var(--ink); stroke-width: .8; }
+.mold .f-t { fill: var(--m-mold); } .mold .f-l, .mold .f-r { fill: var(--m-mold); filter: brightness(.82); }
+.grind .f-t, .grind .f-l { fill: var(--m-pad); }
+.sx-t.on-dark { fill: var(--m-sn); }
+.sx-note { fill: var(--ink-muted); font-size: 9px; }
+.tsv { stroke: var(--m-cu); stroke-width: 1.4; }
+.interposer { stroke: var(--ink); stroke-width: .6; }
+.sm-fig-wide { max-width: none; }
+.pk-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s2); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not(.still) .sx-scene.on .wire { stroke-dasharray: 80; animation: sx-draw 2.4s ease-in-out var(--d, 0s) infinite; }
+  html.js:not(.still) .wires.on .wire { stroke-dasharray: 120; animation: sx-draw1 1.2s var(--fx) var(--d, 0s) both; }
+  html.js:not(.still) .sx-scene.on .press { animation: sx-press 3s var(--fx) infinite; }
+  html.js:not(.still) .sx-scene.on .pick { animation: sx-pick 3.6s var(--fx) infinite; }
+  html.js:not(.still) .sx-scene.on .ball { animation: sx-pop 2.8s ease-out var(--d, 0s) infinite; }
+  html.js:not(.still) .balls.on circle { animation: sx-drop .6s var(--fx) var(--d, 0s) both; }
+  html.js:not(.still) .cut.on .blade { animation: sx-saw .5s linear infinite alternate; }
+}
+@keyframes sx-draw { 0% { stroke-dashoffset: 80; } 45%, 85% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes sx-draw1 { from { stroke-dashoffset: 120; } to { stroke-dashoffset: 0; } }
+@keyframes sx-press { 0%, 100% { transform: translateY(-10px); } 40%, 65% { transform: translateY(6px); } }
+@keyframes sx-pick { 0%, 12% { transform: none; } 42%, 58% { transform: translate(78px, -3px); } 88%, 100% { transform: none; } }
+@keyframes sx-saw { from { transform: translateY(-2px); } to { transform: translateY(2px); } }
+@media (max-width: 760px) {
+  .pk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3) var(--s2); }
 }
