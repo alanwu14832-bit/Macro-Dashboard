@@ -8,12 +8,16 @@ import re
 import unittest
 
 from macro.render import layout, semi_art as art, semi_art_back as back, semi_art_design as design_art
-from macro.render import semi_art_pcb as pcb_art
+from macro.render import semi_art_parts as parts_art, semi_art_pcb as pcb_art
 from macro.render.pages import (semi, semi_companies, semi_data, semi_design, semi_directory, semi_fab,
-                                semi_packaging, semi_pcb, semi_seg_text, semi_segments)
+                                semi_packaging, semi_parts, semi_pcb, semi_seg_text, semi_segments)
 
 CHAPTERS = (semi_fab, semi_packaging, semi_pcb)    # 有機台圖的章節
 ALL_CHAPTERS = (semi_design, semi_fab, semi_packaging, semi_pcb)
+# 零組件章節一頁三段，各自一組步驟、一張剖面圖
+PARTS_SEQ = ((semi_parts.MLCC_STEPS, parts_art.mlcc_section, parts_art.MLCC_LEGEND),
+             (semi_parts.CONN_STEPS, parts_art.conn_section, parts_art.CONN_LEGEND),
+             (semi_parts.COOL_STEPS, parts_art.cool_section, parts_art.COOL_LEGEND))
 
 
 class Companies(unittest.TestCase):
@@ -31,7 +35,9 @@ class Companies(unittest.TestCase):
 
     def test_every_company_is_placed_and_every_code_is_known(self):
         in_steps = {c for page in ALL_CHAPTERS for step in page.STEPS for c in step["who"][1]}
-        in_tables = {c for page in (semi_packaging, semi_design, semi_pcb) for _n, _w, codes in page.WHO for c in codes}
+        in_steps |= {c for steps, _s, _l in PARTS_SEQ for step in steps for c in step["who"][1]}
+        in_tables = {c for page in (semi_packaging, semi_design, semi_pcb, semi_parts)
+                     for _n, _w, codes in page.WHO for c in codes}
         self.assertEqual((in_steps | in_tables) - set(semi_data.COMPANIES), set())
         self.assertEqual(semi.used_codes() - set(semi_data.COMPANIES), set())
 
@@ -72,7 +78,7 @@ class Segments(unittest.TestCase):
             self.assertIn("tw", seg, key)
 
     def test_map_groups_and_segments_cover_the_same_set(self):
-        in_map = [k for _c, _n, _w, make, feed in semi.COLUMNS for k in make + feed]
+        in_map = [k for _c, _n, _w, make, feed in semi.COLUMNS + semi.PARTS for k in make + feed]
         in_groups = [k for _a, _n, keys in semi.GROUPS for k in keys]
         self.assertEqual(sorted(in_map), sorted(semi.SEGMENTS))
         self.assertEqual(sorted(in_groups), sorted(semi.SEGMENTS))
@@ -95,7 +101,7 @@ class Segments(unittest.TestCase):
                 self.assertIn(key, semi.SEGMENTS)
 
     def test_no_advice_wording(self):
-        body = semi.render() + "".join(page.render() for page in ALL_CHAPTERS)
+        body = semi.render() + "".join(page.render() for page in ALL_CHAPTERS + (semi_parts,))
         for word in ("買進", "賣出", "看好", "看壞", "目標價", "推薦買", "值得投資"):
             self.assertNotIn(word, body)
         self.assertIn("不是投資建議", semi.render())
@@ -147,6 +153,44 @@ class FabSteps(unittest.TestCase):
         codes |= {c for _n, _w, tw in semi_pcb.WHO for c in tw}
         for code in codes:
             self.assertIn(semi_directory.DIRECTORY[code][2], board, code)
+
+
+class PartsSteps(unittest.TestCase):
+    def test_step_count_matches_the_drawings(self):
+        for steps, draw, legend in PARTS_SEQ:
+            with self.subTest(first=steps[0]["title"]):
+                html = semi_parts.story(steps, draw, legend, "剖面")
+                n = len(steps)
+                self.assertEqual(html.count('class="sx-step"'), n)
+                marks = [int(m) for m in re.findall(r'data-[az]="(\d+)"', html)]
+                self.assertTrue(marks)
+                self.assertLessEqual(max(marks), n)
+                covered = {int(m) for group in re.findall(r'class="sx-scene[^>]*data-steps="([\d,]+)"', html)
+                           for m in group.split(",")}
+                self.assertEqual(covered, set(range(n)))
+                for step in steps:
+                    self.assertIn(step["scene"], art.SCENES)
+
+    def test_page_has_three_independent_sequences(self):
+        html = semi_parts.render()
+        self.assertEqual(html.count('<div class="sx" data-steps='), 3)
+
+    def test_no_js_state_is_the_finished_part(self):
+        mlcc = parts_art.mlcc_section(len(semi_parts.MLCC_STEPS) - 1)
+        self.assertRegex(mlcc, r'class="[^"]*m-cerx[^"]*\bon\b')    # 已經燒結
+        self.assertRegex(mlcc, r'class="[^"]*m-sn[^"]*\bon\b')      # 端電極已經鍍錫
+        self.assertNotIn('class="sx-el cut on"', mlcc)                 # 刀片不在畫面上
+        conn = parts_art.conn_section(len(semi_parts.CONN_STEPS) - 1)
+        self.assertRegex(conn, r'class="[^"]*m-mold[^"]*\bon\b')    # 塑膠座在
+        cool = parts_art.cool_section(len(semi_parts.COOL_STEPS) - 1)
+        self.assertRegex(cool, r'class="sx-el\s+on" data-a="3"><rect class="m-al"')   # 鰭片在
+
+    def test_parts_chapter_companies_sit_in_their_segments(self):
+        allowed = {k for a, _n, keys in semi.GROUPS if a in ("passive", "connect", "cooling") for k in keys}
+        codes = {c for steps, _s, _l in PARTS_SEQ for step in steps for c in step["who"][1]}
+        codes |= {c for _n, _w, tw in semi_parts.WHO for c in tw}
+        for code in codes:
+            self.assertIn(semi_directory.DIRECTORY[code][2], allowed, code)
 
 
 class DesignSteps(unittest.TestCase):
@@ -206,7 +250,7 @@ class SegmentPages(unittest.TestCase):
 class Wiring(unittest.TestCase):
     def test_nav_and_subpage(self):
         self.assertIn("/semi/", [href for href, *_ in layout.NAV])
-        for path in ("/semi/design/", "/semi/fab/", "/semi/packaging/", "/semi/pcb/"):
+        for path in ("/semi/design/", "/semi/fab/", "/semi/packaging/", "/semi/pcb/", "/semi/parts/"):
             self.assertEqual(layout.SUBPAGES[path][0], "/semi/")
         ready = [href for href, _n, _w, ok in semi.CHAPTERS if ok] + [href for href, *_ in semi.LISTS]
         ready += [semi_segments.path(k) for k in semi.SEGMENTS]
@@ -223,7 +267,8 @@ class Wiring(unittest.TestCase):
     def test_sections_have_anchors(self):
         anchors = [a for a, _t, _l in layout.extract_sections(semi.render())]
         self.assertEqual(len(anchors), len(set(anchors)))
-        for want in ("map", "path", "design", "manufacture", "backend", "upstream", "board", "notes"):
+        for want in ("map", "path", "design", "manufacture", "backend", "upstream", "board",
+                     "passive", "connect", "cooling", "notes"):
             self.assertIn(want, anchors)
 
 
