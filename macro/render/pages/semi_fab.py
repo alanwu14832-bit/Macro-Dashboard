@@ -82,7 +82,7 @@ FINAL = len(STEPS) - 1
 
 def _step(index: int, step: dict) -> str:
     world, tw = step["who"]
-    who = f'<dt>主要設備與材料商</dt><dd>{esc(world)}</dd>'
+    who = f'<dt>主要設備與材料商</dt><dd>{esc(world)}</dd>' if world else ""
     if tw:
         who += f'<dt>台股相關公司</dt><dd>{cos(*tw)}</dd>'
     return (f'<li class="sx-step" data-title="{esc(step["title"])}">'

@@ -7,8 +7,10 @@
 import re
 import unittest
 
-from macro.render import layout, semi_art as art
-from macro.render.pages import semi, semi_data, semi_fab
+from macro.render import layout, semi_art as art, semi_art_back as back
+from macro.render.pages import semi, semi_data, semi_fab, semi_packaging
+
+CHAPTERS = (semi_fab, semi_packaging)
 
 
 class Companies(unittest.TestCase):
@@ -25,8 +27,10 @@ class Companies(unittest.TestCase):
             self.assertTrue(url.endswith(f"/{code}.TW" if market == "L" else f"/{code}.TWO"), url)
 
     def test_every_company_is_placed_and_every_code_is_known(self):
-        used = semi.used_codes() | {c for step in semi_fab.STEPS for c in step["who"][1]}
-        self.assertEqual(used - set(semi_data.COMPANIES), set())
+        in_steps = {c for page in CHAPTERS for step in page.STEPS for c in step["who"][1]}
+        in_tables = {c for _n, _w, codes in semi_packaging.WHO for c in codes}
+        self.assertEqual((in_steps | in_tables) - set(semi_data.COMPANIES), set())
+        used = semi.used_codes() | in_steps | in_tables
         self.assertEqual(set(semi_data.COMPANIES) - used, set(), "名單裡有公司沒被任何環節用到")
 
     def test_company_links_open_safely(self):
@@ -66,7 +70,7 @@ class Segments(unittest.TestCase):
                 self.assertIn(key, semi.SEGMENTS)
 
     def test_no_advice_wording(self):
-        body = semi.render() + semi_fab.render()
+        body = semi.render() + "".join(page.render() for page in CHAPTERS)
         for word in ("買進", "賣出", "看好", "看壞", "目標價", "推薦買", "值得投資"):
             self.assertNotIn(word, body)
         self.assertIn("不是投資建議", semi.render())
@@ -74,16 +78,19 @@ class Segments(unittest.TestCase):
 
 class FabSteps(unittest.TestCase):
     def test_step_count_matches_the_drawings(self):
-        """圖裡 data-a／data-z 的步數不能超過步驟數，最後一步的完成圖要是伺服器端的預設。"""
-        html = semi_fab.story()
-        steps = len(semi_fab.STEPS)
-        self.assertEqual(html.count('class="sx-step"'), steps)
-        marks = [int(n) for n in re.findall(r'data-[az]="(\d+)"', html)]
-        self.assertTrue(marks)
-        self.assertLessEqual(max(marks), steps)
-        covered = {int(n) for group in re.findall(r'class="sx-scene[^>]*data-steps="([\d,]+)"', html)
-                   for n in group.split(",")}
-        self.assertEqual(covered, set(range(steps)), "每一步都要有一台機器的圖")
+        """圖裡 data-a／data-z 的步數不能超過步驟數，每一步都要有一台機器的圖。"""
+        for page in CHAPTERS:
+            with self.subTest(page=page.__name__):
+                html = page.story()
+                steps = len(page.STEPS)
+                self.assertEqual(page.FINAL, steps - 1)
+                self.assertEqual(html.count('class="sx-step"'), steps)
+                marks = [int(n) for n in re.findall(r'data-[az]="(\d+)"', html)]
+                self.assertTrue(marks)
+                self.assertLessEqual(max(marks), steps)
+                covered = {int(n) for group in re.findall(r'class="sx-scene[^>]*data-steps="([\d,]+)"', html)
+                           for n in group.split(",")}
+                self.assertEqual(covered, set(range(steps)))
 
     def test_no_js_state_is_the_finished_transistor(self):
         html = art.cross_section(semi_fab.FINAL)
@@ -91,14 +98,24 @@ class FabSteps(unittest.TestCase):
         self.assertNotRegex(html, r'class="[^"]*m-pr [^"]*\bon\b')     # 光阻已經去掉
 
     def test_scenes_exist(self):
-        for step in semi_fab.STEPS:
-            self.assertIn(step["scene"], art.SCENES)
+        for page in CHAPTERS:
+            for step in page.STEPS:
+                self.assertIn(step["scene"], art.SCENES)
+
+    def test_no_js_state_is_the_finished_package(self):
+        html = back.package_section(semi_packaging.FINAL)
+        self.assertRegex(html, r'class="sx-el balls on"')             # 錫球已經植上
+        self.assertNotRegex(html, r'class="[^"]*m-tape[^"]*\bon\b')  # 膠帶已經撕掉
+        self.assertNotIn('class="sx-el cut on"', html)                 # 刀片不在畫面上
 
 
 class Wiring(unittest.TestCase):
     def test_nav_and_subpage(self):
         self.assertIn("/semi/", [href for href, *_ in layout.NAV])
-        self.assertEqual(layout.SUBPAGES["/semi/fab/"][0], "/semi/")
+        for path in ("/semi/fab/", "/semi/packaging/"):
+            self.assertEqual(layout.SUBPAGES[path][0], "/semi/")
+        ready = [href for href, _n, _w, ok in semi.CHAPTERS if ok]
+        self.assertEqual(sorted(ready), sorted(layout.SUBPAGES))
 
     def test_assets_load_only_on_semi_pages(self):
         semi_html = layout.page(title="t", path="/semi/fab/", body="", heading="h")
