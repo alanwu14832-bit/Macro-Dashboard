@@ -1,0 +1,134 @@
+{
+ "date": "2026-12-11",
+ "written_at": "2026-12-11T09:30:13+08:00",
+ "model": "claude-opus-5-5",
+ "title": "升息後AI股殺盤 台股早盤重挫",
+ "lede": "聯準會升息1碼並預告明年再升，11月CPI月減0.1%但核心通膨未退。華爾街因AI疑慮與升息押注重挫，道瓊大跌逾1,500點，台股早盤跟著崩跌。本站判定維持「通膨未解」，偏升息方向不變。",
+ "stories": [
+  {
+   "headline": "聯準會升息1碼至4.00%–4.25%，預告2027年再升兩次",
+   "paragraphs": [
+    "聯準會於美東時間12月9日以12比0決議升息1碼，利率區間來到4.00%–4.25%。ABC News指出，這是三個月內第二次升息。",
+    "ABC News報導，點陣圖顯示2027年至少還要再升息兩次；Chase整理指出，理事華勒曾主張12月應升息2碼。"
+   ],
+   "sources": [
+    {
+     "title": "Federal Reserve raises rates again, with 2 more hikes expected in 2027",
+     "outlet": "ABC News",
+     "url": "https://abcnews.com/Business/federal-reserve-expected-raise-interest-rates-ratcheting-inflation/story?id=138750377"
+    },
+    {
+     "title": "Fed Raises Rates 25 Basis Points at December Meeting, Projects Two or More Hikes in 2027. Warsh Says ‘We’re on the Right Track’",
+     "outlet": "Chase",
+     "url": "https://www.chase.com/personal/investments/learning-and-insights/article/december-2026-federal-reserve-raises-rates-25-basis-points"
+    }
+   ]
+  },
+  {
+   "headline": "美國11月CPI月減0.1%，年增3.7%",
+   "paragraphs": [
+    "美國勞工統計局12月10日公布，11月CPI月減0.1%、年增3.7%；核心CPI月增0.2%、年增2.9%。CBS報導，汽油價格月跌近9%是主要拉低項目。",
+    "Axios指出，核心CPI近三個月年化仍達3.6%，食品雜貨價格11月跳升0.6%。"
+   ],
+   "sources": [
+    {
+     "title": "Americans see inflation relief, care of falling energy prices",
+     "outlet": "Axios",
+     "url": "https://axios.com/2026/12/10/inflation-consumer-price-index-november-2026"
+    },
+    {
+     "title": "U.S. inflation eased in November as energy costs drop, new CPI data shows - CBS News",
+     "outlet": "CBS News",
+     "url": "https://www.cbsnews.com/news/cpi-report-inflation-november-2026/"
+    }
+   ]
+  },
+  {
+   "headline": "道瓊重挫逾1,500點，輝達逼近今年新低",
+   "paragraphs": [
+    "CNBC報導，美股週四標普500跌2.91%，那斯達克跌3.03%，道瓊跌1,586.58點，是11月初以來最慘的一天；輝達收跌逾5%。",
+    "CNBC引述Dan Niles，拖累因素包括偏鷹的聯準會、NScale暫停為Anthropic興建的資料中心，以及西門子能源合約遭取消。路透則指出升息押注升溫也壓抑氣氛。"
+   ],
+   "sources": [
+    {
+     "title": "Stock market news for Dec. 10, 2026",
+     "outlet": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/09/stock-market-today-live-updates.html"
+    },
+    {
+     "title": "Wall Street falls as Nvidia filing, rate bets weigh",
+     "outlet": "路透（Star-Advertiser轉載）",
+     "url": "https://www.staradvertiser.com/2026/12/10/breaking-news/dow-plunges-870-points-today-as-tech-industrials-slide/"
+    }
+   ]
+  },
+  {
+   "headline": "台股早盤重挫逾1,800點，台積電一度跌百元",
+   "paragraphs": [
+    "中央社報導，台股今天早盤最低探至37,066點，重挫逾1,800點；台積電跌85元至2,025元，台達電跌逾7.5%。",
+    "中央社指出，前一晚費城半導體指數跌4.69%、台積電ADR跌4.73%，賣壓來自AI融資疑慮加上升息押注。"
+   ],
+   "sources": [
+    {
+     "title": "台股早盤重挫逾1800點險守37000點關卡 台積電跌85元",
+     "outlet": "中央社",
+     "url": "https://www.cna.com.tw/news/afe/202612110036.aspx"
+    },
+    {
+     "title": "費半挫4.69% 投顧：台股留意權值股賣壓與資金輪動",
+     "outlet": "聯合新聞網（中央社）",
+     "url": "https://udn.com/news/story/7251/9933537"
+    }
+   ]
+  }
+ ],
+ "sections": {
+  "us": {
+   "heading": "昨夜美國市場",
+   "paragraphs": [
+    "昨夜道瓊收在49,148.59點，距一年高點9.6%。VIX 20.73，風險胃納18.1，落在「恐慌」區。",
+    "10年期殖利率4.92%，比上一份存檔的5.01%下降；10年實質殖利率降到2.81%。WTI原油84.21美元，近一月跌10.8%；黃金4,144.55美元，近一月跌9.3%。"
+   ]
+  },
+  "markets": {
+   "heading": "台股美股",
+   "paragraphs": [
+    "台股盤中加權指數37,305點，跌1,574.84點（跌4.1%）；櫃買指數跌5.4%。台積電2,020元，跌90元；聯發科跌5.0%，台達電跌7.7%，中華電平盤。",
+    "美股權值股昨夜全面收黑：輝達跌5.5%，微軟跌3.6%，Alphabet跌3.7%，蘋果跌3.1%，Meta跌0.3%。"
+   ]
+  },
+  "watch": {
+   "heading": "今天要看什麼",
+   "paragraphs": [
+    "美台今天都沒有重大數據。下次FOMC在1/27，期貨定價升息機率100%；到2027/7累計升息80 bp。",
+    "下一次CPI的模型預估（克里夫蘭聯準銀行 Inflation Nowcasting）為年增3.47%，核心CPI年增2.93%。台灣央行理監事會2026-12-17召開。"
+   ]
+  },
+  "verdict": {
+   "heading": "本站判定",
+   "paragraphs": [
+    "本站判定和上一份存檔相同：九宮格維持「通膨未解」，政策重心通膨優先，傾向偏升息（score 5）；訊號11條，偏升息5、偏降息4，沒有增減。",
+    "核心PCE 3.26%、失業率4.00%不變；10年期由5.01%降到4.92%，衰退風險刻度由52.58降到52.37。台灣讀數不變，國發會燈號為紅燈40分。"
+   ]
+  }
+ },
+ "session": {
+  "us_date": "2026-12-10",
+  "overnight": true
+ },
+ "checks": {
+  "numbers": 47,
+  "sources": 8,
+  "searches": 4
+ },
+ "usage": {
+  "requests": 2,
+  "input_tokens": 16,
+  "output_tokens": 9511,
+  "cache_creation_input_tokens": 41966,
+  "cache_read_input_tokens": 117118,
+  "web_search_requests": 4,
+  "attempts": 2,
+  "cost_usd": 0.4635
+ }
+}
