@@ -2048,6 +2048,12 @@ html.still .enter { opacity: 1; transform: none; transition: none; }   /* ?still
 .pg .mb-lede { margin: 0; font-size: var(--t-18); line-height: var(--lead-prose); color: var(--ink); }
 .pg .mb-story + .mb-story { margin-top: var(--s8); padding-top: var(--s6); border-top: 1px solid var(--hair); }
 .pg .mb-prose h3 { margin: 0 0 var(--s3); }
+/* 要聞的小節（為什麼／影響／傳導路徑）：小標是標籤不是標題，用字級與顏色分，不加框 */
+.pg .mb-prose .mb-part { margin: var(--s4) 0 var(--s1); font-family: inherit; font-size: var(--t-13); line-height: var(--lh-13); font-weight: var(--w-bold); letter-spacing: .08em; color: var(--ink-muted); }
+.pg .mb-prose .mb-part span { margin-left: var(--s2); font-weight: var(--w-regular); letter-spacing: 0; }
+.pg .mb-mech { margin-top: var(--s4); padding-left: var(--s3); border-left: 2px solid var(--hair); }
+.pg .mb-mech .mb-part { margin-top: 0; }
+.pg .mb-mech p { margin: 0; font-size: var(--t-15); line-height: var(--lh-15); color: var(--ink-2); }
 .pg .mb-src { list-style: none; margin: var(--s2) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); font-size: var(--t-13); line-height: var(--lh-13); }
 .pg .mb-src li { margin: 0; line-height: var(--lh-13); }
 .pg .mb-src a { color: var(--ink-2); }
