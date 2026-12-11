@@ -450,3 +450,29 @@ i.m-sn { background: var(--m-sn); } i.m-tape { background: var(--m-tape); } i.m-
   html.js:not(.still) .tapeout.on .layer { animation: sx-drop .6s var(--fx) var(--d, 0s) both; }
 }
 @keyframes sx-trace { from { stroke-dashoffset: 600; } to { stroke-dashoffset: 0; } }
+
+/* ======================================================== 公司總表 ==== */
+.cx-f { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s3) var(--s5); margin-top: var(--s5); }
+.cx-f label { display: grid; gap: var(--s1); }
+.cx-f label span { font-size: var(--t-12); line-height: var(--lh-12); color: var(--ink-muted); letter-spacing: .06em; }
+.cx-f input, .cx-f select { font: inherit; font-size: var(--t-14); color: var(--ink); background: var(--surface);
+  border: 1px solid var(--border-strong); border-radius: 0; padding: var(--s15) var(--s2); min-height: 36px; }
+.cx-f input { width: 16em; max-width: 100%; }
+.cx-f input:focus-visible, .cx-f select:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.cx-c { font-size: var(--t-13); color: var(--ink-muted); font-variant-numeric: tabular-nums; padding-bottom: var(--s15); }
+.cx { table-layout: auto; }
+.cx tbody th { white-space: nowrap; }
+.cx td:last-child { color: var(--ink); white-space: normal; min-width: 14em; }
+.cx .cx-m { white-space: nowrap; color: var(--ink-muted); font-size: var(--t-13); }
+.cx tr.cx-h th { padding-top: var(--s5); border-top: 0; border-bottom: 1px solid var(--ink); font-size: var(--t-15, var(--t-14));
+  font-weight: var(--w-bold); white-space: normal; }
+.cx tr.cx-h a { color: var(--ink); text-decoration: none; }
+.cx tr.cx-h a:hover { text-decoration: underline; }
+.cx tr.cx-h + tr th, .cx tr.cx-h + tr td { border-top: 0; }
+.cx-n { margin-left: var(--s2); font-weight: var(--w-regular); font-size: var(--t-12); color: var(--ink-muted); }
+.cx-flag { display: block; margin-top: 2px; font-size: var(--t-11, 11px); font-weight: var(--w-regular); color: var(--ink-muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .cx .cx-m { display: none; }
+  .cx tbody th { white-space: normal; width: 7.5em; }
+}
+.sg-all { display: inline-block; margin-top: var(--s15); font-size: var(--t-13); color: var(--ink-2); }

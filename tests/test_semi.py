@@ -8,7 +8,8 @@ import re
 import unittest
 
 from macro.render import layout, semi_art as art, semi_art_back as back, semi_art_design as design_art
-from macro.render.pages import semi, semi_data, semi_design, semi_fab, semi_packaging
+from macro.render.pages import (semi, semi_companies, semi_data, semi_design, semi_directory, semi_fab,
+                                semi_packaging)
 
 CHAPTERS = (semi_fab, semi_packaging)          # 有機台圖的章節
 ALL_CHAPTERS = (semi_design, semi_fab, semi_packaging)
@@ -31,8 +32,30 @@ class Companies(unittest.TestCase):
         in_steps = {c for page in ALL_CHAPTERS for step in page.STEPS for c in step["who"][1]}
         in_tables = {c for page in (semi_packaging, semi_design) for _n, _w, codes in page.WHO for c in codes}
         self.assertEqual((in_steps | in_tables) - set(semi_data.COMPANIES), set())
-        used = semi.used_codes() | in_steps | in_tables
-        self.assertEqual(set(semi_data.COMPANIES) - used, set(), "名單裡有公司沒被任何環節用到")
+        self.assertEqual(semi.used_codes() - set(semi_data.COMPANIES), set())
+
+    def test_directory_segments_and_wording(self):
+        banned = re.compile("龍頭|領先|第一|知名|優勢|看好|成長|潛力|首選|最大|買進|目標價")
+        for code, (name, market, seg, desc) in semi_directory.DIRECTORY.items():
+            self.assertIn(seg, semi.SEGMENTS, code)
+            self.assertTrue(12 <= len(desc) <= 48, (code, desc))
+            self.assertIsNone(banned.search(desc), (code, desc))
+        self.assertLessEqual(semi_directory.NOT_OFFICIAL, set(semi_directory.DIRECTORY))
+        self.assertLessEqual(semi_directory.THIN, set(semi_directory.DIRECTORY))
+
+    def test_hub_cards_agree_with_the_directory(self):
+        """總覽卡片列的公司，在總表裡也要歸在同一段，兩處才不會講不一樣的話。"""
+        for key, seg in semi.SEGMENTS.items():
+            for code in seg["tw"]:
+                self.assertEqual(semi_directory.DIRECTORY[code][2], key, (key, code))
+            if key != "eda":
+                self.assertGreater(semi.segment_count(key), 0, key)
+
+    def test_directory_page_lists_everyone_without_js(self):
+        html = semi_companies.render()
+        self.assertEqual(html.count("<tr data-m="), len(semi_directory.DIRECTORY))
+        self.assertIn('<form class="cx-f" hidden', html)
+        self.assertEqual(html.count("非半導體業</small>"), len(semi_directory.NOT_OFFICIAL))
 
     def test_company_links_open_safely(self):
         html = semi_data.co("2330")
@@ -136,7 +159,7 @@ class Wiring(unittest.TestCase):
         self.assertIn("/semi/", [href for href, *_ in layout.NAV])
         for path in ("/semi/design/", "/semi/fab/", "/semi/packaging/"):
             self.assertEqual(layout.SUBPAGES[path][0], "/semi/")
-        ready = [href for href, _n, _w, ok in semi.CHAPTERS if ok]
+        ready = [href for href, _n, _w, ok in semi.CHAPTERS if ok] + [href for href, *_ in semi.LISTS]
         self.assertEqual(sorted(ready), sorted(layout.SUBPAGES))
 
     def test_assets_load_only_on_semi_pages(self):
