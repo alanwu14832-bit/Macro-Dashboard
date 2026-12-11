@@ -15,7 +15,7 @@ CHAPTER_NAMES = {href: name for href, name, _w, _ok in semi.CHAPTERS}
 
 
 def order() -> list[str]:
-    """環節的順序跟總覽頁的分組一樣：設計、製造、封測、設備與材料、通路與模組、電路板與材料。"""
+    """環節的順序跟總覽頁的分組一樣：設計、製造、封測、設備與材料、通路與模組、電路板與材料、被動元件、連接器與線材、散熱。"""
     return [key for _a, _n, keys in semi.GROUPS for key in keys]
 
 

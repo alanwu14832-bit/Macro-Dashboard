@@ -54,6 +54,7 @@ SUBPAGES = {
     "/semi/fab/": ("/semi/", "半導體｜晶圓製造前段"),
     "/semi/packaging/": ("/semi/", "半導體｜封裝與測試"),
     "/semi/pcb/": ("/semi/", "半導體｜電路板製程"),
+    "/semi/parts/": ("/semi/", "半導體｜零組件怎麼做"),
     # 環節頁（順序同總覽頁的分組；名稱要跟 semi.SEGMENTS 一致，測試會擋）
     "/semi/seg/fabless/": ("/semi/", "半導體｜IC 設計"),
     "/semi/seg/asic/": ("/semi/", "半導體｜設計服務"),
@@ -81,6 +82,15 @@ SUBPAGES = {
     "/semi/seg/ccl/": ("/semi/", "半導體｜銅箔基板"),
     "/semi/seg/pcbmat/": ("/semi/", "半導體｜基板原料"),
     "/semi/seg/pcbeq/": ("/semi/", "半導體｜電路板設備與耗材"),
+    "/semi/seg/cap/": ("/semi/", "半導體｜電容"),
+    "/semi/seg/res/": ("/semi/", "半導體｜電阻與保護元件"),
+    "/semi/seg/ind/": ("/semi/", "半導體｜電感與磁性元件"),
+    "/semi/seg/freq/": ("/semi/", "半導體｜頻率元件"),
+    "/semi/seg/passmat/": ("/semi/", "半導體｜被動元件材料"),
+    "/semi/seg/conn/": ("/semi/", "半導體｜連接器"),
+    "/semi/seg/cable/": ("/semi/", "半導體｜線材與線束"),
+    "/semi/seg/thermal/": ("/semi/", "半導體｜散熱模組"),
+    "/semi/seg/fan/": ("/semi/", "半導體｜散熱風扇"),
 }
 
 # 只有某些頁要載入的樣式與腳本（路徑前綴 → 檔名，不含副檔名）。
