@@ -1,4 +1,4 @@
-"""半導體｜環節頁：二十一個環節各一頁，網址 /semi/seg/<鍵>/。
+"""半導體｜環節頁：每個環節各一頁，網址 /semi/seg/<鍵>/。
 
 內容來源：五個回答在 `semi.SEGMENTS`（總覽卡片同一份），概況、成長動能、景氣循環、名詞、上下游
 在 `semi_seg_text.SEG_TEXT`，公司在 `semi_directory.DIRECTORY`。這一頁只負責排版。
@@ -15,7 +15,7 @@ CHAPTER_NAMES = {href: name for href, name, _w, _ok in semi.CHAPTERS}
 
 
 def order() -> list[str]:
-    """環節的順序跟總覽頁的分組一樣：設計、製造、封測、設備與材料、通路與模組。"""
+    """環節的順序跟總覽頁的分組一樣：設計、製造、封測、設備與材料、通路與模組、電路板與材料。"""
     return [key for _a, _n, keys in semi.GROUPS for key in keys]
 
 

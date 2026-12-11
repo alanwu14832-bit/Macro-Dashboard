@@ -8,11 +8,12 @@ import re
 import unittest
 
 from macro.render import layout, semi_art as art, semi_art_back as back, semi_art_design as design_art
+from macro.render import semi_art_pcb as pcb_art
 from macro.render.pages import (semi, semi_companies, semi_data, semi_design, semi_directory, semi_fab,
-                                semi_packaging, semi_seg_text, semi_segments)
+                                semi_packaging, semi_pcb, semi_seg_text, semi_segments)
 
-CHAPTERS = (semi_fab, semi_packaging)          # 有機台圖的章節
-ALL_CHAPTERS = (semi_design, semi_fab, semi_packaging)
+CHAPTERS = (semi_fab, semi_packaging, semi_pcb)    # 有機台圖的章節
+ALL_CHAPTERS = (semi_design, semi_fab, semi_packaging, semi_pcb)
 
 
 class Companies(unittest.TestCase):
@@ -30,7 +31,7 @@ class Companies(unittest.TestCase):
 
     def test_every_company_is_placed_and_every_code_is_known(self):
         in_steps = {c for page in ALL_CHAPTERS for step in page.STEPS for c in step["who"][1]}
-        in_tables = {c for page in (semi_packaging, semi_design) for _n, _w, codes in page.WHO for c in codes}
+        in_tables = {c for page in (semi_packaging, semi_design, semi_pcb) for _n, _w, codes in page.WHO for c in codes}
         self.assertEqual((in_steps | in_tables) - set(semi_data.COMPANIES), set())
         self.assertEqual(semi.used_codes() - set(semi_data.COMPANIES), set())
 
@@ -132,6 +133,21 @@ class FabSteps(unittest.TestCase):
         self.assertNotRegex(html, r'class="[^"]*m-tape[^"]*\bon\b')  # 膠帶已經撕掉
         self.assertNotIn('class="sx-el cut on"', html)                 # 刀片不在畫面上
 
+    def test_no_js_state_is_the_finished_board(self):
+        html = pcb_art.board_section(semi_pcb.FINAL)
+        self.assertRegex(html, r'class="[^"]*m-mask[^"]*\bon\b')     # 防焊已經蓋上
+        self.assertRegex(html, r'class="[^"]*m-au[^"]*\bon\b')       # 接點已經鍍金
+        self.assertNotRegex(html, r'class="[^"]*m-pr [^"]*\bon\b')   # 乾膜已經去掉
+        self.assertNotIn('class="sx-el cut on"', html)                 # 鑽針不在畫面上
+
+    def test_pcb_chapter_companies_sit_in_the_board_segments(self):
+        """電路板章節列的台股公司，在總表裡要歸在電路板那幾段（或 IC 載板）。"""
+        board = {k for a, _n, keys in semi.GROUPS if a == "board" for k in keys} | {"substrate"}
+        codes = {c for step in semi_pcb.STEPS for c in step["who"][1]}
+        codes |= {c for _n, _w, tw in semi_pcb.WHO for c in tw}
+        for code in codes:
+            self.assertIn(semi_directory.DIRECTORY[code][2], board, code)
+
 
 class DesignSteps(unittest.TestCase):
     def test_step_count_matches_the_drawings(self):
@@ -190,7 +206,7 @@ class SegmentPages(unittest.TestCase):
 class Wiring(unittest.TestCase):
     def test_nav_and_subpage(self):
         self.assertIn("/semi/", [href for href, *_ in layout.NAV])
-        for path in ("/semi/design/", "/semi/fab/", "/semi/packaging/"):
+        for path in ("/semi/design/", "/semi/fab/", "/semi/packaging/", "/semi/pcb/"):
             self.assertEqual(layout.SUBPAGES[path][0], "/semi/")
         ready = [href for href, _n, _w, ok in semi.CHAPTERS if ok] + [href for href, *_ in semi.LISTS]
         ready += [semi_segments.path(k) for k in semi.SEGMENTS]
@@ -207,7 +223,7 @@ class Wiring(unittest.TestCase):
     def test_sections_have_anchors(self):
         anchors = [a for a, _t, _l in layout.extract_sections(semi.render())]
         self.assertEqual(len(anchors), len(set(anchors)))
-        for want in ("map", "path", "design", "manufacture", "backend", "upstream", "notes"):
+        for want in ("map", "path", "design", "manufacture", "backend", "upstream", "board", "notes"):
             self.assertIn(want, anchors)
 
 
