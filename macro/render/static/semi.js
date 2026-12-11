@@ -93,7 +93,41 @@
     sync();
   }
 
-  function init() { [].slice.call(document.querySelectorAll(".sx")).forEach(setup); }
+  /* 公司總表的篩選：沒有 JS 時表單藏著，整張表照樣全部讀得到 */
+  function filter(form) {
+    var rows = [].slice.call(document.querySelectorAll(".cx tbody tr[data-q]"));
+    var bodies = [].slice.call(document.querySelectorAll(".cx tbody"));
+    var out = form.querySelector(".cx-c");
+    rows.forEach(function (r) { r._q = r.getAttribute("data-q").toLowerCase(); });
+    function run() {
+      var q = form.q.value.trim().toLowerCase(), seg = form.seg.value, m = form.m.value, n = 0;
+      bodies.forEach(function (tb) {
+        var segOk = !seg || tb.getAttribute("data-seg") === seg, k = 0;
+        [].forEach.call(tb.querySelectorAll("tr[data-q]"), function (r) {
+          var ok = segOk && (!m || r.getAttribute("data-m") === m) && (!q || r._q.indexOf(q) >= 0);
+          r.hidden = !ok;
+          if (ok) k++;
+        });
+        tb.hidden = k === 0;
+        n += k;
+      });
+      [].forEach.call(document.querySelectorAll(".cx"), function (t) {
+        var sec = t.closest("section");
+        if (sec) sec.hidden = !t.querySelector("tbody:not([hidden])");
+      });
+      out.textContent = n === rows.length ? "共 " + n + " 家" : "符合 " + n + " 家（共 " + rows.length + " 家）";
+    }
+    form.hidden = false;
+    form.addEventListener("input", run);
+    form.addEventListener("change", run);
+    run();
+  }
+
+  function init() {
+    [].slice.call(document.querySelectorAll(".sx")).forEach(setup);
+    var f = document.querySelector(".cx-f");
+    if (f) filter(f);
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();

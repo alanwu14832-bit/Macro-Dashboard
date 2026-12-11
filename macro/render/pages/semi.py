@@ -12,6 +12,7 @@ from __future__ import annotations
 from .. import semi_art as art
 from ..html import esc, section
 from .semi_data import COMPANIES, REGISTER_DATE, cos, sources_list, src
+from .semi_directory import DIRECTORY
 
 LEDE = ("一顆晶片從設計到裝進手機，要經過二十個左右的環節。"
         "每個環節在做什麼、怎麼收錢、門檻在哪、台股有哪些公司，這一頁一次看完。")
@@ -23,7 +24,7 @@ COLUMNS = [
      ("wafer", "mask", "equipment", "materials", "facility", "analysis")),
     ("backend", "封裝測試", "切開、封好、逐顆檢查", ("packaging", "testing"),
      ("substrate", "leadframe", "probe")),
-    ("channel", "通路", "賣到系統廠手上", ("distribution",), ()),
+    ("channel", "通路與模組", "賣到系統廠與消費者手上", ("distribution", "module"), ()),
 ]
 
 # 每個環節的五個回答。world_src：全球廠商那一格的數字出處（SOURCES 的鍵），沒有數字就不填。
@@ -85,7 +86,7 @@ SEGMENTS: dict[str, dict] = {
         "money": "代工廠按片計價；磊晶廠賣長好薄膜的晶片。",
         "moat": "長晶與磊晶的良率；手機與車用客戶的認證時間長。",
         "world": "砷化鎵代工以穩懋規模最大；碳化矽有 Wolfspeed、英飛凌、意法半導體",
-        "tw": ("3105", "8086", "3707", "3016"),
+        "tw": ("3105", "8086", "3707"),
     },
     "power": {
         "name": "功率與分離式元件",
@@ -143,7 +144,7 @@ SEGMENTS: dict[str, dict] = {
         "money": "按片賣，多數是長期合約，客戶會預付款鎖定供應。",
         "moat": "長晶與拋光的良率；客戶認證要一兩年；全球主要供應商只有五家。",
         "world": "信越化學、SUMCO、環球晶、Siltronic、SK Siltron（各機構統計的市占不一致，這裡不列數字）",
-        "tw": ("6488", "3532", "6182", "5483"),
+        "tw": ("6488", "3532", "6182", "5483", "3016"),
     },
     "mask": {
         "name": "光罩",
@@ -193,6 +194,15 @@ SEGMENTS: dict[str, dict] = {
         "world": "大聯大、文曄、艾睿（Arrow）、安富利（Avnet）",
         "tw": ("3702", "3036"),
     },
+    "module": {
+        "name": "記憶體模組",
+        "does": "向記憶體原廠買 DRAM 與快閃記憶體晶片，配上控制晶片，做成記憶體模組、固態硬碟、記憶卡與隨身碟，"
+                "用自己的品牌賣，或替客戶代工。",
+        "money": "賣成品，賺晶片進價和成品售價之間的差價。記憶體價格起落會直接影響庫存價值與毛利。",
+        "moat": "跟記憶體原廠的進貨關係、品牌與通路；工業用產品還要通過客戶驗證、承諾長期供貨。",
+        "world": "金士頓（Kingston）、威騰電子（WD）、威剛、創見",
+        "tw": ("2451", "3260", "4967", "8271", "4973", "8088", "8277", "3135"),
+    },
 }
 
 # 一顆晶片的路：六站。scene 是 semi_art.SCENES 的鍵；go 是「這一站有誰」連到的環節。
@@ -232,7 +242,7 @@ GROUPS = [
     ("manufacture", "製造端", ("foundry", "memory", "compound", "power")),
     ("backend", "封測端", ("packaging", "testing", "probe", "substrate", "leadframe")),
     ("upstream", "設備與材料", ("wafer", "mask", "equipment", "materials", "facility", "analysis")),
-    ("channel", "通路", ("distribution",)),
+    ("channel", "通路與模組", ("distribution", "module")),
 ]
 
 CHAPTERS = [
@@ -240,11 +250,16 @@ CHAPTERS = [
     ("/semi/fab/", "晶圓製造前段", "一顆電晶體怎麼做出來：氧化、沉積、微影、蝕刻、佈植、研磨，十二步圖解。", True),
     ("/semi/packaging/", "封裝與測試", "晶圓測試、切割、打線、封膠、植球、成品測試，以及先進封裝的四種結構。", True),
 ]
+# 不是製程圖解、但也掛在總覽頁下的頁
+LISTS = [
+    ("/semi/companies/", "公司總表", "官方產業別「半導體業」的上市櫃公司全部列出，每家一句話說它做什麼。"),
+]
 
 
 def _node(key: str) -> str:
     seg = SEGMENTS[key]
-    count = f'{len(seg["tw"])} 家' if seg["tw"] else "—"
+    n = segment_count(key)
+    count = f'{n} 家' if n else "—"
     return (f'<a class="mp-n" href="#seg-{key}"><b>{esc(seg["name"])}</b>'
             f'<small>{count}</small></a>')
 
@@ -262,7 +277,8 @@ def supply_map() -> str:
             '<p class="mp-end"><b>系統廠與品牌</b><span>手機、電腦、伺服器、汽車。不在這一頁的範圍。</span></p>'
             '</nav>'
             '<p class="sm-how">由左到右是一顆晶片經過的順序；每一欄上面是主角，下面是供應他們設備、材料與工具的人。'
-            '數字是本站在該環節列出的台股公司家數，點進去看說明。</p>')
+            '數字是公司總表裡歸在該環節的上市櫃家數，點進去看說明。'
+            f'<a href="/semi/companies/">全部 {len(DIRECTORY)} 家的公司總表 →</a></p>')
 
 
 def _path_step(index: int, step: dict) -> str:
@@ -301,6 +317,9 @@ def _segment(key: str) -> str:
     if seg.get("world_src"):
         world += f' {src(seg["world_src"])}'
     tw = cos(*seg["tw"]) if seg["tw"] else '<span class="sm-none">沒有主要的上市櫃公司</span>'
+    n = segment_count(key)
+    if n > len(seg["tw"]):
+        tw += f'<a class="sg-all" href="/semi/companies/#cx-{key}">這一段全部 {n} 家 →</a>'
     return (f'<article class="sg" id="seg-{key}"><h3>{esc(seg["name"])}</h3>'
             f'<p class="sg-does">{esc(seg["does"])}</p>'
             '<dl>'
@@ -320,11 +339,14 @@ def _chapters() -> str:
         else:
             items += (f'<li><div class="ch ch-wait"><b>{esc(name)}</b>'
                       f'<span>{esc(what)}</span><i>製作中</i></div></li>')
+    for href, name, what in LISTS:
+        items += (f'<li><a class="ch" href="{esc(href)}"><b>{esc(name)}</b>'
+                  f'<span>{esc(what)}</span><i>查表 →</i></a></li>')
     return f'<ul class="chs">{items}</ul>'
 
 
 def render(ctx: dict | None = None) -> str:
-    total = len({code for seg in SEGMENTS.values() for code in seg["tw"]})
+    total = len(DIRECTORY)
     body = [
         section("map", "供應鏈地圖", supply_map(),
                 note=f"{len(SEGMENTS)} 個環節，{total} 家台股公司。"),
@@ -334,8 +356,8 @@ def render(ctx: dict | None = None) -> str:
     for anchor, name, keys in GROUPS:
         body.append(section(
             anchor, name, f'<div class="sgs">{"".join(_segment(k) for k in keys)}</div>'))
-    body.append(section("chapters", "製程圖解", _chapters(),
-                        note="每一章用動畫把機台和晶片的變化一步一步畫出來。"))
+    body.append(section("chapters", "製程圖解與公司總表", _chapters(),
+                        note="三章圖解用動畫把機台和晶片的變化一步一步畫出來。"))
     body.append(section(
         "notes", "資料與分類說明",
         '<ul class="sm-notes">'
@@ -349,6 +371,11 @@ def render(ctx: dict | None = None) -> str:
         '</ul>'
         f'<h3 class="sm-h">出處</h3>{sources_list()}'))
     return "".join(body)
+
+
+def segment_count(key: str) -> int:
+    """公司總表裡歸在這一段的家數（總覽卡片只列一部分，地圖上的數字是全部）。"""
+    return sum(1 for v in DIRECTORY.values() if v[2] == key)
 
 
 def used_codes() -> set[str]:
