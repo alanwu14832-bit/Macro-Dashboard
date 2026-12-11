@@ -9,7 +9,7 @@ import unittest
 
 from macro.render import layout, semi_art as art, semi_art_back as back, semi_art_design as design_art
 from macro.render.pages import (semi, semi_companies, semi_data, semi_design, semi_directory, semi_fab,
-                                semi_packaging)
+                                semi_packaging, semi_seg_text, semi_segments)
 
 CHAPTERS = (semi_fab, semi_packaging)          # 有機台圖的章節
 ALL_CHAPTERS = (semi_design, semi_fab, semi_packaging)
@@ -154,12 +154,46 @@ class DesignSteps(unittest.TestCase):
         self.assertNotIn('class="sx-el placed on"', html)
 
 
+class SegmentPages(unittest.TestCase):
+    def test_every_segment_has_a_page_and_full_text(self):
+        self.assertEqual(set(semi_seg_text.SEG_TEXT), set(semi.SEGMENTS))
+        self.assertEqual(sorted(semi_segments.order()), sorted(semi.SEGMENTS))
+        for key, t in semi_seg_text.SEG_TEXT.items():
+            for field in ("overview", "drivers", "cycle", "terms", "buy", "sell"):
+                self.assertTrue(t[field], (key, field))
+            path = semi_segments.path(key)
+            self.assertEqual(layout.SUBPAGES[path], ("/semi/", f'半導體｜{semi.SEGMENTS[key]["name"]}'))
+
+    def test_no_forecast_or_advice_wording(self):
+        banned = re.compile("買進|賣出|看好|看壞|目標價|可望|預估|預計將|將大幅|值得投資|首選")
+        for key, t in semi_seg_text.SEG_TEXT.items():
+            text = " ".join(t["overview"] + t["cycle"] + [a + b for a, b in t["drivers"] + t["terms"]])
+            self.assertIsNone(banned.search(text), key)
+            self.assertNotRegex(text, r"\d+(\.\d+)?\s*%", f"{key}：數字要掛出處，放在 SEGMENTS 的 world 欄")
+
+    def test_flow_links_resolve(self):
+        for key in semi.SEGMENTS:
+            html = semi_segments.flow(key)
+            for target in re.findall(r'href="/semi/seg/([a-z]+)/"', html):
+                self.assertIn(target, semi.SEGMENTS)
+            self.assertNotIn(f'href="/semi/seg/{key}/"', html, "上下游不該連回自己")
+
+    def test_pages_render_and_list_their_companies(self):
+        for key in semi.SEGMENTS:
+            html = semi_segments.render(key)
+            n = sum(1 for v in semi_directory.DIRECTORY.values() if v[2] == key)
+            self.assertEqual(html.count('<tr><th scope="row">'), n, key)
+            anchors = [a for a, _t, _l in layout.extract_sections(html)]
+            self.assertEqual(len(anchors), len(set(anchors)))
+
+
 class Wiring(unittest.TestCase):
     def test_nav_and_subpage(self):
         self.assertIn("/semi/", [href for href, *_ in layout.NAV])
         for path in ("/semi/design/", "/semi/fab/", "/semi/packaging/"):
             self.assertEqual(layout.SUBPAGES[path][0], "/semi/")
         ready = [href for href, _n, _w, ok in semi.CHAPTERS if ok] + [href for href, *_ in semi.LISTS]
+        ready += [semi_segments.path(k) for k in semi.SEGMENTS]
         self.assertEqual(sorted(ready), sorted(layout.SUBPAGES))
 
     def test_assets_load_only_on_semi_pages(self):
