@@ -1,0 +1,179 @@
+{
+ "date": "2026-12-16",
+ "written_at": "2026-12-16T18:05:44+08:00",
+ "model": "claude-opus-5-5",
+ "title": "紐約聯準銀行總裁示意續升息，美股再跌",
+ "lede": "紐約聯準銀行總裁威廉斯表示明年可能還要再緊縮，11 月核心 PPI 月增 0.4%，美股連跌，道瓊與那斯達克今年轉為下跌。台股早盤重挫後 V 轉，中央社歸於台積電德州設廠拍板；台灣央行明天開理監事會。",
+ "stories": [
+  {
+   "headline": "威廉斯：明年可能需要進一步緊縮，美股連跌、道瓊抹去全年漲幅",
+   "paragraphs": [
+    "紐約聯準銀行總裁威廉斯 12 月 15 日在央行研討會講稿中說，明年再進一步收緊政策「可能是適當的」，但沒說要升幾次。investingLive 統計，道瓊當天跌 1.62%，那斯達克跌 0.87%，兩者今年都轉為下跌；標普 500 跌 1.30%。"
+   ],
+   "why": [
+    "CNBC 引述威廉斯說，經濟相對強勁但通膨仍偏高，AI 熱潮帶來的價格壓力已成為通膨的持續性推手，也讓聯準會的工作更複雜；他對通膨持續回落有信心，但預估要到 2029 年才回到 2% 目標。investingLive 指出，早盤反彈有 PPI 走軟撐腰，最後仍沒守住。"
+   ],
+   "impact": [
+    "Yahoo Finance 報導，輝達收盤跌逾 3%、跌破 120 美元，市值較 10 月高點縮水一半。investingLive 說，甲骨文因雲端展望強勁逆勢大漲，但銀行與晶片股走弱，投資人在評估借款成本上升對放款需求與信用品質的影響。"
+   ],
+   "mechanism": "官員對利率路徑的談話，通常先改變市場對政策利率的定價，再傳到中短天期公債殖利率與股票折現率；現金流偏重遠期的成長股，一般對折現率較敏感，銀行則另受放款需求與信用品質影響。",
+   "sources": [
+    {
+     "title": "New York Fed President Williams points to more rate hikes, cites AI's impact",
+     "outlet": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html"
+    },
+    {
+     "title": "investingLive Americas FX news wrap 15 Dec: Dow and Nasdaq erase their 2026 gains",
+     "outlet": "investingLive",
+     "url": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-15-dec-dow-and-nasdaq-erase-their-2026-gains/"
+    },
+    {
+     "title": "Stock market today: Dow erases 2026 gains, S&P 500 and Nasdaq sink as Nvidia stock falls, Fed angst grips markets",
+     "outlet": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-erases-2026-gains-sp-500-and-nasdaq-sink-as-nvidia-stock-falls-fed-angst-grips-markets-213218523.html"
+    }
+   ]
+  },
+  {
+   "headline": "美國 11 月 PPI 月減 0.1%，核心月增 0.4%",
+   "paragraphs": [
+    "美國勞工統計局 12 月 15 日公布，11 月最終需求 PPI 季調後月減 0.1%，是連四個月上升後首度下滑；年增率從 10 月的 6.3% 降到 5.7%。剔除食品與能源後則月增 0.4%（10 月持平），年增率從 4.8% 升到 4.9%。"
+   ],
+   "why": [
+    "First Trust 分析，整體下滑主要來自能源，其中汽油月減 15.6%，與上週 CPI 的情況一致，食品月減 0.8% 也有貢獻；但核心生產者物價自 4 月以來大致在 4.5% 到 5.0% 之間，一直高於聯準會 2% 目標。Macro Bullseye 提醒，今年月度數字起伏很大，4 月與 9 月分別月增 1.1% 與 1.4%。"
+   ],
+   "impact": [
+    "investingLive 報導，整體 PPI 走軟與公債殖利率下滑一度帶動美股早盤反彈，收盤仍大跌；TheStreet 則把這份報告形容為核心生產者物價偏熱，並報導期指在數據公布後一度上漲。"
+   ],
+   "mechanism": "生產者物價反映廠商售價，核心與服務項目的變動一般會經由成本轉嫁影響之後的消費者物價；部分 PPI 分項也是 PCE 物價的資料來源，因此通常被用來修正對 PCE 的估算。",
+   "sources": [
+    {
+     "title": "First Trust Data Watch - PPI",
+     "outlet": "First Trust",
+     "url": "https://www.ftportfolios.com/Commentary/EconomicResearch/2026/12/15/the-producer-price-index-ppi-declined-0.1percent-in-november"
+    },
+    {
+     "title": "Producer prices fell 0.1% in November, the first drop after four straight monthly gains",
+     "outlet": "Macro Bullseye",
+     "url": "https://macrobullseye.com/news/ppi-november-2026/"
+    },
+    {
+     "title": "Stock Market Today: December 15, 2026",
+     "outlet": "TheStreet",
+     "url": "https://pro.thestreet.com/stock-market-today/2026-12-15"
+    }
+   ]
+  },
+  {
+   "headline": "台積電拍板 226 億美元德州 2 奈米廠，台股早盤重挫後 V 轉收漲 764 點",
+   "paragraphs": [
+    "中央社報導，台積電赴美國德州建廠案 16 日拍板，預計投資 226 億美元，在布拉左斯郡建置一座 2 奈米廠，獲德州基金約 2.6 億美元補助，第一階段創造 2,099 個工作機會。",
+    "同日台股早盤一度大跌逾 1,200 點，之後拉抬近 2,100 點，終場漲 764.46 點、收 36,866.52 點；台積電收 2,020 元，漲 20 元。"
+   ],
+   "why": [
+    "魏哲家在聲明中說，這展現客戶的信任與市場對先進晶片的巨大需求；中時新聞網報導，德州州長艾波特說投資可強化美國關鍵供應鏈與國家安全。台股反轉，中央社歸因於建廠拍板、美股期指翻揚與日韓股市翻紅，買盤承接台積電等電子權值股；當天也是台指期結算日。"
+   ],
+   "impact": [
+    "中時新聞網報導，經濟部長龔明鑫強調 1.4 奈米等最先進製程只會留在台灣，最大產能與最完整供應鏈也在台灣。中央社報導，櫃買指數同步漲 3.62%。"
+   ],
+   "mechanism": "大型海外建廠一般會經由設備採購與供應鏈配合，影響上游設備、材料與廠務工程業者的接單；產能在海外與本地的配置比重，通常也牽動母國投資與出口統計的分布。",
+   "sources": [
+    {
+     "title": "台積電拍板226億美元德州建廠 魏哲家：先進晶片需求旺",
+     "outlet": "中央社",
+     "url": "https://www.cna.com.tw/news/afe/202612160031.aspx"
+    },
+    {
+     "title": "台股強拉近2100點 終場上漲764點收36866點",
+     "outlet": "中央社",
+     "url": "https://www.cna.com.tw/news/afe/202612160146.aspx"
+    },
+    {
+     "title": "台積電拍板德州設廠 經長強調1.4奈米最先進留台 - 財經 - 中時",
+     "outlet": "中時新聞網",
+     "url": "https://www.chinatimes.com/realtimenews/20261216001959-260410"
+    }
+   ]
+  },
+  {
+   "headline": "台灣央行明天開理監事會，利率連 10 凍後是否升息半碼成焦點",
+   "paragraphs": [
+    "央行 12 月 17 日召開今年最後一次理監事會。數位時代引述工商時報對金融業者的問卷，63.6% 看升息半碼；若成真，重貼現率將從維持逾兩年的 2% 調到 2.125%，打破利率連 10 次不動。"
+   ],
+   "why": [
+    "NOWnews 報導，外界看升息的理由是 CPI 年增率已連 7 個月超過 2% 警戒線，加上新台幣大幅走貶。三三會理事長林伯豐 16 日則主張「不應該再升息」：知新聞報導，他認為晶片與 AI 很好但傳統產業辛苦，即使 GDP 成長超過 13%，也應先釐清傳產占比再評估能否承受，且國內通膨控制得宜。"
+   ],
+   "impact": [
+    "數位時代報導，升息會加重房貸族每月利息；新青安上次升息時有政府補貼，部分貸款人的補貼已開始縮減，這次是否再補貼、房貸管制會不會鬆綁，都是觀察重點。"
+   ],
+   "mechanism": "政策利率調升一般經由銀行牌告利率傳到房貸與企業借款成本，同時改變本外幣利差，經由資金流動影響匯率。",
+   "sources": [
+    {
+     "title": "央行升息嗎？升息半碼對房貸、新青安利率影響，12/17見真章 |數位時代 BusinessNext",
+     "outlet": "數位時代",
+     "url": "https://www.bnext.com.tw/article/93500/taiwan-central-bank-rate-hike-mortgage-youth-loan-202612"
+    },
+    {
+     "title": "央行理監事明登場！林伯豐：台灣物價控制很好 不應再升息",
+     "outlet": "NOWnews",
+     "url": "https://www.nownews.com/news/6901240"
+    },
+    {
+     "title": "央行理監事會明登場！三三會林伯豐喊「不應該升息」｜知新聞",
+     "outlet": "知新聞",
+     "url": "https://www.knews.com.tw/news/2822B9E2AC8D9321E2BC3D8BE5DB8DDF"
+    }
+   ]
+  }
+ ],
+ "sections": {
+  "us": {
+   "heading": "昨夜美國市場",
+   "paragraphs": [
+    "昨夜美股收低：標普 500 收 6,893.46 點，距一年高點 11.8%；那斯達克收 23,106.43 點，距一年高點 16.3%；道瓊收 47,713.51 點，距一年高點 12.2%。VIX 為 24.61。",
+    "10 年期殖利率 4.86%，比上一份存檔的 4.88% 下降；10 年實質殖利率 2.78%，10 年減 2 年利差 0.14 個百分點。美元指數（廣體）125.16（2026-12-11）。WTI 原油每桶 84.21 美元、布蘭特 101.36 美元，黃金每盎司 4,144.55 美元。"
+   ]
+  },
+  "markets": {
+   "heading": "台股美股",
+   "paragraphs": [
+    "台股收 36,866.52 點，漲 764.46 點、漲 2.1%；櫃買指數漲 3.6%。台積電收 2,020 元，漲 1.0%；聯發科收 3,510 元，漲 4.6%；台達電收 971 元，漲 5.7%；鴻海收 212 元，漲 2.9%。",
+    "美股大型科技股全面收黑：輝達收 119.22 美元，跌 3.6%；蘋果跌 1.5%，微軟跌 1.4%，Alphabet 跌 1.5%，亞馬遜跌 1.0%，Meta 跌 0.2%。"
+   ]
+  },
+  "watch": {
+   "heading": "今天要看什麼",
+   "paragraphs": [
+    "美國今晚台北 21:30 公布零售銷售，22:15 公布工業生產。下次 CPI 的模型預估（克里夫蘭聯準銀行 Inflation Nowcasting）為年增 3.44%、核心年增 2.93%。期貨定價：1/27 FOMC 升息機率 16%、不變 84%；到 2027/7 累計升息 54 bp。",
+    "台灣央行明天（2026-12-17）開理監事會，重貼現率 2.000%，已 33 個月未調整。"
+   ]
+  },
+  "verdict": {
+   "heading": "本站判定",
+   "paragraphs": [
+    "本站判定沒有變：九宮格仍是「通膨未解」（就業中、通膨高），政策重心通膨優先，傾向偏升息（score 3）；訊號 10 條，偏升息 4、偏降息 4、中性 2，與上一份相同。",
+    "關鍵讀數：10 年期殖利率從 4.88% 降到 4.86%，10 年實質利率從 2.79% 降到 2.78%，衰退風險刻度從 53.05 升到 53.19；核心 PCE 3.26%、失業率 4.00% 不變。台灣讀數與上一份相同，本站沒有為台灣訂情境規則。"
+   ]
+  }
+ },
+ "session": {
+  "us_date": "2026-12-15",
+  "overnight": true
+ },
+ "checks": {
+  "numbers": 72,
+  "sources": 12,
+  "searches": 6
+ },
+ "usage": {
+  "requests": 1,
+  "input_tokens": 32,
+  "output_tokens": 22043,
+  "cache_creation_input_tokens": 63114,
+  "cache_read_input_tokens": 491387,
+  "web_search_requests": 6,
+  "attempts": 1,
+  "cost_usd": 0.9148
+ }
+}
