@@ -214,11 +214,7 @@ html[data-ed="tw"] .fp:not(.tw-chg) { --band: transparent; --band-ink: var(--ink
 .fp .hero h1 .l1{display:block}
 .fp .sub{margin-top:clamp(14px,2vw,28px);font:var(--w-regular) clamp(17px,2vw,28px)/var(--lead-ui) var(--ming)}
 .fp .sub .cl,.fp .tagline .cl{display:inline-block}
-.fp .lead-note{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:var(--gap);align-content:start;max-width:calc(900px + var(--pad) + var(--padr))}
-.fp .gist h2{font:var(--w-bold) var(--t-13)/var(--lead-snug) var(--ming);letter-spacing:.3em;color:var(--ink-2);margin-bottom:.7em;display:flex;align-items:center;gap:.8em}
-.fp .gist h2::after{content:"";height:1px;flex:1;background:var(--hair)}
-.fp .gist p{font-size:var(--t-16);line-height:var(--lead-prose)}
-.fp .gist strong{font-weight:var(--w-semibold)}
+.fp .lead-note{max-width:calc(1080px + var(--pad) + var(--padr))}
 /* 頁邊的標題與「自昨天以來」 */
 .fp .tagline{font:var(--w-bold) clamp(17px,1.6vw,23px)/var(--lead-snug) var(--ming)}
 .fp .since h2{font:var(--w-regular) var(--t-13)/var(--lead-ui) var(--hei);letter-spacing:.06em;color:var(--band-ink-2);margin-top:.35em}
@@ -358,17 +354,8 @@ html.scanning :is(.fp,.pg) .mast>.b{opacity:1}
 .fp .said{position:relative}
 .fp .said::before{content:"";position:absolute;left:var(--m);top:var(--sec);bottom:0;width:1px;z-index:4;
   background:repeating-linear-gradient(180deg,var(--page) 0 5px,transparent 5px 10px)}
-/* ───────── 目錄 ───────── */
-.fp .toc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,3vw,40px) var(--gap)}
-.fp .toc h3{font:var(--w-regular) var(--t-13)/var(--lead-snug) var(--hei);letter-spacing:.1em;color:var(--ink-2);padding-bottom:.75em;border-bottom:1.5px solid var(--ink);margin-bottom:.5em}
-.fp .toc a{display:flex;align-items:baseline;gap:.7em;font:var(--w-bold) clamp(16px,1.45vw,19px)/var(--lead-snug) var(--ming);padding:.42em 0}
-.fp .toc a i{font:italic var(--w-regular) var(--t-13)/var(--lead-solid) var(--latin),serif;color:var(--ink-2);width:1.5em;flex:none}
-.fp .toc a span{background:linear-gradient(currentColor,currentColor) no-repeat 0 100%/0 1.5px;transition:background-size .3s var(--fx);padding-bottom:var(--s05)}
-.fp .toc a::after{content:"→";font-family:"PingFang TC","Noto Sans TC",sans-serif;font-weight:var(--w-regular);opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s var(--fx);color:var(--ink-2)}
-.fp .toc a:focus-visible span{background-size:100% 1.5px}
-@media (hover:hover) and (pointer:fine){.fp .toc a:hover span{background-size:100% 1.5px}}
-.fp .toc a:focus-visible::after{opacity:1;transform:none}
-@media (hover:hover) and (pointer:fine){.fp .toc a:hover::after{opacity:1;transform:none}}
+
+
 /* ───────── 頁尾 ───────── */
 .fp .foot{padding-top:var(--sec)}
 .fp .howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,32px) var(--gap);font-size:var(--t-14);line-height:var(--lead-body);color:var(--ink-2)}
@@ -401,7 +388,6 @@ html.scanning :is(.fp,.pg) .mast>.b{opacity:1}
   .fp .sig>.b,.fp .nx>.b{grid-template-columns:1fr}
   .fp .tags{flex-direction:row;flex-wrap:wrap;gap:0 1.1em;align-items:baseline;margin-bottom:.5em}
   .fp .kind{margin-bottom:.15em}
-  .fp .toc{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fp .howto{grid-template-columns:repeat(2,minmax(0,1fr))}
   :is(.fp,.pg) .dateline{order:3;width:100%;margin-left:0;padding-left:0}
 }
@@ -440,7 +426,6 @@ html.scanning :is(.fp,.pg) .mast>.b{opacity:1}
   .fp .scan kbd{display:none}
   @media (hover:hover) and (pointer:fine){.fp .scan:hover{background:var(--ink);color:var(--page)}}
   .fp .lead-note{grid-column:1/3;grid-row:3;background:var(--page);padding:var(--s6) var(--padr) var(--s15) calc(var(--m) + var(--pad))}
-  .fp .gist p{font-size:var(--t-15);line-height:var(--lead-prose)}
   .fp .sh h2{font-size:var(--t-22)}
   .fp .sh p{font-size:var(--t-13)}
   .fp .mn small{font-size:var(--t-12);margin-top:var(--s1);line-height:var(--lead-head)}
@@ -471,9 +456,6 @@ html.scanning :is(.fp,.pg) .mast>.b{opacity:1}
   .fp .bar{margin-top:0}
   .fp .txt{padding:var(--s2) 0 0 var(--pad)}
   .fp .when>.b{padding-top:var(--s3);padding-bottom:var(--s25)}
-  .fp .toc{gap:var(--s6) var(--s4)}
-  .fp .toc a{font-size:var(--t-16);gap:.5em}
-  .fp .toc a::after{display:none}
   .fp .howto{grid-template-columns:1fr;font-size:var(--t-13)}
   :is(.fp,.pg) .colo .fine{margin:var(--s25) 0 0;font-size:var(--t-13);padding-left:calc(var(--pad) - var(--wgap));width:100%}
   .fp .yl{font-size:var(--t-12)}
@@ -592,7 +574,6 @@ html.theming .fp *,html.theming .fp *::before,html.theming .fp *::after{transiti
   letter-spacing: -.012em; color: var(--ink);
 }
 .fp .lede-gap .eyebrow b { color: var(--critical-ink); }
-.fp .lead-note:has(.gist:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
 .fp .gist a, .fp .call-s a, .fp .fig-src a, .fp .fine a, .fp .more a, .fp .bf-m a, .fp .mc-foot-note a {
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
 }
@@ -694,15 +675,6 @@ html.theming .fp *,html.theming .fp *::before,html.theming .fp *::after{transiti
 .fp .said-b .bf-syn { margin-top: 0; font-size: var(--t-15); line-height: var(--lead-prose); max-width: 46em; color: var(--fp-text); }
 .fp .said-b .mc-foot-note { margin-top: 1em; font-size: var(--t-13); color: var(--ink-2); }
 
-/* ---- 目錄 ----------------------------------------------------------------- */
-.fp .toc a { flex-wrap: wrap; }
-.fp .toc a span { white-space: nowrap; }
-.fp .toc-new {
-  flex-basis: 100%; margin: 1px 0 0 calc(1.5em + .7em); order: 3;
-  font: var(--w-regular) var(--t-12)/var(--lead-snug) var(--hei); font-style: normal; letter-spacing: .04em; color: var(--ink-2);
-}
-.fp .toc a::after { margin-left: .2em; }
-
 @media (hover: hover) and (pointer: fine) {
   .fp .hero h1 a:hover .l { text-decoration: underline; text-decoration-thickness: .035em; text-underline-offset: .14em; }
   .fp .nx h3 a:hover, .fp .sig-btn:hover { background-size: 100% 1.5px; }
@@ -710,7 +682,6 @@ html.theming .fp *,html.theming .fp *::before,html.theming .fp *::after{transiti
 }
 
 @media (max-width: 1023px) {
-  .fp .lead-note:has(.gist:nth-child(3)) { grid-template-columns: 1fr; }
   .fp .call-regime { flex-direction: column; }
   .fp .said-b > .b { grid-template-columns: 1fr; }
 }
@@ -767,8 +738,6 @@ html.theming .fp *,html.theming .fp *::before,html.theming .fp *::after{transiti
 .fp .hero h1 { line-height: var(--lead-tight); }
 .fp .sub { margin-top: clamp(8px, 1vw, 14px); font-size: clamp(16px, 1.5vw, 21px); line-height: var(--lead-ui); }
 .fp .lead-note { padding-top: clamp(16px, 1.8vw, 26px); padding-bottom: clamp(20px, 2.4vw, 36px); gap: var(--gap); }
-.fp .gist h2 { margin-bottom: .45em; font-size: var(--t-13); }
-.fp .gist p { font-size: var(--t-15); line-height: var(--lead-body); }
 .fp .tagline { font-size: clamp(15px, 1.25vw, 18px); }
 .fp .since h2 { font-size: var(--t-13); }
 .fp .since ol { margin-top: clamp(12px, 1.4vw, 20px); gap: clamp(8px, 1vw, 14px); }
@@ -843,9 +812,6 @@ html.theming .fp *,html.theming .fp *::before,html.theming .fp *::after{transiti
 .fp .said-b .bf-d > summary.bf-h { padding: var(--s2) var(--s6) var(--s2) 0; }
 .fp .said-b .bf-d > summary.bf-h::after { top: 9px; }
 .fp .said-b .bf-syn { font-size: var(--t-14); line-height: var(--lead-body); }
-.fp .toc { gap: clamp(16px, 2vw, 28px) var(--gap); }
-.fp .toc h3 { padding-bottom: .5em; margin-bottom: .3em; }
-.fp .toc a { padding: .26em 0; font-size: clamp(15px, 1.25vw, 17px); }
 .fp .howto { gap: clamp(12px, 1.5vw, 20px) var(--gap); font-size: var(--t-13); line-height: var(--lead-body); }
 .fp .howto dt { margin-bottom: .25em; font-size: var(--t-14); }
 :is(.fp,.pg) .colo { margin-top: clamp(28px, 3vw, 44px); }
@@ -869,7 +835,6 @@ html.theming .fp *,html.theming .fp *::before,html.theming .fp *::after{transiti
   .fp .since .w b { font-size: var(--t-15); }
   .fp .since .ft { font-size: var(--t-14); }
   .fp .lead-note { padding-top: var(--s4); padding-bottom: var(--s1); gap: 1em; }
-  .fp .gist p { font-size: var(--t-14); line-height: var(--lead-body); }
   .fp .sh h2 { font-size: 20px; }
   .fp .sh p { font-size: var(--t-13); }
   .fp .fact > .b { padding-top: var(--s25); padding-bottom: var(--s25); }
@@ -1101,15 +1066,10 @@ html.js[data-ed="tw"] .nav-sub a[href^="/#"]:not([href^="/#tw-"]):not([href="/#c
 
 
 /* ============================================================================
-   今日導讀：頭條底下的一篇短文（排程任務寫的），原本那幾句短的排到旁邊
+   今日導讀：頭條底下的一篇短文（排程任務寫的），排在四格底下
    ========================================================================== */
-.fp .lead-note.has-story,
-.fp .lead-note.has-story:has(.gist:nth-child(3)) {
-  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); max-width: calc(1080px + var(--pad) + var(--padr));
-}
-.fp .gists { display: grid; gap: 1.5em; align-content: start; min-width: 0; }
 .fp .story { min-width: 0; max-width: 39em; }
-/* 標題列跟旁邊「本站規則」「市場」同一個畫法（小標＋一條細線），所以三塊排成一組 */
+/* 標題列：小標＋一條細線＋寫的時間 */
 .fp .story-k {
   display: flex; align-items: center; gap: .8em; margin-bottom: .7em;
   font: var(--w-bold) var(--t-13)/var(--lead-snug) var(--ming); letter-spacing: .3em; color: var(--ink-2);
@@ -1126,8 +1086,6 @@ html.js[data-ed="tw"] .nav-sub a[href^="/#"]:not([href^="/#tw-"]):not([href="/#c
 .fp .seal.s-sum, .pg .seal.s-sum { border-width: 1.5px 0; width: auto; padding: 0 .12em; }
 html.scanning .fp .story { opacity: .13; }
 @media (max-width: 899px) {
-  .fp .lead-note.has-story,
-  .fp .lead-note.has-story:has(.gist:nth-child(3)) { grid-template-columns: 1fr; }
   .fp .story { max-width: none; }
 }
 @media (max-width: 699px) {
@@ -1141,3 +1099,59 @@ html.scanning .fp .story { opacity: .13; }
   font-size: var(--t-14); line-height: var(--lead-ui); color: var(--ink-2);
 }
 @media (max-width: 699px) { .fp .txt .expect { font-size: var(--t-13); } }
+
+
+/* ============================================================================
+   頭條底下的四格（2026-12-17）：現在在哪／離換格多遠／市場怎麼定價／下一個關鍵。
+   一格一題、一個數字；細節留給底下各段。上下兩條線、格與格之間一條細線，
+   不是卡片——沒有底色、沒有圓角。螢光筆不借：變化寫在頁邊。
+   ========================================================================== */
+.fp .keys {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--hair);
+  margin: 0 0 clamp(26px, 3vw, 44px);
+}
+.fp .kc { min-width: 0; padding: var(--s25) var(--s3) var(--s3); border-left: 1px solid var(--hair); }
+.fp .kc:first-child { border-left: 0; padding-left: 0; }
+.fp .kc dt {
+  display: flex; align-items: center; gap: .6em;
+  font: var(--w-bold) var(--t-13)/var(--lead-snug) var(--ming); letter-spacing: .2em; color: var(--ink-2);
+}
+.fp .kc dt .seal { font-size: var(--t-12); margin: 0; letter-spacing: 0; vertical-align: 0; flex: none; }
+.fp .kc a { display: block; color: inherit; text-decoration: none; }
+.fp .kc .kv {
+  display: block; margin: .3em 0 .28em;
+  font: var(--w-medium) clamp(28px, 2.7vw, 40px)/1.05 var(--latin), serif; letter-spacing: -.01em; color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.fp .kc .kv-t { font: var(--w-bold) clamp(22px, 2.1vw, 30px)/1.2 var(--ming); letter-spacing: .02em; }
+.fp .kc .kv .u { font: var(--w-regular) var(--t-14)/1 var(--hei); color: var(--ink-2); margin-left: .25em; letter-spacing: 0; }
+.fp .kc small { display: block; font-size: var(--t-14); line-height: var(--lead-ui); color: var(--ink-2); text-wrap: pretty; }
+.fp .kc a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .fp .kc a .kv { background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1.5px; transition: background-size .3s var(--fx); }
+  .fp .kc a:hover .kv { background-size: 100% 1.5px; }
+}
+@media (max-width: 1023px) {
+  .fp .keys { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fp .kc:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .fp .kc:nth-child(n + 3) { border-top: 1px solid var(--hair); }
+}
+@media (max-width: 699px) {
+  .fp .kc { padding: var(--s2) var(--s2) var(--s25); }
+  .fp .kc:nth-child(odd) { padding-left: 0; }
+  .fp .kc .kv { font-size: 26px; }
+  .fp .kc .kv-t { font-size: 20px; }
+  .fp .kc small { font-size: var(--t-13); }
+  .fp .kc dt { letter-spacing: .12em; }
+  /* 沒有變動的那一句，手機上一行講完：斷行留給窄的頁邊 */
+  .fp .since-none span { display: inline; }
+}
+
+/* 要聞當頭條（2026-12-17）：要聞的標題比判定句長一倍（二十多字對十來字），
+   用判定的字級會折成三行、而且在詞中間斷。字級降一階，中文不在字與字之間斷
+   （只在空格與標點斷），真的放不下才退回任意斷。 */
+.fp .lede-news h1{font-size:calc(var(--h1) * .7);word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.fp .lede-news h1 .l{display:inline}
+.fp .lede-news .sub .cl{display:inline}
+.fp .eyebrow .byline{font-family:var(--latin, inherit)}
