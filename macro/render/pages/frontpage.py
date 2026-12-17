@@ -8,14 +8,21 @@
   3. 今天公布的頭條級數據
   4. 今天稍晚要公布的決議
   5. 今天稍晚要公布的頭條級數據
-  6. 以上皆無          頭條退回「目前情境」那句判定，「今天沒事」縮成一行
+  6. 今天的要聞第一則  排程任務整理的 brief.json，美國版取總經那一類、台灣版取台灣那一類
+  7. 這幾天公布的數據  本週稍早已公布、本站有落點頁的那幾項，取最近的一項
+  8. 以上皆無          頭條退回「目前情境」那句判定，「今天沒事」縮成一行
+
+6、7 是 2026-12-17 加的。使用者要的是「每天的頭條新聞、或是最新的數據」：原本平靜的
+日子頭條是判定句，59 份存檔裡 58 天一字不改，讀者看一眼就略過。判定沒有消失——
+它移到頭條底下那排四格的第一格（目前情境）。要聞當頭條時印「聞」，不是「實」：
+那是別人的報導經排程任務整理，說錯了責任在報導者。
 
 「頭條級」是編輯判斷，不是資料屬性，所以明列在 LEDE_GRADE：只有會直接移動九宮格
 或市場整體定價的發布才上頭版。初領失業金每週四都公布，讓它每週搶走頭版等於把雜訊
 當新聞；它仍然列在「今天」的清單裡，只是不當頭條。
 
 頭版分成美國版與台灣版，兩版各跑一次同一套順序，各自只看自己那一邊的事件
-（events.for_region）。差別只在第 6 條：美國版退回九宮格的判定；台灣沒有九宮格，
+（events.for_region）。差別只在第 8 條：美國版退回九宮格的判定；台灣沒有九宮格，
 退回的是國發會的燈號——那是機構的事實，不是本站的判定，所以台灣版的頭條永遠
 不會出現本站下的結論句。
 
@@ -117,6 +124,41 @@ def verdict_lede(scenario: dict) -> dict:
             "deck": (scenario.get("regime_explain") or "") + "。", "href": "/scenario/"}
 
 
+def news_lede(item: dict, section: str) -> dict:
+    """要聞當頭條：第一個逗號前是標題，其餘併進副題，後面接排程任務寫的說明；
+    來源寫在印旁邊那一行。
+
+    頭條的字很大，整句四五十字會折成三四行；第一個逗號前通常就是那件事本身
+    （「美國 11 月零售銷售持平於 7,487 億美元」），後半句是數字細節。
+    數字和後面的單位之間換成不斷行空格，「7,487／億美元」不會被拆到兩行。
+    """
+    text = item["headline"].strip()
+    head, sep, rest = text.partition("，")
+    if not sep or len(head) < 8:
+        head, rest = text, ""
+    head = re.sub(r"(\d) (?=[\u4e00-\u9fff])", "\\1\u00a0", head)
+    deck = (f"{rest}。" if rest and not rest.endswith("。") else rest)
+    detail = item.get("detail") or ""
+    if detail:
+        deck += detail if detail.endswith("。") else f"{detail}。"
+    return {"kind": "news", "eyebrow": f"今日要聞　{section}", "headline": head,
+            "phrases": [head], "deck_whole": True, "byline": item.get("source") or "",
+            "figure": "", "deck": deck, "href": "/news/", "quiet": "",
+            "news": text}
+
+
+def _recent(data: list[dict]) -> dict | None:
+    """本週稍早已公布、還不是今天的數據裡，最近公布的一項。"""
+    done = [e for e in data if not e.get("today") and "已公布" in e.get("tag", "")]
+    done.sort(key=lambda e: e.get("at") or 0, reverse=True)
+    return done[0] if done else None
+
+
+def _on(event: dict) -> str:
+    at = event.get("at")
+    return f"{at.month}/{at.day} 公布" if at else "本週稍早公布"
+
+
 # ------------------------------------------------------------- 台灣版 ----
 
 # 台灣版會上頭條的發布（名字是 sources/twcal.MAJOR 的），順序＝同一天多項時的優先序。
@@ -210,8 +252,9 @@ def state_lede(taiwan: dict) -> dict:
             "href": "/taiwan/#cycle"}
 
 
-def lede_tw(events: dict | None, taiwan: dict | None) -> dict:
-    """台灣版今天的頭條。events 要先用 events.for_region(…, "台灣") 濾過。"""
+def lede_tw(events: dict | None, taiwan: dict | None, news: dict | None = None) -> dict:
+    """台灣版今天的頭條。events 要先用 events.for_region(…, "台灣") 濾過。
+    news：今天要聞台灣那一類的第一則（brief.lead），沒有就是 None。"""
     today = [e for e in (events or {}).get("events") or [] if e.get("today")]
     policy = [e for e in today if e.get("kind") == "policy"]
     data = [e for e in today if e.get("kind") == "data" and e.get("title") in TW_LEDE_GRADE]
@@ -229,6 +272,14 @@ def lede_tw(events: dict | None, taiwan: dict | None) -> dict:
     upcoming = [e for e in data if "已公布" not in e.get("tag", "")]
     if upcoming:
         return {**tw_data_lede(upcoming[0], taiwan or {}), "quiet": ""}
+    if news:
+        return news_lede(news, "台灣")
+    every = [e for e in (events or {}).get("events") or []
+             if e.get("kind") == "data" and e.get("title") in TW_LEDE_GRADE]
+    recent = _recent(every)
+    if recent:
+        out = tw_data_lede(recent, taiwan or {})
+        return {**out, "kind": "recent", "eyebrow": f'{out["eyebrow"]}　{_on(recent)}', "quiet": ""}
     # fallback＝今天沒事、退回燈號。排版用它決定頭條底下要不要再放一格「目前位置」。
     return {**state_lede(taiwan or {}), "fallback": True,
             "quiet": (events or {}).get("verdict") or TW_QUIET}
@@ -258,7 +309,7 @@ def _pending(policy: list[dict]) -> dict | None:
     return _from_policy(pending[0], "pending") if pending else None
 
 
-def lede(events: dict | None, scenario: dict, bundle=None) -> dict:
+def lede(events: dict | None, scenario: dict, bundle=None, news: dict | None = None) -> dict:
     """今天的頭條。回傳 kind／eyebrow／headline／figure／deck／href／quiet。
 
     quiet 只在頭條退回情境判定時有值——那一行「今天沒有重大數據或政策決議」
@@ -290,6 +341,16 @@ def lede(events: dict | None, scenario: dict, bundle=None) -> dict:
         return {"kind": "pending", "eyebrow": event["tag"], "headline": event["title"],
                 "figure": "", "deck": before + event.get("detail", ""),
                 "href": f"/release/{event['id']}/", "quiet": ""}
+
+    if news:
+        return news_lede(news, "總經數據與事件")
+
+    every = [e for e in (events or {}).get("events") or []
+             if e.get("kind") == "data" and e.get("id") in SPECS]
+    recent = _recent(every)
+    if recent:
+        out = data_lede(recent, bundle)
+        return {**out, "kind": "recent", "eyebrow": f'{out["eyebrow"]}　{_on(recent)}', "quiet": ""}
 
     quiet = (events or {}).get("verdict") or QUIET
     return {**verdict_lede(scenario), "quiet": quiet}

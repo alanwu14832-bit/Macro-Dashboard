@@ -125,3 +125,53 @@ class Clauses(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NewsOnQuietDays(unittest.TestCase):
+    """2026-12-17：平靜的日子頭條改報今天要聞的第一則，其次是這幾天公布的數據，最後才是判定。"""
+
+    NEWS = {"headline": "美國 11 月零售銷售持平於 7,487 億美元，計入 GDP 的控制組月增 0.7%",
+            "detail": "加油站銷售跌 5.3% 拖累總額", "source": "FXEmpire 等 3 家", "link": ""}
+
+    def test_news_beats_the_verdict_and_is_sealed_as_reported(self):
+        out = frontpage.lede({"events": []}, SCENARIO, bundle(), self.NEWS)
+        self.assertEqual(out["kind"], "news")
+        self.assertEqual(out["headline"].replace("\xa0", " "), "美國 11 月零售銷售持平於 7,487 億美元")
+        self.assertIn("7,487\xa0億美元", out["headline"])      # 數字和單位不拆行
+        self.assertTrue(out["deck"].startswith("計入 GDP 的控制組月增 0.7%。"))
+        self.assertEqual(out["byline"], "FXEmpire 等 3 家")
+        self.assertEqual(out["quiet"], "")
+
+    def test_releases_and_decisions_still_beat_the_news(self):
+        self.assertEqual(frontpage.lede({"events": [CPI_OUT]}, SCENARIO, bundle(), self.NEWS)["kind"], "data")
+        self.assertEqual(frontpage.lede({"events": [FOMC]}, SCENARIO, bundle(), self.NEWS)["kind"], "policy")
+        self.assertEqual(frontpage.lede({"events": [GAP]}, SCENARIO, bundle(), self.NEWS)["kind"], "gap")
+
+    def test_without_news_the_latest_release_this_week_leads(self):
+        from datetime import datetime
+        older = {**CPI_OUT, "today": False, "at": datetime(2026, 12, 15, 21, 30)}
+        newer = {**PAYROLLS, "today": False, "at": datetime(2026, 12, 16, 21, 30)}
+        out = frontpage.lede({"events": [older, newer]}, SCENARIO, bundle())
+        self.assertEqual(out["kind"], "recent")
+        self.assertIn("非農就業", out["headline"])
+        self.assertIn("12/16 公布", out["eyebrow"])
+
+    def test_nothing_at_all_still_falls_back_to_the_verdict(self):
+        self.assertEqual(frontpage.lede({"events": []}, SCENARIO, bundle(), None)["kind"], "verdict")
+
+
+class BriefLead(unittest.TestCase):
+    def brief(self, when):
+        item = lambda h: {"headline": h, "detail": "", "source": "", "link": ""}
+        return {"date": when, "sections": [
+            {"key": "macro", "title": "總經數據與事件", "items": []},
+            {"key": "geo", "title": "地緣政治", "items": [item("油輪起火")]},
+            {"key": "taiwan", "title": "台灣", "items": [item("台股大漲")]}]}
+
+    def test_takes_the_first_item_of_each_edition_and_only_today(self):
+        from macro import brief
+        today = date(2026, 12, 17)
+        self.assertEqual(brief.lead(self.brief(today), "us", today)["headline"], "油輪起火")
+        self.assertEqual(brief.lead(self.brief(today), "tw", today)["headline"], "台股大漲")
+        self.assertIsNone(brief.lead(self.brief(date(2026, 12, 16)), "us", today))
+        self.assertIsNone(brief.lead(None, "us", today))

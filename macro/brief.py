@@ -155,6 +155,28 @@ def story(brief: dict | None, edition: str, now: datetime | None = None) -> dict
     return {"paragraphs": paragraphs, "written": written}
 
 
+LEAD_SECTIONS = {"us": ["macro", "geo", "company"], "tw": ["taiwan"]}
+
+
+def lead(brief: dict | None, edition: str, today: date | None = None) -> dict | None:
+    """頭版頭條用的那一則：今天整理的要聞裡，這一版排第一的。
+
+    只用今天寫的整理（load 容許兩天前的，那是給要聞清單的退路；頭條不能是前天的事）。
+    美國版依序看總經、地緣政治、公司新聞；台灣版只看台灣那一類。
+    """
+    if not brief:
+        return None
+    today = today or clock.today()
+    if brief.get("date") != today:
+        return None
+    by_key = {sec.get("key"): sec for sec in brief.get("sections") or []}
+    for key in LEAD_SECTIONS.get(edition, []):
+        items = (by_key.get(key) or {}).get("items") or []
+        if items:
+            return items[0]
+    return None
+
+
 def problems(brief: dict | None, now: datetime | None = None) -> list[str]:
     """建置時要印出來的話：哪一版的導讀沒有上版、為什麼。"""
     if not brief:
