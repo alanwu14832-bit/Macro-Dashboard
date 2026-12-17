@@ -121,12 +121,27 @@ def _reporter_block(data: dict) -> str:
                         "這裡只列標題與原文連結，全文請到報導者閱讀。")
 
 
+def _official_block(data: dict) -> str:
+    """央行與官方：七天內的新聞稿與演講，照時間排。"""
+    off = data.get("official") or {}
+    items = off.get("items") or []
+    failed = off.get("failed") or []
+    body = (_items_block(items, limit=len(items)) if items
+            else '<p class="muted">這七天沒有取得任何央行或官方的新聞稿。</p>')
+    if failed:
+        body += (f'<p class="muted">這一輪沒有取得：{esc("、".join(failed))}。'
+                 f'單一來源失敗不影響其他來源。</p>')
+    return section("official", "央行與官方", body,
+                   note="聯準會、歐洲央行、英國央行、日本央行、BIS（各國央行演講彙整）與金管會"
+                        "自己發的新聞稿，七天內、新的在前。")
+
+
 def render(ctx: dict) -> str:
     data = ctx.get("news") or {}
 
     if not data.get("available"):
         reason = data.get("error", "來源目錄讀取失敗")
-        return _reporter_block(data) + section("news", "國際新聞", callout(
+        return _official_block(data) + _reporter_block(data) + section("news", "國際新聞", callout(
             f'<strong>這一頁這次沒有資料。</strong>'
             f'<p class="muted">無法讀取 WorldMonitor 的來源目錄：{esc(reason)}</p>'
             f'<p class="muted">目錄來自 GitHub 上的公開原始碼，'
@@ -164,6 +179,7 @@ def render(ctx: dict) -> str:
         + section("categories", "依分類",
                   category_blocks or '<p class="muted">沒有分類資料。</p>',
                   note="分類沿用 WorldMonitor 的目錄結構，每類取最新 8 則。")
+        + _official_block(data)
         + _reporter_block(data)
         + section("method", "方法與來源", card("", _method_block(stats)),
                   note="這一頁怎麼來的，以及它不能拿來做什麼。")
