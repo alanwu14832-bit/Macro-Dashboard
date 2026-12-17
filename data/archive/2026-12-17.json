@@ -1,6 +1,6 @@
 {
  "date": "2026-12-17",
- "generated_at": "2026-12-17T15:08:35+08:00",
+ "generated_at": "2026-12-17T18:40:52+08:00",
  "signals": [
   {
    "key": "core_pce_above_target",
@@ -120,7 +120,7 @@
   "orders_yoy": 78.3,
   "cpi": 2.53,
   "unemployment": 3.35,
-  "policy": 2.0,
+  "policy": 2.125,
   "gdp": 14.39,
   "m1b_m2": null
  },
