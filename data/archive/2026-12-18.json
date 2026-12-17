@@ -1,6 +1,6 @@
 {
  "date": "2026-12-18",
- "generated_at": "2026-12-18T01:01:19+08:00",
+ "generated_at": "2026-12-18T05:35:40+08:00",
  "signals": [
   {
    "key": "core_pce_above_target",
@@ -35,6 +35,14 @@
    "module": "台灣"
   },
   {
+   "key": "debt_dynamics_adverse",
+   "headline": "實質利率高於實質成長，債務比會自動累積",
+   "direction": "hawkish",
+   "severity": "medium",
+   "evidence": "r−g 為 +0.5 個百分點，債務佔 GDP 122%",
+   "module": "債務"
+  },
+  {
    "key": "inflation_broad",
    "headline": "剔除極端值後通膨不比核心低，漲勢是全面性的",
    "direction": "hawkish",
@@ -63,7 +71,7 @@
    "headline": "10年實質利率處於限制性水準",
    "direction": "dovish",
    "severity": "medium",
-   "evidence": "10年實質利率 2.77%",
+   "evidence": "10年實質利率 2.81%",
    "module": "利率"
   },
   {
@@ -84,11 +92,11 @@
   }
  ],
  "summary": {
-  "total": 10,
-  "hawkish": 4,
+  "total": 11,
+  "hawkish": 5,
   "dovish": 4,
   "neutral": 2,
-  "score": 3,
+  "score": 5,
   "tilt": "偏升息"
  },
  "scenario": {
@@ -106,10 +114,10 @@
   "core_cpi": 2.888098660815608,
   "core_pce": 3.26111744583808,
   "supercore": 3.558642438515114,
-  "ten_year": 4.84,
-  "real_ten_year": 2.77,
+  "ten_year": 4.9,
+  "real_ten_year": 2.81,
   "policy_upper": 4.25,
-  "curve_10_2": 0.16999999999999993,
+  "curve_10_2": 0.1900000000000004,
   "recession_gauge": 56.30981890067637,
   "composite_labor": -0.8916902554270623
  },
@@ -127,6 +135,6 @@
  "as_of": {
   "labor": "2026-11-01",
   "inflation": "2026-11-01",
-  "rates": "2026-12-15"
+  "rates": "2026-12-16"
  }
 }
