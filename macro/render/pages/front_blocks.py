@@ -308,6 +308,10 @@ def next_catalyst(ctx: dict, scenario: dict, fomc: dict | None, *,
     return {"date": when, "days": pick["days"], "what": what, "expect": expect}
 
 
+# 頭條在報「今天」的事：決議、今天的數據、待公布、遺漏
+TODAY_KINDS = ("policy", "data", "pending", "gap")
+
+
 def key_cells(ctx: dict, scenario: dict, summary: dict, lede_kind: str,
               fomc: dict | None = None) -> list[str]:
     """美國版的四格。頭條已經是情境判定時，第一格改報規則訊號，不重複頭條。"""
@@ -340,7 +344,8 @@ def key_cells(ctx: dict, scenario: dict, summary: dict, lede_kind: str,
             "市場定價", f'{top_p * 100:.0f}{_unit("%")}',
             f'期貨定價 {esc(nxt.get("label", ""))} 會議{names[top_k]}的機率' + (f'；{rest}' if rest else ""),
             kind="市", href="/fed/"))
-    cat = next_catalyst(ctx, scenario, fomc, min_days=0 if lede_kind == "verdict" else 1)
+    # 頭條在報今天的發布或決議時，「下一個關鍵」從明天起找，免得兩處講同一件事
+    cat = next_catalyst(ctx, scenario, fomc, min_days=1 if lede_kind in TODAY_KINDS else 0)
     if cat:
         small = f'{esc(cat["what"])}（{_when(cat["days"])}）'
         if cat.get("expect"):
@@ -353,13 +358,17 @@ def key_cells(ctx: dict, scenario: dict, summary: dict, lede_kind: str,
 def hero_shell(lede: dict, since_html: str, note_html: str, *, prefix: str = "",
                nav: str = "頭條") -> str:
     """頭條的外殼：兩個版共用。印哪一枚印看頭條的來源——本站的判定印「判」、
-    本站沒拿到印「缺」，其餘（決議、數據、國發會的燈號）都是機構事實。"""
+    本站沒拿到印「缺」、要聞（別人的報導）印「聞」，其餘（決議、數據、國發會的燈號）
+    都是機構事實。"""
     kind = lede["kind"]
-    mark = {"verdict": "判", "gap": "缺"}.get(kind, "實")
+    mark = {"verdict": "判", "gap": "缺", "news": "聞"}.get(kind, "實")
     quiet = f'<span>{esc(lede["quiet"])}</span>' if lede.get("quiet") else ""
+    if lede.get("byline"):
+        quiet += f'<span class="byline">{esc(lede["byline"])}</span>'
     phrases = lede.get("phrases") or _by_comma(lede["headline"])
     figure = f'<p class="lede-fig">{esc(lede["figure"])}</p>' if lede.get("figure") else ""
-    deck = (f'<p class="sub">{_phrases(_by_comma(lede["deck"]), "cl")}</p>'
+    clauses = [lede.get("deck", "")] if lede.get("deck_whole") else _by_comma(lede.get("deck", ""))
+    deck = (f'<p class="sub">{_phrases(clauses, "cl")}</p>'
             if lede.get("deck") else "")
     # 兩個版各有一個 h1，但同一時間只有一個版在畫面與無障礙樹裡（另一版 display:none）。
     head = (
@@ -373,14 +382,17 @@ def hero_shell(lede: dict, since_html: str, note_html: str, *, prefix: str = "",
 
 def hero(ctx: dict, scenario: dict, summary: dict, diff: dict,
          reading_changes: list[dict], prior: dict | None, *,
-         events: dict | None = None, story: dict | None = None) -> tuple[str, bool]:
+         events: dict | None = None, story: dict | None = None,
+         news: dict | None = None) -> tuple[str, bool]:
     """頭條＋頁邊的變動欄。回傳 (HTML, 有沒有變動)。
+
+    news：今天要聞的第一則（brief.lead），平靜的日子拿它當頭條。
 
     events：這一版要看的事件（美國版傳 events.for_region(…, "美國")）。沒給就用全部。
     story：這一版的今日導讀（brief.story 的結果），沒有就不出現。
     """
     events = ctx.get("events") if events is None else events
-    lede = frontpage.lede(events, scenario, ctx.get("_bundle"))
+    lede = frontpage.lede(events, scenario, ctx.get("_bundle"), news)
     items = since_items(diff, reading_changes, scenario, prior)
     from ...fomc import next_meeting
     body = hero_shell(lede, since_block(items, prior, bool(diff.get("first_run"))),
