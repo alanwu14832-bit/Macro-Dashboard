@@ -159,7 +159,7 @@ def render(ctx: dict, signals: list[dict], summary: dict, scenario: dict,
     # 排版在 front_blocks.py（美國版與共用零件）與 front_tw.py（台灣版）；這裡只決定順序。
     #
     # 兩個版：美國｜台灣，同一個網址，刊頭底下切換。兩版的段落一一對應，
-    # 各自受同一份版面預算（BUDGET）約束——每一版都是八個區塊。
+    # 各自受同一份版面預算（BUDGET）約束——每一版七個區塊（上限八）。
     from ... import brief as brief_module
     from ..layout import _trust_row
     is_tw = lambda s: s.get("module") == TAIWAN
@@ -215,7 +215,6 @@ def render(ctx: dict, signals: list[dict], summary: dict, scenario: dict,
         f'{edition("us", us_top)}{edition("tw", tw_top)}</div>',
         edition("us", us_rest),
         edition("tw", tw_rest),
-        front.contents(ctx),                                      # 8 目錄（兩版共用）
         front.colophon(updated),
         "</div>",
     ]
@@ -227,6 +226,8 @@ def render(ctx: dict, signals: list[dict], summary: dict, scenario: dict,
 # 總覽在四個月內被抱怨過兩次「東西太多」。前一次的修法是把表收進摺疊——
 # 那是把「決定不了」變成「先收起來」，所以復發了。這一次改成預算加驅逐律：
 # 要加第 9 個區塊，必須指名擠掉現有八個裡的哪一個。
+# （2026-12-17 頭版去重：「目錄」拿掉——抽屜選單與手機底部導覽已經有全站目錄，現在七塊；
+# 頭條底下的四格算讀數格，不算區塊。）
 # （2026-10 改版「邊際」：原本的「目前情境」拆成「頭條」與「規則訊號」兩塊，
 # 被擠掉的是「雙目標」——它的四個數字搬進了頭條底下的讀數表。上限仍然是 8。）
 #
@@ -279,7 +280,8 @@ def measure(body: str) -> dict:
         "accordions": max(0, body.count("<details") - NEWS_DISCLOSURES),
         "cells": (body.count('class="stat') + body.count('class="key"')
                   + body.count('class="lg-row"') + body.count('class="row fact ')
-                  + body.count('class="row px ln') + body.count('class="call')),
+                  + body.count('class="row px ln') + body.count('class="call')
+                  + body.count('class="kc"')),
         "visible_chars": len(text),
     }
 

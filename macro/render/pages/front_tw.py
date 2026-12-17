@@ -111,45 +111,54 @@ def since_items(diff: dict, changes: list[dict] | None) -> list[dict]:
 
 # ------------------------------------------------------------------ 頭條 ----
 
-def gist_blocks(taiwan: dict, signals: list[dict], equities: dict, standing: dict | None,
-                story: str = "") -> str:
-    """頭條底下的三句：央行（或目前位置）、本站規則、市場。責任不同，所以分欄。"""
+def key_cells(ctx: dict, signals: list[dict], equities: dict, standing: dict | None,
+              events: dict | None, lede_kind: str = "state") -> list[str]:
+    """台灣版的四格，跟美國版同一個位置、同一種畫法。
+
+    台灣沒有九宮格：第一格在頭條是事件時報國發會的燈號（實），頭條已經是燈號時改報
+    台灣規則訊號的條數（判）。沒有結論句，訊號也不標方向。
+    """
+    taiwan = ctx.get("taiwan") or {}
     money = taiwan.get("money") or {}
-    blocks = []
-    if standing:
-        blocks.append(("目前位置", f'<a href="/taiwan/#cycle">{esc(standing["headline"])}</a>'))
-    elif money.get("policy") is not None:
-        text = f'重貼現率 {_rate(money["policy"])}'
-        if money.get("policy_unchanged_months"):
-            text += f'，已 {money["policy_unchanged_months"]} 個月未調整'
-        meeting = next_meeting(taiwan)
-        if meeting:
-            text += (f'<span class="dash">——</span>下次理監事會 <strong>{_md(meeting["date"])}</strong>'
-                     f'（{fb._when(meeting["days"])}）')
-        blocks.append(("央行", text + "。"))
-
-    high = sum(1 for s in signals if s.get("severity") == "high")
-    if signals:
-        rule = (f'台灣規則觸發 <strong>{len(signals)} 條</strong>'
-                + (f'，其中 {high} 條嚴重' if high else "") + "。")
+    cycle = taiwan.get("cycle") or {}
+    cells = []
+    if standing and cycle.get("light"):
+        score = f'{fmt(cycle["score"], 0)} 分，' if cycle.get("score") is not None else ""
+        cells.append(fb.key_cell("景氣燈號", f'{esc(cycle["light"])}燈',
+                                 f'{score}{esc(cycle.get("light_meaning") or "國發會景氣對策信號")}',
+                                 kind="實", href="/taiwan/#cycle", text=True))
     else:
-        rule = "台灣規則目前沒有觸發。"
-    blocks.append(("本站規則", rule + "台灣沒有九宮格，這一版不下結論句。"))
-
-    market = []
+        high = sum(1 for s in signals if s.get("severity") == "high")
+        # 不蓋「判」：台灣版的頭條區只有機構事實，本站沒有為台灣下結論（test_front_editions）
+        cells.append(fb.key_cell("台灣規則訊號", f'{len(signals)}{fb._unit("條")}',
+                                 (f'其中 {high} 條嚴重；' if high else "")
+                                 + "台灣沒有九宮格，這一版不下結論句",
+                                 href="#tw-verdict"))
+    if money.get("policy") is not None:
+        small = (f'已 {money["policy_unchanged_months"]} 個月未調整'
+                 if money.get("policy_unchanged_months") else "央行重貼現率")
+        cells.append(fb.key_cell("重貼現率", esc(_rate(money["policy"])), small,
+                                 kind="實", href="/taiwan/#money"))
     index = next((r for r in equities.get("index") or [] if str(r.get("symbol")) == "^TWII"), None)
     if index and index.get("price") is not None:
-        text = f'加權指數 {fmt(index["price"], 2)}'
+        small = []
         if index.get("change_percent") is not None:
-            text += f'（{_signed(index["change_percent"], 2)}%）'
-        market.append(text)
-    foreign = (equities.get("institutional") or {}).get("foreign")
-    if foreign is not None:
-        market.append(f'外資 {_signed(foreign, 1)} 億')
-    if market:
-        blocks.append(("市場", "；".join(market) + "。"))
-    return fb.lead_note("".join(f'<div class="gist"><h2>{esc(name)}</h2><p>{text}</p></div>'
-                                for name, text in blocks), story)
+            small.append(f'加權指數 {_signed(index["change_percent"], 2)}%')
+        foreign = (equities.get("institutional") or {}).get("foreign")
+        if foreign is not None:
+            small.append(f'外資 {_signed(foreign, 1)} 億')
+        cells.append(fb.key_cell("台股", fmt(index["price"], 0), "；".join(small) or "加權指數",
+                                 kind="市", href="/equities/"))
+    # 頭條在報今天的事（決議、數據、缺口）時，這一格從明天起找，不重複頭條
+    min_days = 0 if lede_kind == "state" else 1
+    dated = [i for i in upcoming(ctx, events) if i["days"] is not None and i["days"] >= min_days
+             and i["kind"] in ("央行", "數據")]
+    if dated:
+        pick = min(dated, key=lambda i: i["days"])
+        cells.append(fb.key_cell("下一個關鍵", _md(pick["date"]),
+                                 f'{esc(pick["what"])}（{fb._when(pick["days"])}）',
+                                 href="#tw-next"))
+    return cells
 
 
 def hero(ctx: dict, signals: list[dict], diff: dict, changes: list[dict] | None,
@@ -174,8 +183,9 @@ def hero(ctx: dict, signals: list[dict], diff: dict, changes: list[dict] | None,
         lede,
         fb.since_block(items, prior, bool(diff.get("first_run")), prefix="tw-",
                        none_text=none_text),
-        gist_blocks(taiwan, signals, (ctx.get("equities") or {}).get("tw") or {}, standing,
-                    fb.story_block(story, events)),
+        fb.lead_note(fb.key_strip(key_cells(ctx, signals, (ctx.get("equities") or {}).get("tw") or {},
+                                            standing, events, lede["kind"])),
+                     fb.story_block(story, events)),
         prefix="tw-", nav="台灣｜頭條")
     return body, bool(items)
 
