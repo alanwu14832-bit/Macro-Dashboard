@@ -39,8 +39,14 @@ def _ratio(a: Series, b: Series, series_id: str, label: str) -> Series:
                   frequency=a.frequency or "d", source="計算值")
 
 
+# 白銀比黃金舊超過這麼多天，就當它停更了：金銀比不算、頁面標明
+STALE_DAYS = 7
+
+
 def precious_metals(bundle: Bundle, metals: dict[str, Series]) -> dict:
     gold, silver = metals.get("gold"), metals.get("silver")
+    silver_stale = bool(gold and silver and gold.last_date and silver.last_date
+                        and (gold.last_date - silver.last_date).days > STALE_DAYS)
     rows = []
     for s, name, periods in ((gold, "黃金", 21), (silver, "白銀", 21)):
         if not s:
@@ -51,15 +57,22 @@ def precious_metals(bundle: Bundle, metals: dict[str, Series]) -> dict:
             "chg_1y": _change(s, 252), "chg_ytd": _ytd(s),
             "pct10y": s.percentile_rank(10), "series": s,
             "as_of": s.last_date,
+            "source": s.source,
+            "stale": name == "白銀" and silver_stale,
         })
 
-    gold_silver = _ratio(gold, silver, "GOLD_SILVER", "金銀比") if (gold and silver) else Series("", [], [])
+    # 白銀停更時金銀比的最後一點是兩個不同日子的價相除，不算
+    gold_silver = (_ratio(gold, silver, "GOLD_SILVER", "金銀比")
+                   if (gold and silver and not silver_stale) else Series("", [], []))
     return {
         "rows": rows,
         "gold": gold, "silver": silver,
         "gold_silver": gold_silver,
         "gold_silver_ratio": gold_silver.last,
         "gold_silver_avg10y": gold_silver.last_years(10).mean() if gold_silver else None,
+        "silver_stale": silver_stale,
+        "gold_source": gold.source if gold else "",
+        "gold_switch": (gold.meta or {}).get("switch") if gold else None,
     }
 
 

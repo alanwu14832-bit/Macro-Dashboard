@@ -209,6 +209,15 @@ ZIP 要用 `http.get_bytes()`，不是 `get()`——後者會把二進位解成 
 - `macro/fomc.py` 的 `MEETINGS` 剩不到 120 天時建置會印警告——排完之後就偵測不到遺漏。
   央行的 `MEETINGS_FALLBACK` 同理，RSS 公告到更晚的日期時建置會提醒補進去。
 
+## 金價：LBMA 斷掉之後接 FinMind（2026-12-17）
+
+LBMA 的公開 JSON 從 2026-09-30 起回 403（Cloudflare），`http.get` 退回舊快取，金銀價凍結在
+9/29 而且頁面沒標。不繞過封鎖：金價在 LBMA 最後一天之後接 FinMind 的 `GoldPrice`
+（公開 API、不帶金鑰，`macro/sources/finmind.py`），每天取 UTC 15:00（LBMA 下午定盤的時間）
+以前最後一筆，還沒走過 15:00 的那天不收。重疊七天兩者差 0.1%–0.7%，所以貴金屬那段的註記
+寫明哪天換了來源。白銀沒有替代來源，停在 9/29、標「停在這天」，金銀比暫停計算
+（`commodities.STALE_DAYS`）。
+
 ## 新聞來源要有許可（2026-12-17）
 
 一個新聞來源能不能接，三件事都要過：有沒有開給程式的管道（API、RSS、MCP、電子報）、

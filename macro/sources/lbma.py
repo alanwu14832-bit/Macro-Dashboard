@@ -19,7 +19,7 @@ ENDPOINTS = {
 def price(metal: str, *, ttl: float = 12 * 3600) -> Series:
     url, label, unit = ENDPOINTS[metal]
     try:
-        payload = get_json(url, ttl=ttl, namespace="lbma", timeout=60)
+        payload = get_json(url, ttl=ttl, namespace="lbma", timeout=30, retries=1)  # 9/30 起固定回 403，重試只會拖慢建置
     except Exception:
         return Series(metal.upper(), [], [], label=label, unit=unit, frequency="d")
 
@@ -41,4 +41,19 @@ def price(metal: str, *, ttl: float = 12 * 3600) -> Series:
 
 
 def load() -> dict[str, Series]:
-    return {name: price(name) for name in ENDPOINTS}
+    """金價在 LBMA 斷掉之後接上 FinMind（見 sources/finmind.py）。白銀沒有替代來源，
+    維持 LBMA，停在哪天就是哪天——頁面用 as_of 與 stale 講明。"""
+    from .. import clock
+    from . import finmind
+    out = {name: price(name) for name in ENDPOINTS}
+    gold = out["gold"]
+    start = finmind.splice_start(gold.last_date, clock.today())
+    tail = finmind.gold_since(start)
+    if tail:
+        pairs = list(gold.pairs()) + [(d, v) for d, v in tail if not gold.last_date or d > gold.last_date]
+        out["gold"] = Series.from_pairs(
+            "GOLD", pairs, label="黃金", unit="美元/盎司", frequency="d",
+            source=(f"LBMA 定盤價至 {gold.last_date.isoformat()}，之後為 FinMind 現貨"
+                    if gold.last_date else "FinMind 現貨"),
+            meta={"switch": gold.last_date})
+    return out

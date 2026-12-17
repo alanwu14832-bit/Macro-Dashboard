@@ -33,10 +33,11 @@ def render(ctx: dict) -> str:
     # ---- 貴金屬 ----
     tiles = []
     for r in precious.get("rows", []):
+        stale = "　LBMA 擋程式存取，停在這天" if r.get("stale") else ""
         tiles.append(stat(
             r["name"], fmt(r["value"], 2, prefix="$"),
             delta=f'今年以來 {fmt(r["chg_ytd"], 1, suffix="%", signed=True)}',
-            asof=f'{zh_date(r["as_of"], freq="d")}　十年百分位 '
+            asof=f'{zh_date(r["as_of"], freq="d")}{stale}　十年百分位 '
                  f'{fmt(r["pct10y"], 0, suffix="%")}',
             spark=[(dt.isoformat(), v) for dt, v in r["series"].tail(250).pairs()],
             spark_color="series-4"))
@@ -51,9 +52,15 @@ def render(ctx: dict) -> str:
             delta=f'十年百分位 {fmt(cg["pct10y"], 0, suffix="%")}',
             asof=esc(cg.get("verdict", ""))))
 
+    switch = precious.get("gold_switch")
+    note = (f"金價：LBMA 官方定盤價至 {zh_date(switch, freq='d')}，之後 LBMA 擋程式存取，"
+            f"改接 FinMind 的現貨價（每天倫敦 15:00 前最後一筆，與定盤價差約 0.1%–0.7%）。"
+            if switch else "金銀價為 LBMA 官方定盤價。")
+    if precious.get("silver_stale"):
+        note += "白銀沒有替代來源，停在 LBMA 最後一天；金銀比因此暫停計算。"
     body.append(section("precious", "貴金屬與比值",
                         f'<div class="grid grid-4">{"".join(tiles)}</div>',
-                        note="金銀價為 LBMA 官方定盤價",
+                        note=note,
                         terms=["gold_silver_ratio"]))
 
     if precious.get("rows"):
