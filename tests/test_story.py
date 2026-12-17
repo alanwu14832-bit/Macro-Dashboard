@@ -133,8 +133,9 @@ def event(title, hour, *, tag="美國數據　已公布", policy=None, today=Tru
 class Block(unittest.TestCase):
     def test_no_story_means_no_block_at_all(self):
         self.assertEqual(front.story_block(None), "")
-        self.assertEqual(front.lead_note("<div class=\"gist\">x</div>"),
-                         '<div class="lead-note"><div class="gist">x</div></div>')
+        self.assertEqual(front.lead_note('<dl class="keys">x</dl>'),
+                         '<div class="lead-note"><dl class="keys">x</dl></div>')
+        self.assertEqual(front.lead_note(""), "")       # 四格與導讀都沒有就整塊不出現
 
     def test_block_has_its_own_seal_and_its_time(self):
         html = front.story_block(story())
@@ -187,11 +188,10 @@ class Block(unittest.TestCase):
         html = front.story_block(story(), {"events": [earlier, pending, old]})
         self.assertNotIn("公布之前", html)
 
-    def test_story_takes_the_main_column_and_the_short_notes_move_aside(self):
-        html = front.lead_note('<div class="gist">規則</div>', front.story_block(story()))
+    def test_story_sits_under_the_four_cells(self):
+        html = front.lead_note('<dl class="keys">四格</dl>', front.story_block(story()))
         self.assertIn('class="lead-note has-story"', html)
-        self.assertLess(html.index('class="story"'), html.index('class="gists"'))
-        self.assertIn('<div class="gists"><div class="gist">規則</div></div>', html)
+        self.assertLess(html.index('class="keys"'), html.index('class="story"'))
 
 
 class InBothEditions(unittest.TestCase):
@@ -216,7 +216,8 @@ class InBothEditions(unittest.TestCase):
         for html in (self.us(story()), self.tw(story())):
             self.assertIn('class="lead-note has-story"', html)
             self.assertLess(html.index("</h1>"), html.index('class="story"'))
-            self.assertIn("本站規則", html)                 # 原本那幾句還在，只是排到旁邊
+            self.assertIn('class="keys"', html)             # 四格在導讀上面
+            self.assertLess(html.index('class="keys"'), html.index('class="story"'))
 
     def test_without_a_story_the_hero_is_what_it_was(self):
         for html in (self.us(None), self.tw(None)):

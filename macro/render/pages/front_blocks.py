@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import math
 import re
+from datetime import timedelta
 
 from ... import clock
 from ...compute.scenario import EMPLOYMENT_BANDS, INFLATION_BANDS
@@ -243,39 +244,113 @@ def story_block(story: dict | None, events: dict | None = None) -> str:
             f'{body}<p class="story-n">{note}</p></article>')
 
 
-def lead_note(gists: str, story: str = "") -> str:
-    """頭條底下那一區。有導讀時導讀佔主欄，原本那幾句短的（本站規則、市場）排到旁邊。"""
-    if story:
-        return f'<div class="lead-note has-story">{story}<div class="gists">{gists}</div></div>'
-    return f'<div class="lead-note">{gists}</div>'
+def lead_note(keys: str, story: str = "") -> str:
+    """頭條底下那一區：先是四格（key_strip），再是今日導讀。兩樣都沒有就整塊不出現。"""
+    if not keys and not story:
+        return ""
+    cls = "lead-note has-story" if story else "lead-note"
+    return f'<div class="{cls}">{keys}{story}</div>'
 
 
-def gist_blocks(scenario: dict, summary: dict, stance: dict, futures: dict | None,
-                standing: dict | None, story: str = "") -> str:
-    """頭條底下的兩三句：本站規則怎麼說、市場怎麼定價。兩者責任不同，所以分兩欄。"""
-    rule = f"訊號 {summary['dovish']} 條偏降息、{summary['hawkish']} 條偏升息"
+# 頭條底下的四格：分析師每天早上問的四題，一格一題、一格一個數字。
+#   現在在哪（或規則訊號）｜離換格多遠｜市場怎麼定價｜下一個會動它的是什麼
+# 每格自己帶責任印（判／市），第四格是日程，跟「接下來」一樣不帶印。
+# 2026-12-17 取代原本頭條旁的「本站規則」「市場」兩欄：同一批數字在頭版出現三到五次，
+# 收成一排，其餘段落只寫細節。
+
+def key_cell(label: str, value: str, small: str, *, kind: str = "", href: str = "",
+             text: bool = False) -> str:
+    """一格。value 與 small 是已經跳脫過的 HTML；text＝值是中文字（換字型）。"""
+    mark = seal(kind) if kind else ""
+    value_cls = "kv kv-t" if text else "kv"
+    inner = f'<b class="{value_cls}">{value}</b><small>{small}</small>'
+    if href:
+        inner = f'<a href="{esc(href)}">{inner}</a>'
+    return f'<div class="kc"><dt>{mark}{esc(label)}</dt><dd>{inner}</dd></div>'
+
+
+def key_strip(cells: list[str]) -> str:
+    cells = [c for c in cells if c]
+    if not cells:
+        return ""
+    return f'<dl class="keys" aria-label="今天的重點">{"".join(cells)}</dl>'
+
+
+def _unit(text: str) -> str:
+    return f'<span class="u">{esc(text)}</span>' if text else ""
+
+
+def next_catalyst(ctx: dict, scenario: dict, fomc: dict | None, *,
+                  min_days: int = 0) -> dict | None:
+    """下一個會動到判定的發布：第一道門檻那條序列的下一次公布；沒有就退回最近的一件事。
+    min_days＝1：頭條已經在報今天的事，這一格從明天起找，不重複頭條。
+    回傳 {date, days, what, expect}。"""
+    from ...compute import expectations
+    first = next((t for t in (scenario.get("transitions") or []) if t.get("gap") is not None), None)
+    series_id = (first or {}).get("series")
+    row_ = next((r for r in ((ctx.get("freshness") or {}).get("rows") or [])
+                 if series_id and r.get("id") == series_id and r.get("next_release")), None)
+    if row_:
+        item = next(iter(expectations.for_release(ctx.get("expectations"), series_id)), None)
+        nxt = (item or {}).get("next")
+        expect = f'模型預估年增 {nxt["yoy"]:.2f}%' if nxt else ""
+        return {"date": row_["next_release"], "days": row_["days_away"],
+                "what": row_.get("name") or (item or {}).get("name") or "", "expect": expect}
+    dated = [i for i in upcoming(ctx, fomc) if i["days"] is not None and i["days"] >= min_days
+             and i["kind"] in ("央行", "數據")]
+    if not dated:
+        return None
+    pick = min(dated, key=lambda i: i["days"])
+    when = clock.today() + timedelta(days=pick["days"])
+    # 日期已經是這一格的大字，名稱裡的「（1/27）」拿掉；利率決議的期貨定價在「市場定價」那一格
+    what = re.sub(r"（\d{1,2}/\d{1,2}）$", "", pick["what"])
+    expect = "" if pick["kind"] == "央行" else pick.get("expect", "")
+    return {"date": when, "days": pick["days"], "what": what, "expect": expect}
+
+
+def key_cells(ctx: dict, scenario: dict, summary: dict, lede_kind: str,
+              fomc: dict | None = None) -> list[str]:
+    """美國版的四格。頭條已經是情境判定時，第一格改報規則訊號，不重複頭條。"""
+    cells = []
+    if lede_kind != "verdict" and scenario.get("name"):
+        cells.append(key_cell(
+            "目前情境", esc(scenario["name"]),
+            f'就業{esc(scenario.get("employment_label") or "")} × '
+            f'通膨{esc(scenario.get("inflation_label") or "")}',
+            kind="判", href="/scenario/", text=True))
+    elif summary.get("total") is not None:
+        cells.append(key_cell(
+            "規則訊號", f'{summary["total"]}{_unit("條")}',
+            f'{summary.get("dovish", 0)} 條偏降息、{summary.get("hawkish", 0)} 條偏升息',
+            kind="判", href="#verdict"))
     first = next((t for t in (scenario.get("transitions") or []) if t.get("gap") is not None), None)
     if first:
-        rule += (f'；依本站規則要等{esc(first["name"])}，分類才會換'
-                 f'<span class="dash">——</span><strong>還差 {fmt(abs(first["gap"]), 2)} '
-                 f'{esc(first["unit"])}</strong>')
-    blocks = []
-    if standing:
-        blocks.append(f'<div class="gist"><h2>目前情境</h2><p><a href="/scenario/">'
-                      f'{esc(standing["headline"])}</a></p></div>')
-    blocks.append(f'<div class="gist"><h2>本站規則</h2><p>{rule}。</p></div>')
-    market = []
-    if stance.get("market_implies"):
-        market.append(esc(stance["market_implies"]))
-    nxt = (futures or {}).get("next")
-    if nxt:
-        market.append(f'期貨定價 {esc(nxt["label"])} {esc(nxt["headline"])}')
-    if market:
-        blocks.append(f'<div class="gist"><h2>市場</h2><p>{"；".join(market)}。</p></div>')
-    return lead_note("".join(blocks), story)
+        cells.append(key_cell(
+            "離換格", f'{fmt(abs(first["gap"]), 2)}{_unit(first.get("unit", ""))}',
+            f'{esc(first["name"])}：{esc(first.get("need", ""))}', kind="判", href="#next"))
+    nxt = (ctx.get("fedfunds") or {}).get("next") or {}
+    probs = nxt.get("probs") or {}
+    if probs:
+        names = {"hike50": "升息 2 碼", "hike25": "升息 1 碼", "hold": "不動",
+                 "cut25": "降息 1 碼", "cut50": "降息 2 碼"}
+        ranked = sorted(((v, k) for k, v in probs.items() if k in names), reverse=True)
+        top_p, top_k = ranked[0]
+        rest = "、".join(f'{names[k]} {v * 100:.0f}%' for v, k in ranked[1:] if v >= 0.005)
+        cells.append(key_cell(
+            "市場定價", f'{top_p * 100:.0f}{_unit("%")}',
+            f'期貨定價 {esc(nxt.get("label", ""))} 會議{names[top_k]}的機率' + (f'；{rest}' if rest else ""),
+            kind="市", href="/fed/"))
+    cat = next_catalyst(ctx, scenario, fomc, min_days=0 if lede_kind == "verdict" else 1)
+    if cat:
+        small = f'{esc(cat["what"])}（{_when(cat["days"])}）'
+        if cat.get("expect"):
+            small += f'；{esc(cat["expect"])}'
+        cells.append(key_cell("下一個關鍵", f'{cat["date"].month}/{cat["date"].day}', small,
+                              href="#next"))
+    return cells
 
 
-def hero_shell(lede: dict, since_html: str, gist_html: str, *, prefix: str = "",
+def hero_shell(lede: dict, since_html: str, note_html: str, *, prefix: str = "",
                nav: str = "頭條") -> str:
     """頭條的外殼：兩個版共用。印哪一枚印看頭條的來源——本站的判定印「判」、
     本站沒拿到印「缺」，其餘（決議、數據、國發會的燈號）都是機構事實。"""
@@ -293,7 +368,7 @@ def hero_shell(lede: dict, since_html: str, gist_html: str, *, prefix: str = "",
         f'<h1 id="{prefix}lede-h"><a href="{esc(lede["href"])}">{_phrases(phrases, "l")}</a></h1>'
         f'{figure}{deck}</div>')
     return (f'<section id="{prefix}lede" class="hero" data-title="{esc(nav)}" '
-            f'aria-labelledby="{prefix}lede-h">' + head + since_html + gist_html + '</section>')
+            f'aria-labelledby="{prefix}lede-h">' + head + since_html + note_html + '</section>')
 
 
 def hero(ctx: dict, scenario: dict, summary: dict, diff: dict,
@@ -307,11 +382,11 @@ def hero(ctx: dict, scenario: dict, summary: dict, diff: dict,
     events = ctx.get("events") if events is None else events
     lede = frontpage.lede(events, scenario, ctx.get("_bundle"))
     items = since_items(diff, reading_changes, scenario, prior)
-    stance = (ctx.get("rates") or {}).get("stance") or {}
-    standing = frontpage.verdict_lede(scenario) if lede["kind"] != "verdict" else None
+    from ...fomc import next_meeting
     body = hero_shell(lede, since_block(items, prior, bool(diff.get("first_run"))),
-                      gist_blocks(scenario, summary, stance, ctx.get("fedfunds"), standing,
-                                  story_block(story, events)))
+                      lead_note(key_strip(key_cells(ctx, scenario, summary, lede["kind"],
+                                                    next_meeting())),
+                                story_block(story, events)))
     return body, bool(items)
 
 
@@ -1059,7 +1134,6 @@ def price_rows(ctx: dict) -> list[dict]:
     comm = ctx.get("commodities") or {}
     us = eq.get("us") or {}
     vol = market.get("volatility") or {}
-    curve = {r["name"]: r for r in (rates.get("curve") or {}).get("rows") or []}
     shape = rates.get("shape") or {}
     credit = {c["name"]: c for c in (rates.get("credit") or {}).get("rows") or []}
 
@@ -1084,11 +1158,7 @@ def price_rows(ctx: dict) -> list[dict]:
         rows.append({"name": name, "href": "/market/", "level": fmt(series.last, 2),
                      "cap": f"{when.month}/{when.day} 收盤，取自 FRED",
                      "chg": (change, 2, "%", "") if change is not None else None})
-    ten = curve.get("10Y")
-    if ten:
-        rows.append({"name": "10 年期公債", "href": "/fed/", "level": fmt(ten["value"], 2),
-                     "unit": "%", "cap": "估值的分母", "plain": True,
-                     "chg": (ten.get("chg_1m"), 2, " pp", "近一月")})
+    # 10 年期公債不列在這裡：它在「四個數字」，頁邊同樣是近一月的變動（2026-12-17 去重）
     if shape.get("slope_10_2") is not None:
         rows.append({"name": "10 年減 2 年", "href": "/fed/",
                      "level": fmt(shape["slope_10_2"], 2, signed=True), "unit": "pp",
@@ -1143,6 +1213,9 @@ def prices(ctx: dict) -> str:
     us = (ctx.get("equities") or {}).get("us") or {}
     risk, liquidity = market.get("risk") or {}, market.get("liquidity") or {}
     lines = []
+    stance = (ctx.get("rates") or {}).get("stance") or {}
+    if stance.get("market_implies"):
+        lines.append(("利率路徑", esc(stance["market_implies"])))
     rotation = _rotation(us.get("sectors") or [])
     if rotation.get("verdict"):
         lines.append(("板塊輪動", rotation["verdict"]))
@@ -1166,36 +1239,6 @@ def said(brief_html: str, *, anchor: str = "voices", nav: str = "") -> str:
                      sub="別人的報導，說錯了責任在報導者。本站不會因為它們改變上面的判定"
                          "——所以這一段直線是虛線，頁邊不寫字。")
             + row(brief_html, cls="said-b rv") + "</section>")
-
-
-# ------------------------------------------------------------------ 目錄 ----
-
-def contents(ctx: dict) -> str:
-    """全站目錄。近 7 天有新資料的頁面旁標出幾檔——這一頁這週沒動，今晚不用點。"""
-    from ..layout import NAV
-    module_of = {"/labor/": "勞動市場", "/inflation/": "通膨", "/fed/": "利率",
-                 "/debt/": "債務", "/growth/": "成長", "/market/": "市場"}
-    counts: dict[str, int] = {}
-    for item in ((ctx or {}).get("freshness") or {}).get("rows") or []:
-        age = item.get("updated_days")
-        if age is not None and age <= 7:
-            counts[item.get("module", "")] = counts.get(item.get("module", ""), 0) + 1
-    groups: dict[str, list[str]] = {}
-    number = 0
-    for href, label, _icon, group in NAV:
-        if not group:
-            continue
-        number += 1
-        fresh = counts.get(module_of.get(href, ""), 0)
-        badge = f'<em class="toc-new">近 7 天 {fresh} 檔更新</em>' if fresh else ""
-        groups.setdefault(group, []).append(
-            f'<li><a href="{href}"><i>{number:02d}</i><span>{esc(label)}</span>{badge}</a></li>')
-    columns = "".join(f'<div><h3>{esc(name)}</h3><ul>{"".join(links)}</ul></div>'
-                      for name, links in groups.items())
-    return (sec_open("contents", "目錄", kind="")
-            + row(f'<div class="toc">{columns}</div>', cls="rv", tag="nav",
-                  attrs=' aria-label="全站目錄"')
-            + "</section>")
 
 
 # ------------------------------------------------------------------ 頁尾 ----

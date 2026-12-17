@@ -131,8 +131,9 @@ class HeroRendersEveryKindOfLede(unittest.TestCase):
         self.assertIn("聯準會升息 1 碼", html)
         self.assertIn("3.50%–3.75% → 3.75%–4.00%", html)
         self.assertIn(">實</span>", html)
-        self.assertIn("目前情境", html)                 # 常設的判定沒有消失，退到頭條底下
-        self.assertIn("通膨未解，物價仍是主要矛盾。", html)
+        keys = html[html.index('class="keys"'):]
+        self.assertIn("目前情境", keys)                 # 常設的判定沒有消失，退到頭條底下的四格
+        self.assertIn("通膨未解", keys)
 
     def test_missing_decision_is_marked_as_a_gap(self):
         html, _ = self.render(self.event("policy", "FOMC　決議遺漏", "9/16 FOMC決議本站沒有取得",
@@ -147,3 +148,28 @@ class HeroRendersEveryKindOfLede(unittest.TestCase):
             html, _ = self.render(event)
             self.assertIn(event["title"], html)
             self.assertIn('id="lede"', html)
+
+
+class Dedup20261217(unittest.TestCase):
+    """2026-12-17 頭版去重：一個數字只在一個地方完整出現。"""
+
+    def test_front_page_has_no_contents_block(self):
+        from macro.render.pages import front_blocks
+        self.assertFalse(hasattr(front_blocks, "contents"))
+
+    def test_ten_year_lives_in_the_four_figures_not_in_prices(self):
+        ctx = {"rates": {"curve": {"rows": [{"name": "10Y", "value": 4.8, "chg_1m": -0.3}]},
+                         "stance": {"market_implies": "市場定價未來一至二年升息"}}}
+        self.assertNotIn("10 年期公債", [r["name"] for r in front.price_rows(ctx)])
+        self.assertIn("利率路徑", front.prices(ctx))
+
+    def test_strip_answers_market_with_the_most_likely_outcome(self):
+        ctx = {"fedfunds": {"next": {"label": "1/27", "probs": {"hold": 0.84, "hike25": 0.16}}}}
+        cells = front.key_cells(ctx, {"transitions": []}, {"total": 8, "dovish": 4, "hawkish": 4},
+                                "verdict")
+        html = "".join(cells)
+        self.assertIn("規則訊號", html)              # 頭條已是判定，第一格不重複它
+        self.assertIn("84", html)
+        self.assertIn("1/27 會議不動的機率；升息 1 碼 16%", html)
+        self.assertIn("s-mkt", html)                 # 市場那一格蓋「市」
+
