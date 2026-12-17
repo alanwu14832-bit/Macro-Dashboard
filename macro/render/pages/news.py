@@ -107,12 +107,26 @@ def _method_block(stats: dict) -> str:
     return body
 
 
+def _reporter_block(data: dict) -> str:
+    """報導者：只列標題、日期與原文連結（授權範圍見 sources/twreporter.py）。"""
+    reporter = data.get("twreporter") or {}
+    if not reporter.get("available"):
+        body = (f'<p class="muted">報導者的 RSS 這一輪沒有取得'
+                f'（{esc(reporter.get("error") or "沒有資料")}）。</p>')
+    else:
+        body = _items_block([{**i, "source": "報導者"} for i in reporter["items"]],
+                            limit=len(reporter["items"]))
+    return section("twreporter", "報導者", body,
+                   note="台灣的深度與調查報導，取自報導者公開的 RSS。經報導者授權使用；"
+                        "這裡只列標題與原文連結，全文請到報導者閱讀。")
+
+
 def render(ctx: dict) -> str:
     data = ctx.get("news") or {}
 
     if not data.get("available"):
         reason = data.get("error", "來源目錄讀取失敗")
-        return section("news", "國際新聞", callout(
+        return _reporter_block(data) + section("news", "國際新聞", callout(
             f'<strong>這一頁這次沒有資料。</strong>'
             f'<p class="muted">無法讀取 WorldMonitor 的來源目錄：{esc(reason)}</p>'
             f'<p class="muted">目錄來自 GitHub 上的公開原始碼，'
@@ -150,6 +164,7 @@ def render(ctx: dict) -> str:
         + section("categories", "依分類",
                   category_blocks or '<p class="muted">沒有分類資料。</p>',
                   note="分類沿用 WorldMonitor 的目錄結構，每類取最新 8 則。")
+        + _reporter_block(data)
         + section("method", "方法與來源", card("", _method_block(stats)),
                   note="這一頁怎麼來的，以及它不能拿來做什麼。")
     )

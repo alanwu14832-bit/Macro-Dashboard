@@ -25,7 +25,7 @@ from email.utils import parsedate_to_datetime
 
 from .. import http
 from ..data import Bundle
-from ..sources import worldmonitor
+from ..sources import twreporter, worldmonitor
 
 # (目錄分類, 顯示名稱, 取幾個來源)。上游是按重要性宣告的——它自己的
 # 免費版來源上限就是照宣告順序填的——所以直接取前幾個。
@@ -272,12 +272,14 @@ def _select(catalogue: dict[str, list[dict]]) -> list[tuple[str, str, dict]]:
 def compute(bundle: Bundle) -> dict:
     """bundle 用不到——這一頁不吃 FRED，但保持跟其他 compute 模組同一個介面。"""
     feed_ttl = RSS_TTL if TTL_OVERRIDE is None else TTL_OVERRIDE
+    # 報導者自己一條線：不靠 WorldMonitor 的目錄，目錄壞掉時它照樣有
+    reporter = twreporter.latest(ttl=twreporter.TTL if TTL_OVERRIDE is None else TTL_OVERRIDE)
     try:
         catalogue = worldmonitor.load(
             ttl=worldmonitor.CATALOGUE_TTL if TTL_OVERRIDE is None else TTL_OVERRIDE)
     except Exception as exc:
         return {"available": False, "error": str(exc)[:200], "clusters": [],
-                "categories": [], "macro": [], "stats": {}}
+                "categories": [], "macro": [], "stats": {}, "twreporter": reporter}
 
     selected = _select(catalogue)
     cutoff = datetime.now(timezone.utc) - timedelta(hours=WINDOW_HOURS)
@@ -334,6 +336,7 @@ def compute(bundle: Bundle) -> dict:
 
     return {
         "available": True,
+        "twreporter": reporter,
         "clusters": focus,
         "categories": categories,
         "macro": macro,
