@@ -150,7 +150,7 @@ def key_cells(ctx: dict, signals: list[dict], equities: dict, standing: dict | N
         cells.append(fb.key_cell("台股", fmt(index["price"], 0), "；".join(small) or "加權指數",
                                  kind="市", href="/equities/"))
     # 頭條在報今天的事（決議、數據、缺口）時，這一格從明天起找，不重複頭條
-    min_days = 0 if lede_kind == "state" else 1
+    min_days = 1 if lede_kind in fb.TODAY_KINDS else 0
     dated = [i for i in upcoming(ctx, events) if i["days"] is not None and i["days"] >= min_days
              and i["kind"] in ("央行", "數據")]
     if dated:
@@ -162,13 +162,14 @@ def key_cells(ctx: dict, signals: list[dict], equities: dict, standing: dict | N
 
 
 def hero(ctx: dict, signals: list[dict], diff: dict, changes: list[dict] | None,
-         prior: dict | None, events: dict | None, *, story: dict | None = None) -> tuple[str, bool]:
+         prior: dict | None, events: dict | None, *, story: dict | None = None,
+         news: dict | None = None) -> tuple[str, bool]:
     """台灣版的頭條＋頁邊的變動欄。回傳 (HTML, 有沒有變動)。
 
     changes 是 None 代表上一期的存檔沒有記台灣讀數——比不了，要明講。
     """
     taiwan = ctx.get("taiwan") or {}
-    lede = frontpage.lede_tw(events, taiwan)
+    lede = frontpage.lede_tw(events, taiwan, news)
     items = since_items(diff, changes)
     base = (prior or {}).get("date") or "上一期"
     if changes is None:

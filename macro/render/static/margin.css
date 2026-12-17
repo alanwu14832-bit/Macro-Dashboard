@@ -1147,3 +1147,11 @@ html.scanning .fp .story { opacity: .13; }
   /* 沒有變動的那一句，手機上一行講完：斷行留給窄的頁邊 */
   .fp .since-none span { display: inline; }
 }
+
+/* 要聞當頭條（2026-12-17）：要聞的標題比判定句長一倍（二十多字對十來字），
+   用判定的字級會折成三行、而且在詞中間斷。字級降一階，中文不在字與字之間斷
+   （只在空格與標點斷），真的放不下才退回任意斷。 */
+.fp .lede-news h1{font-size:calc(var(--h1) * .7);word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.fp .lede-news h1 .l{display:inline}
+.fp .lede-news .sub .cl{display:inline}
+.fp .eyebrow .byline{font-family:var(--latin, inherit)}

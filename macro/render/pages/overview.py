@@ -9,14 +9,14 @@ from ...compute import signals as signals_mod
 from ...compute.news import _headline, _is_market, _same_story, _tokens
 from ...fomc import next_meeting
 from . import front_blocks as front
-from . import front_tw
+from . import front_tw, frontpage
 from . import morning as morning_page
 from ..html import esc
 
 TAIWAN = "台灣"       # 訊號的 module、事件的 region、要聞的分類，三個地方都叫這個名字
 
 
-def _curated_brief(brief: dict, region: str = "") -> str:
+def _curated_brief(brief: dict, region: str = "", skip: dict | None = None) -> str:
     """整理過的要聞：四類，預設只出標題。
 
     region：「美國」只出台灣以外的三類，「台灣」只出台灣那一類；空字串＝全部。
@@ -37,6 +37,8 @@ def _curated_brief(brief: dict, region: str = "") -> str:
             continue
         items = []
         for it in sec["items"]:
+            if skip is not None and it.get("headline") == skip.get("headline"):
+                continue
             body = []
             if it.get("detail"):
                 body.append(f'<p class="bf-detail">{esc(it["detail"])}</p>')
@@ -58,6 +60,8 @@ def _curated_brief(brief: dict, region: str = "") -> str:
                 # 沒有內文可展開就不要做成假的可點元素
                 items.append(f'<li class="bf-item"><span class="bf-h bf-flat">'
                              f'{esc(it["headline"])}</span></li>')
+        if not items:      # 這一類唯一的一則登上了頭條
+            continue
         groups.append(f'<div class="bf-group"><div class="bf-k">{esc(sec["title"])}</div>'
                       f'<ul class="bf-list">{"".join(items)}</ul></div>')
     synthesis = ""
@@ -76,19 +80,21 @@ def _curated_brief(brief: dict, region: str = "") -> str:
 _UNSET = object()
 
 
-def market_brief(ctx: dict, *, limit: int = 6, region: str = "", curated=_UNSET) -> str:
+def market_brief(ctx: dict, *, limit: int = 6, region: str = "", curated=_UNSET,
+                 skip: dict | None = None) -> str:
     """今日資本市場要聞。
 
     有整理過的 data/brief.json 就用它（中文 headline、四類）；沒有或過期時
     退回關鍵字挑出的原始標題，並在頁面上明講這是未整理的版本。
 
     curated：已經讀好的 brief（頭版一次建置要用它四次，只讀一次檔）；沒給就自己讀。
+    skip：已經登上頭條的那一則，清單裡不再列。
     """
     from ... import brief as brief_module
     if curated is _UNSET:
         curated = brief_module.load()
     if curated:
-        return _curated_brief(curated, region)
+        return _curated_brief(curated, region, skip)
     if region == TAIWAN:
         # 退路的關鍵字清單挑的是國際財經報導，硬分一份給台灣版只會是同一批標題
         return ('<p class="quiet">今天沒有整理過的台灣要聞（整理版由排程任務每天寫入）。'
@@ -174,8 +180,13 @@ def render(ctx: dict, signals: list[dict], summary: dict, scenario: dict,
     us_summary = signals_mod.summarise(us_signals) if us_signals else {**summary, "total": 0, "neutral": 0}
     us_diff = _only(diff, lambda s: not is_tw(s))
     us_events = front.with_expectations(ctx, events_mod.for_region(ev, "美國"))
+    # 平靜的日子頭條是今天要聞的第一則；登上頭條的那則就不在「別人怎麼說」再列一次
+    us_news = brief_module.lead(curated, "us")
+    if frontpage.lede(us_events, scenario, ctx.get("_bundle"), us_news)["kind"] != "news":
+        us_news = None
     us_top, us_changed = front.hero(ctx, scenario, us_summary, us_diff, reading_changes, prior,
-                                    events=us_events, story=brief_module.story(curated, "us"))
+                                    events=us_events, story=brief_module.story(curated, "us"),
+                                    news=us_news)
     us_rest = "".join([
         front.gate_chart(ctx, scenario),                          # 頭條的圖，不另算區塊
         front.facts(ctx, scenario, reading_changes, prior),       # 2 四個數字（機構事實）
@@ -183,7 +194,7 @@ def render(ctx: dict, signals: list[dict], summary: dict, scenario: dict,
         front.today(ctx, events=us_events),                       # 4 今天
         front.next_up(ctx, scenario, next_meeting()),             # 5 接下來
         front.prices(ctx),                                        # 6 今日價格
-        front.said(market_brief(ctx, region="美國", curated=curated)),   # 7 別人怎麼說
+        front.said(market_brief(ctx, region="美國", curated=curated, skip=us_news)),  # 7 別人怎麼說
     ])
 
     # ---- 台灣版：同樣的七段，沒有九宮格 ----
@@ -191,8 +202,11 @@ def render(ctx: dict, signals: list[dict], summary: dict, scenario: dict,
     tw_diff = _only(diff, is_tw)
     tw_events = events_mod.for_region(ev, TAIWAN)
     tw_changes = archive.taiwan_changes(archive.taiwan_readings(ctx), prior)
+    tw_news = brief_module.lead(curated, "tw")
+    if frontpage.lede_tw(tw_events, ctx.get("taiwan"), tw_news)["kind"] != "news":
+        tw_news = None
     tw_top, tw_changed = front_tw.hero(ctx, tw_signals, tw_diff, tw_changes, prior, tw_events,
-                                       story=brief_module.story(curated, "tw"))
+                                       story=brief_module.story(curated, "tw"), news=tw_news)
     tw_rest = "".join([
         front_tw.signal_chart(ctx),
         front_tw.facts(ctx, tw_changes, prior),
@@ -200,7 +214,7 @@ def render(ctx: dict, signals: list[dict], summary: dict, scenario: dict,
         front_tw.today(ctx, tw_events),
         front_tw.next_up(ctx, tw_events),
         front_tw.prices(ctx),
-        front.said(market_brief(ctx, region=TAIWAN, curated=curated),
+        front.said(market_brief(ctx, region=TAIWAN, curated=curated, skip=tw_news),
                    anchor="tw-voices", nav="台灣｜別人怎麼說"),
     ])
 

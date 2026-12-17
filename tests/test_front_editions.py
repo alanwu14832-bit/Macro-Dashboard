@@ -393,3 +393,17 @@ class BudgetPerEdition(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TaiwanNewsHeadline(unittest.TestCase):
+    NEWS = {"headline": "台股 12/17 收 38,267.23 點，漲 1,400.71 點、3.8%", "detail": "", "source": "中央社", "link": ""}
+
+    def test_quiet_taiwan_day_leads_with_taiwan_news_not_the_light(self):
+        lede = frontpage.lede_tw({"events": []}, taiwan(), self.NEWS)
+        self.assertEqual(lede["kind"], "news")
+        self.assertEqual(lede["headline"].replace("\xa0", " "), "台股 12/17 收 38,267.23 點")
+        self.assertFalse(lede.get("fallback"))      # 燈號退到四格的第一格
+
+    def test_gap_and_decisions_still_beat_the_news(self):
+        self.assertEqual(frontpage.lede_tw({"events": [CBC_GAP]}, taiwan(), self.NEWS)["kind"], "gap")
+        self.assertEqual(frontpage.lede_tw({"events": [CBC]}, taiwan(), self.NEWS)["kind"], "policy")
