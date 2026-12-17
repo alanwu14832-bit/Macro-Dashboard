@@ -269,17 +269,53 @@ def _select(catalogue: dict[str, list[dict]]) -> list[tuple[str, str, dict]]:
     return chosen
 
 
+# 央行與官方的新聞稿（2026-12-17）。全是機構自己發的公開資訊，robots 也准；
+# 跟上面的媒體聚合分開：這裡不斷詞、不比交集，照時間排，一則就是一件事。
+OFFICIAL_FEEDS = [
+    ("聯準會", "https://www.federalreserve.gov/feeds/press_all.xml"),
+    ("聯準會演講", "https://www.federalreserve.gov/feeds/speeches.xml"),
+    ("歐洲央行", "https://www.ecb.europa.eu/rss/press.html"),
+    ("英國央行", "https://www.bankofengland.co.uk/rss/news"),
+    ("日本央行", "https://www.boj.or.jp/en/rss/whatsnew.xml"),
+    ("BIS 各國央行演講", "https://www.bis.org/doclist/cbspeeches.rss"),
+    ("金管會", "https://www.fsc.gov.tw/RSS/Messages?serno=201202290001&language=chinese"),
+]
+OFFICIAL_DAYS = 7
+OFFICIAL_PER_SOURCE = 5    # BIS 與英國央行一天就發十幾則，不限的話聯準會與金管會會被擠掉
+
+
+def official(ttl: float) -> dict:
+    """{items, failed, tried}：七天內各家新聞稿，新的在前。單一來源失敗只記名字。"""
+    cutoff = datetime.now(timezone.utc) - timedelta(days=OFFICIAL_DAYS)
+    items, failed = [], []
+    for name, url in OFFICIAL_FEEDS:
+        try:
+            body = http.get(url, ttl=ttl, namespace="official", retries=2, timeout=FEED_TIMEOUT)
+        except Exception:
+            failed.append(name)
+            continue
+        recent = sorted((i for i in parse_feed(body, name)
+                         if i["published"] and i["published"] >= cutoff),
+                        key=lambda i: i["published"], reverse=True)[:OFFICIAL_PER_SOURCE]
+        for item in recent:
+            item["link"] = html.unescape(item["link"] or "")
+        items.extend(recent)
+    items.sort(key=lambda i: i["published"], reverse=True)
+    return {"items": items, "failed": failed, "tried": len(OFFICIAL_FEEDS)}
+
+
 def compute(bundle: Bundle) -> dict:
     """bundle 用不到——這一頁不吃 FRED，但保持跟其他 compute 模組同一個介面。"""
     feed_ttl = RSS_TTL if TTL_OVERRIDE is None else TTL_OVERRIDE
     # 報導者自己一條線：不靠 WorldMonitor 的目錄，目錄壞掉時它照樣有
     reporter = twreporter.latest(ttl=twreporter.TTL if TTL_OVERRIDE is None else TTL_OVERRIDE)
+    official_news = official(feed_ttl)
     try:
         catalogue = worldmonitor.load(
             ttl=worldmonitor.CATALOGUE_TTL if TTL_OVERRIDE is None else TTL_OVERRIDE)
     except Exception as exc:
         return {"available": False, "error": str(exc)[:200], "clusters": [],
-                "categories": [], "macro": [], "stats": {}, "twreporter": reporter}
+                "categories": [], "macro": [], "stats": {}, "twreporter": reporter, "official": official_news}
 
     selected = _select(catalogue)
     cutoff = datetime.now(timezone.utc) - timedelta(hours=WINDOW_HOURS)
@@ -337,6 +373,7 @@ def compute(bundle: Bundle) -> dict:
     return {
         "available": True,
         "twreporter": reporter,
+        "official": official_news,
         "clusters": focus,
         "categories": categories,
         "macro": macro,

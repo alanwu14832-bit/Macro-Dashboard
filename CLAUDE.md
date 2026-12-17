@@ -232,6 +232,11 @@ LBMA 的公開 JSON 從 2026-09-30 起回 403（Cloudflare），`http.get` 退�
 - **天下雜誌**：網站前有 Cloudflare 驗證、公開 RSS 停在 2021，不接。使用者是訂戶，
   要拿天下的內容走電子報（Gmail），付費全文的摘要只存本機或 Notion，不上公開網站。
 - **中央社**：有官方 MCP（CNA TAIWAN NEWS），連接要使用者自己按。
+- **央行與官方**（2026-12-17 接上）：聯準會新聞稿與演講、歐洲央行、英國央行、日本央行、BIS 各國央行
+  演講、金管會的 RSS，列在 /news/ 的「央行與官方」（`compute/news.official`），七天內、每家最多 5 則。
+- **不接**：自由時報、聯合新聞網、經濟日報、The Guardian（robots 封 ClaudeBot）、工商時報（robots 文字禁止）、
+  紐約時報與台大圖書館的華爾街日報／經濟學人／Walking Library／聯合知識庫（robots 明文禁止或學校授權
+  合約不准程式大量下載；要用得先問圖書館有沒有文字探勘的管道，例如 ProQuest TDM Studio）。
 
 ## 抓回來的東西要先檢查再快取
 
