@@ -1,35 +1,35 @@
 {
- "date": "2026-12-17",
- "generated_at": "2026-12-17T21:58:00+08:00",
+ "date": "2026-12-18",
+ "generated_at": "2026-12-18T09:20:00+08:00",
  "sections": [
   {"key": "macro", "title": "總經數據與事件", "items": [
-   {"headline": "美國 11 月零售銷售持平於 7,487 億美元，計入 GDP 的控制組月增 0.7%", "detail": "加油站銷售跌 5.3% 拖累總額，扣掉油價後消費仍在成長；初領失業金與新屋開工今晚 21:30 公布。", "source": "FXEmpire 等 3 家", "link": "https://www.fxempire.com/forecasts/article/retail-sales-flat-in-november-as-gold-and-silver-extend-losses-1652910"},
-   {"headline": "英國與歐洲央行今晚公布利率決議，日本央行明天接棒", "detail": "利率定價：英國升 1 碼至 4.25% 約 80%，歐洲升 1 碼至 2.75% 約 97%。", "source": "CNBC", "link": "https://www.cnbc.com/2026/12/16/bank-of-england-ecb-interest-rate-decisions-december-2026.html"},
-   {"headline": "10 年期美債殖利率 4.84%（12/15），期貨定價 1/27 會議不動 84%、升息 16%", "detail": "期貨定價到 2027/7 累計升息 54 bp。", "source": "FRED、期貨定價", "link": ""}
+   {"headline": "歐洲央行升息 1 碼至 2.75%，英國央行以 5 比 4 意外維持 4% 不變", "detail": "歐洲央行稱能源衝擊比預期持久，預估通膨到 2029 年才回到 2%；英國央行說最快 2 月可能再升。", "source": "歐洲央行、CNBC", "link": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html"},
+   {"headline": "美國初領失業金降至 18.1 萬人，11 月新屋開工月減 7.1%", "detail": "就業端仍緊、房市續弱；報導稱 10 年期美債殖利率當天升約 7 bp 至 4.97%。本站 10 年期讀數 4.90%，期貨定價 1/27 不動 84%。", "source": "Bitcoin Magazine 等 3 家", "link": "https://bitcoinmagazine.com/news/us-jobless-claims-fall-to-181000"},
+   {"headline": "日本央行今天決議，多數預期升息至 1.5%，日圓在 162 附近", "detail": "若升息將是 1995 年以來最高；焦點在植田是否暗示續升，牽動日圓與套利交易。", "source": "investingLive、FXStreet", "link": "https://investinglive.com/central-banks/preview-boj-set-to-raise-rates-to-1-5-on-friday-but-can-it-stop-the-yen-s-slide/"}
   ]},
   {"key": "company", "title": "公司新聞", "items": [
-   {"headline": "輝達 12/16 漲 3.4% 收 123.28 美元，美光漲逾 7%、AMD 漲逾 9%", "detail": "晶片股反彈帶動標普 500 漲約 1.2%、那斯達克漲約 1.5%。", "source": "CNBC、Yahoo", "link": "https://www.cnbc.com/2026/12/16/stock-market-today-live-updates.html"},
-   {"headline": "美光今晚美股盤後公布財報，公司自己的營收指引約 615 億美元", "detail": "記憶體需求是檢驗 AI 供應鏈的下一個數字；Nike 同日盤後公布。", "source": "Motley Fool 等 2 家", "link": ""}
+   {"headline": "美光單季營收 636.1 億美元創紀錄、下季指引約 680 億美元，盤後股價仍跌約 4%–8%", "detail": "市場聚焦新廠啟動成本墊高與 HBM 獲利低於一般 DRAM；牽動南亞科、華邦電等台股記憶體族群。", "source": "Seeking Alpha、Investing.com 等 3 家", "link": "https://stockanalysis.com/news/mu-q1-fy2027-earnings-beat/"},
+   {"headline": "晶片股領漲，12/17 標普 500 漲 3.2%、那斯達克漲 4.1%，輝達漲 11.8%", "detail": "11 個類股全數上漲；博通漲 7.9%、AMD 漲 11.6%。", "source": "Yahoo（美聯社）、Motley Fool", "link": "https://finance.yahoo.com/markets/stocks/articles/major-us-stock-indexes-fared-214033744.html"},
+   {"headline": "Nike 單季營收 110.2 億美元低於分析師估計，盤後跌約 3%", "detail": "反映美國非必需消費與中國市場的壓力。", "source": "TipRanks", "link": "https://www.tipranks.com/news/nike-stock-nke-drops-after-financial-results-miss-wall-street-targets"}
   ]},
   {"key": "geo", "title": "地緣政治", "items": [
-   {"headline": "北京稱川普願對中國出口更多晶片，美方尚未發布自己的紀要", "detail": "傳導路徑：出口管制鬆緊 → 輝達可銷售市場 → 台積電與 AI 供應鏈。", "source": "NBC、日本時報", "link": "https://www.nbcnews.com/world/asia/chips-taiwan-china-trump-told-xi-g20-dinner-rcna614870"},
-   {"headline": "伊朗革命衛隊稱四艘油輪在荷莫茲海峽爆炸起火，布蘭特 12/16 結算價漲 3.01 美元至 86.18 美元", "detail": "傳導路徑：航道風險 → 油價 → 通膨。美軍中央司令部尚未評論。", "source": "韓國時報、Newsquawk", "link": "https://www.koreatimes.co.kr/world/20261217/iran-says-oil-tankers-on-fire-in-hormuz-announces-new-phase-of-management"}
+   {"headline": "伊朗擴大攻擊中東油輪，英國海事機構統計 24 小時內至少 5 艘遇襲，布蘭特 12/17 早盤逾 88 美元", "detail": "傳導路徑：航道風險 → 油價 → 通膨。高盛把 12 月布蘭特預測由 90 美元上調至 105 美元；IEA 則預估明年供給過剩。", "source": "CNBC 等 3 家", "link": "https://www.cnbc.com/2026/12/17/oil-price-today-wti-brent-hormuz.html"}
   ]},
   {"key": "taiwan", "title": "台灣", "items": [
-   {"headline": "台股 12/17 收 38,267.23 點，漲 1,400.71 點、3.8%，成交值 7,366.66 億元", "detail": "前一晚費城半導體指數漲 5.99%；台積電收 2,090 元漲 3.5%，台達電漲 6.6%。", "source": "中央社", "link": "https://www.cna.com.tw/news/afe/202612170138.aspx"},
-   {"headline": "台灣央行 12/17 升息半碼，重貼現率由 2% 調為 2.125%，並調整房貸信用管制", "detail": "新利率與房貸管制都自 12/18 起實施；重貼現率先前已 33 個月未調整。", "source": "台灣央行", "link": ""},
-   {"headline": "台積電選定德州布拉索斯郡設廠，投資 226 億美元", "detail": "東森報導為 2 奈米廠、預計 2031 年啟用。", "source": "中央社、東森", "link": "https://www.cna.com.tw/news/aipl/202612170019.aspx"}
+   {"headline": "台股 12/17 收 38,267.23 點，漲 1,400.71 點；三大法人買超 129.5 億元，但外資反手賣超 96.22 億元", "detail": "投信買超 168.78 億元撐盤；外資期貨淨空單接近 10 萬口。", "source": "中央社、鉅亨網", "link": "https://www.cna.com.tw/news/afe/202612170178.aspx"},
+   {"headline": "台灣央行升息半碼，重貼現率 2.125% 與房貸信用管制自今天起實施", "detail": "下次理監事會 2027 年 3 月 18 日。", "source": "台灣央行", "link": ""},
+   {"headline": "台積電 12/17 收 2,090 元；美光盤後下跌，今天台股記憶體族群受考驗", "detail": "美光財報是記憶體景氣的直接讀數。", "source": "中央社、Seeking Alpha", "link": ""}
   ]}
  ],
- "synthesis": "與本期判斷的交集：荷莫茲油輪事件推高油價，與本站「通膨優先」的判定同一個方向；核心通膨讀數本身與昨天相同；台灣央行升息不影響本站對美國的判定。",
+ "synthesis": "與本期判斷的交集：油輪遇襲推升油價、歐洲央行升息，與本站「通膨優先」的判定同方向；今天新增的偏升息訊號（實質利率高於實質成長）與 10 年期殖利率上升一致。",
  "article": {
   "us": [
-   "今天美國有初領失業金與新屋開工兩項重大數據，已於台北 21:30 公布。本站的判定與昨天相同，九宮格仍是「通膨未解」，政策重心為通膨優先。核心 PCE 年增 3.26%，距 2% 目標 1.3 個百分點；三月均非農 4.7 萬人，低於損益兩平的約 5.8 萬人；期貨定價 1/27 會議有 84% 的機率不動。",
-   "新聞的焦點在晶片與荷莫茲海峽。北京稱川普願對中國出口更多晶片，輝達 12/16 漲 3.4%、收 123.28 美元。伊朗革命衛隊稱四艘油輪在荷莫茲海峽爆炸起火，布蘭特原油 12/16 結算價漲 3.01 美元至 86.18 美元。"
+   "今天美國沒有重大數據或聯準會決議。本站九宮格仍是「通膨未解」，政策重心為通膨優先，但新增一條偏升息訊號：實質利率高於實質成長，債務比會自動累積。核心 PCE 年增 3.26%；三月均非農 4.7 萬人，低於損益兩平約 5.8 萬人；期貨定價 1/27 會議有 84% 的機率不動。克里夫蘭聯準銀行的模型預估下一次核心 PCE 年增 3.36%。",
+   "新聞的焦點在晶片與歐洲。美光單季營收 636.1 億美元創紀錄，盤後仍下跌；12/17 輝達漲 11.8%，標普 500 漲 3.2%。歐洲央行升息 1 碼至 2.75%，英國央行以 5 比 4 維持 4% 不變。"
   ],
   "tw": [
-   "今天台灣央行理監事會決議升息半碼，重貼現率由 2% 調為 2.125%，並調整房貸信用管制，都自 12/18 起實施。國發會景氣對策信號 10 月為 40 分紅燈，同色連續 11 個月。11 月出口年增 44.8%，其中積體電路出口年增 56.5%；10 月外銷訂單金額年增 78.3%；11 月 CPI 年增 2.53%。",
-   "台股 12/17 收盤，加權指數 38,267.23 點，漲 1,400.71 點、3.8%，櫃買指數漲 4.4%。台積電收 2,090 元、漲 3.5%，台達電漲 6.6%。台積電選定德州布拉索斯郡設廠，投資 226 億美元。"
+   "今天台灣沒有重大數據或央行決議；台灣央行 12/17 決議的升息半碼今天起實施，重貼現率 2.125%，下次理監事會在 2027 年 3 月 18 日。國發會景氣對策信號 10 月為 40 分紅燈，同色連續 11 個月。11 月出口年增 44.8%，其中積體電路出口年增 56.5%；11 月 CPI 年增 2.53%。",
+   "台股最後一個收盤日 12/17，加權指數收 38,267.23 點，漲 1,400.71 點。三大法人合計買超 129.5 億元，但外資反手賣超 96.22 億元。台積電 12/17 收 2,090 元；美光公布財報後盤後下跌。"
   ]
  }
 }
