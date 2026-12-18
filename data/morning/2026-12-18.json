@@ -1,0 +1,178 @@
+{
+ "date": "2026-12-18",
+ "written_at": "2026-12-18T09:43:33+08:00",
+ "model": "claude-opus-5-5",
+ "title": "台灣央行升息半碼 輝達領美股反彈",
+ "lede": "台灣央行昨天結束利率連10凍，升息半碼並鬆綁房貸管制，今天起實施。美股昨夜由輝達領軍大漲，但荷莫茲油輪遇襲推升油價與美債殖利率；美光財報創紀錄，盤後股價卻下跌。本站判定格位不變，偏升息訊號多一條。",
+ "stories": [
+  {
+   "headline": "台灣央行升息半碼至2.125%，同時大幅鬆綁房貸管制",
+   "paragraphs": [
+    "中央銀行12月17日理監事會一致決議，重貼現率由2%調升至2.125%，擔保放款與短期融通利率同步升半碼，12月18日起實施。Business Insider Taiwan指出，這是2024年3月以來首度升息，利率為2008年12月以來最高。央行同時鬆綁房市管制，包括刪除自然人第2戶購屋貸款成數上限、調高高價住宅認定門檻。"
+   ],
+   "why": [
+    "中央社引述央行說法，升息是為防範成本上漲壓力擴散與通膨預期攀升引發第二輪通膨效應；上報引述新聞稿，指近月通膨壓力擴及更多商品與服務，明年經濟活動強勁可能擴大需求面壓力。Business Insider Taiwan報導央行把明年通膨預測上修到2.02%。鬆綁房市的理由，央行說銀行不動產貸款集中度10月底已降到33.73%。"
+   ],
+   "impact": [
+    "數位時代估算，部分新青安房貸族半年內月繳恐多1,300元，財政部尚未提出新配套。Yahoo新聞報導，決議公布後台指期夜盤漲逾400點。"
+   ],
+   "mechanism": "政策利率調升通常經由銀行牌告利率傳到房貸等浮動利率貸款，提高借款人每期還款，也會影響利差與匯率。選擇性信用管制則一般作用在特定貸款的成數與可得性，跟利率是兩條不同的管道。",
+   "sources": [
+    {
+     "title": "央行升息半碼 刪除第2戶購屋貸款成數上限",
+     "outlet": "中央社（Yahoo新聞轉載）",
+     "url": "https://tw.news.yahoo.com/%E5%A4%AE%E8%A1%8C%E5%8D%87%E6%81%AF%E5%8D%8A%E7%A2%BC-%E5%88%AA%E9%99%A4%E7%AC%AC2%E6%88%B6%E8%B3%BC%E5%B1%8B%E8%B2%B8%E6%AC%BE%E6%88%90%E6%95%B8%E4%B8%8A%E9%99%90-090058566.html"
+    },
+    {
+     "title": "央行升息半碼至 2.125%、18 年來新高，房貸管制同步大鬆綁",
+     "outlet": "Business Insider Taiwan",
+     "url": "https://www.businessinsider.tw/article/11143"
+    },
+    {
+     "title": "央行升息半碼！房貸每月多繳多少？新青安利率會跟著漲嗎？",
+     "outlet": "數位時代",
+     "url": "https://www.bnext.com.tw/article/93500/taiwan-central-bank-rate-hike-mortgage-youth-loan-202612"
+    }
+   ]
+  },
+  {
+   "headline": "輝達漲近12%帶動美股反彈，盧特尼克在參院為晶片外流案辯護",
+   "paragraphs": [
+    "美股12月17日強彈，標普500漲3.19%至7,196.60，那斯達克漲4.14%，CNBC指出這是標普今年第二大單日漲幅。路透報導標普11大類股全數上漲，輝達漲12%。同日商務部長盧特尼克在參議院銀行委員會，就輝達先進晶片流入中國一案接受超過3小時質詢。"
+   ],
+   "why": [
+    "路透把輝達漲勢連結到盧特尼克在聽證會上為自身作為辯護。TipRanks則引述彭博報導，Anthropic正洽談約170億美元債務融資購買輝達晶片。CNBC指出，反彈後標普仍距收盤高點約8%，投資人擔心利率走高與AI交易受挫。"
+   ],
+   "impact": [
+    "Yahoo財經報導，兩黨參議員會後批評盧特尼克推卸責任，表示要把調查擴大到政府高層、商務部人員與輝達主管；盧特尼克在會中說，商務部曾核准127,000顆輝達晶片出口中國。"
+   ],
+   "mechanism": "權值集中的指數裡，少數大型股的漲跌通常經由指數權重直接反映在大盤。出口管制一般影響晶片商可銷售的市場範圍與合規成本。",
+   "sources": [
+    {
+     "title": "Trading Day: Nvidia supercharges Wall Street surge",
+     "outlet": "路透（Yahoo Finance轉載）",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/trading-day-nvidia-supercharges-wall-220137723.html"
+    },
+    {
+     "title": "Lutnick Senate hearing live updates: Commerce Secretary denies being 'soft on national security' amid Nvidia chip scandal",
+     "outlet": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/technology/live/lutnick-hearing-live-updates-commerce-secretary-to-face-senate-grilling-over-nvidia-chip-scandal-140053493.html"
+    },
+    {
+     "title": "Why Nvidia Stock Is Surging Today",
+     "outlet": "TipRanks",
+     "url": "https://www.tipranks.com/news/why-nvidia-stock-is-surging-today-december-17-2026"
+    }
+   ]
+  },
+  {
+   "headline": "荷莫茲油輪遇襲推升油價4%，美債殖利率連兩天走高",
+   "paragraphs": [
+    "CNBC報導，12月17日布蘭特原油漲4%收在每桶89.66美元，WTI收81.51美元。美國10年期公債殖利率上升10個基點至4.995%，2年期升至4.817%，連兩天走高。同日公布的11月進口物價月增0.8%，年增9.7%，為2022年6月以來最大。"
+   ],
+   "why": [
+    "CNBC指出，油價上漲是因為中東情勢緊張、伊朗攻擊通過荷莫茲海峽的油輪；Rio Times另提到歐盟對俄羅斯影子船隊祭出新制裁。殖利率方面，Babypips認為股市轉向追逐風險，降低了公債的避險需求。"
+   ],
+   "impact": [
+    "Babypips報導，殖利率雖升，美元指數仍從前一天高點回落至106.04，加幣兌美元升0.30%。Rio Times指出YPF、巴西石油等拉美能源股同步走高。"
+   ],
+   "mechanism": "油價上升通常經由能源與運輸成本傳到物價，並反映在公債的通膨補償上。進口物價位在消費物價上游，一般會經由廠商成本轉嫁影響後續的消費者物價。",
+   "sources": [
+    {
+     "title": "Treasury yields rise for a second day as stocks recover and oil climbs",
+     "outlet": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/17/treasury-yields-bonds-fed.html"
+    },
+    {
+     "title": "Financial & Forex Market Recap: Dec. 17, 2026",
+     "outlet": "Babypips",
+     "url": "https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-17"
+    },
+    {
+     "title": "Oil Fund Rises 2.8% as YPF Jumps 6.7%",
+     "outlet": "Rio Times",
+     "url": "https://www.riotimesonline.com/oil-markets-latam-thursday-december-17-2026"
+    }
+   ]
+  },
+  {
+   "headline": "美光財報創紀錄並擴大庫藏股，盤後股價仍下跌",
+   "paragraphs": [
+    "美光12月17日盤後公布2027會計年度第一季財報。執行長梅羅特拉在新聞稿中表示，營收與每股盈餘都創紀錄並高於財測區間上緣，預期下一季再創紀錄；董事會同時把庫藏股授權增加360億美元。Motley Fool指出，公司原先的營收財測為615億美元。"
+   ],
+   "why": [
+    "TheStreet報導，美光雖再度超越分析師估計，但對記憶體前景語氣轉趨保守，盤後股價跌5.4%。Motley Fool財報前就指出，這季財測隱含成長放緩，外部預測顯示快閃記憶體價格2027年轉跌。"
+   ],
+   "impact": [
+    "Motley Fool報導，輝達盤中的漲勢部分來自交易人押注美光財報支撐AI晶片情緒；路透說美光盤後一度跌5%。報導沒有提到對台灣供應鏈的影響。"
+   ],
+   "mechanism": "記憶體價格一般隨供需循環波動，大廠的財測與價格說法通常被當作整個記憶體供應鏈景氣的參考，經由同業比較影響類股評價。",
+   "sources": [
+    {
+     "title": "Micron delivers record results and outlook on AI-driven demand and strong execution",
+     "outlet": "美光（SEC 8-K新聞稿）",
+     "url": "https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000042/a2027q1ex991-pressrelease.htm"
+    },
+    {
+     "title": "Stock Market Today: December 17, 2026",
+     "outlet": "TheStreet",
+     "url": "https://pro.thestreet.com/stock-market-today/2026-12-17#update-wp:40263"
+    },
+    {
+     "title": "Micron's Dec. 17 Report Matters Less Than Its Forecast for the Next Quarter",
+     "outlet": "Motley Fool",
+     "url": "https://www.fool.com/investing/2026/11/28/microns-dec-17-report-matters-less-than-its-forecast-for-the-next-quarter/"
+    }
+   ]
+  }
+ ],
+ "sections": {
+  "us": {
+   "heading": "昨夜美國市場",
+   "paragraphs": [
+    "道瓊工業昨夜收在48,973.79，距一年高點9.9%。本站取自FRED的標普500最新一筆6,974.08、那斯達克23,448.50是前一個交易日的收盤，尚未納入週四的大漲。VIX最新讀數23.77，風險胃納13.9落在恐慌區。",
+    "本站讀數中，10年期殖利率4.90%（上一份4.84%），10年實質殖利率2.81%；10年減2年利差0.19個百分點，曲線歸為平坦化。WTI原油77.73美元、布蘭特83.33美元，這組報價還沒反映週四油價大漲；黃金3,673.13美元，近一月跌2.5%。"
+   ]
+  },
+  "markets": {
+   "heading": "台股美股",
+   "paragraphs": [
+    "台股今天盤中加權指數38,802.29，漲535.06點、漲1.4%。台積電2,130元，漲1.9%；聯發科3,685元，漲2.1%；台達電1,075元，漲3.9%；廣達漲3.7%；中華電平盤。",
+    "美股權值股昨夜全面收紅：輝達收137.77美元，漲11.8%；Alphabet漲5.2%；微軟漲4.0%；Meta漲3.8%；亞馬遜漲3.7%；蘋果漲0.7%。"
+   ]
+  },
+  "watch": {
+   "heading": "今天要看什麼",
+   "paragraphs": [
+    "美國今天沒有重大數據或政策決議。下一次FOMC在1/27，期貨定價不動84%、升息16%；到2027/7累計升息54 bp（約2.2碼）。",
+    "下一次CPI的模型預估（克里夫蘭聯準銀行 Inflation Nowcasting）：CPI年增3.44%、核心CPI年增2.93%；核心PCE年增3.36%。第四季GDP模型預估（亞特蘭大聯準銀行 GDPNow）年化季增1.5%。台灣今天沒有重大數據；央行新利率今天起實施，下次理監事會在2027-03-18。"
+   ]
+  },
+  "verdict": {
+   "heading": "本站判定",
+   "paragraphs": [
+    "本站判定沒有變：九宮格仍是「通膨未解」（就業 中 × 通膨 高），政策重心通膨優先，傾向偏升息（score 5）。",
+    "訊號數由10條增為11條，偏升息由4條增為5條，偏降息維持4條；新增「實質利率高於實質成長，債務比會自動累積」，r−g為+0.5個百分點、債務佔GDP 122%。10年期殖利率由4.84%升至4.90%，衰退風險刻度由56.31降至55.76，其餘讀數不變。台灣讀數與上一份相同，台灣訊號不帶升降息方向。"
+   ]
+  }
+ },
+ "session": {
+  "us_date": "2026-12-17",
+  "overnight": true
+ },
+ "checks": {
+  "numbers": 61,
+  "sources": 12,
+  "searches": 6
+ },
+ "usage": {
+  "requests": 1,
+  "input_tokens": 34,
+  "output_tokens": 22342,
+  "cache_creation_input_tokens": 65880,
+  "cache_read_input_tokens": 577155,
+  "web_search_requests": 6,
+  "attempts": 1,
+  "cost_usd": 0.9518
+ }
+}
