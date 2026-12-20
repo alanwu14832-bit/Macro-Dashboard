@@ -1,0 +1,180 @@
+{
+ "date": "2026-12-20",
+ "written_at": "2026-12-20T09:24:53+08:00",
+ "model": "claude-opus-5-5",
+ "title": "台日央行同週升息，美股三連漲收週",
+ "lede": "這一週是亞洲央行的升息週：台灣央行12月17日升息半碼、同時放寬房貸管制，日銀18日升到1.5%。美股在18日以三連漲收週，紐約聯準銀行總裁威廉斯則說AI帶動的需求可能要用更高利率來壓。今天美台都沒有重大數據。",
+ "stories": [
+  {
+   "headline": "台灣央行升息半碼終結連十凍，同時大幅放寬房貸管制",
+   "paragraphs": [
+    "中央銀行12月17日理監事會決議升息半碼（0.125個百分點），重貼現率由2%調到2.125%，12月18日起實施，結束利率「連10凍」，商周指出為18年新高。",
+    "央行同時放寬信用管制：取消自然人第2戶購屋貸款成數上限（原最高7成）；法人購屋、高價住宅、第3戶以上與餘屋貸款成數上限由3成提高到4成，並調高豪宅認定門檻。"
+   ],
+   "why": [
+    "據Life生活網整理，總裁楊金龍說明升息是因應國內通膨壓力上升，以及明年經濟活動可能強勁；報導也提到聯準會本月9日已先升息1碼。公視引述央行，放寬房市管制是考量投機炒作已減少。"
+   ],
+   "impact": [
+    "依大家房屋賴志昶試算，1,000萬元、30年期房貸若足額反映，每月約多繳643元；中央社報導青安貸款前3年優惠利率將由1.775%升到1.9%。住商徐佳馨認為實質效果有限但心理衝擊明顯；台灣房屋陳定中則認為管制放寬可沖淡升息對房市的影響。Yahoo報導決議後台指期夜盤漲逾400點。"
+   ],
+   "mechanism": "政策利率調整後，銀行一般會跟著調整存放款利率，機動利率房貸的成本通常隨之改變；選擇性信用管制則直接規定可貸成數。前者管價格、後者管數量，可以朝不同方向調整。",
+   "sources": [
+    {
+     "title": "台灣央行升息半碼！房貸試算、房市管制鬆綁、台股影響一次看－商周頭條｜商周",
+     "outlet": "商周",
+     "url": "https://www.businessweekly.com.tw/business/blog/3022405"
+    },
+    {
+     "title": "央行宣布升息半碼 終結利率連十凍 ｜ 公視新聞 PNN",
+     "outlet": "公視新聞",
+     "url": "https://news.pts.org.tw/article/840480"
+    },
+    {
+     "title": "央行升息半碼房貸族壓力增 青安貸款利率1.9%起跳",
+     "outlet": "中央社（Yahoo新聞）",
+     "url": "https://tw.news.yahoo.com/%E5%A4%AE%E8%A1%8C%E5%8D%87%E6%81%AF%E5%8D%8A%E7%A2%BC%E6%88%BF%E8%B2%B8%E6%97%8F%E5%A3%93%E5%8A%9B%E5%A2%9E-%E9%9D%92%E5%AE%89%E8%B2%B8%E6%AC%BE%E5%88%A9%E7%8E%871-9-%E8%B5%B7%E8%B7%B3-120506907.html"
+    }
+   ]
+  },
+  {
+   "headline": "美股三連漲收週，AI題材蓋過美光展望與三巫日",
+   "paragraphs": [
+    "美東12月18日（週五），那斯達克漲1.92%收24,888.18，標普500漲1.46%收7,301.33，道瓊漲1.23%收49,574.63。彭博報導標普11個類股全數收紅、單週漲逾3%；Motley Fool統計三個交易日標普漲近6%，Closing Look稱這是2025年4月以來最好的三日行情。"
+   ],
+   "why": [
+    "彭博的解讀是，交易員受這一週大致正面的人工智慧專案消息鼓舞，沒有理會美光偏弱的財測。Motley Fool提到當天適逢約7.6兆美元的三巫日；Closing Look報導Anthropic大漲12.78%，下週一將納入那斯達克100。"
+   ],
+   "impact": [
+    "晶片股並非全面跟上：CNBC報導美光財報後盤後跌7%，記憶體循環疑慮再現；Motley Fool報導美光週五盤中一度跌逾8%，並提醒偏高的利率與AI支出的疑問，進入2027年可能考驗反彈動能。"
+   ],
+   "mechanism": "季度期貨與期權同日到期時，機構通常要平倉、展延或調整避險部位，成交量一般明顯放大；指數成分調整時，追蹤指數的被動型基金依規則在生效前後買進新成分。",
+   "sources": [
+    {
+     "title": "Stock Market Today: Dow, S&P Live Updates for December 18 - Bloomberg",
+     "outlet": "彭博",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-17/stock-market-today-dow-s-p-live-updates"
+    },
+    {
+     "title": "Stock market news for Dec. 18, 2026",
+     "outlet": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/17/stock-market-today-live-updates.html"
+    },
+    {
+     "title": "Stock Market Today, Dec. 18: Stocks Surge Again as S&P 500 Reclaims 7,300. Can the Rally Continue?",
+     "outlet": "Motley Fool",
+     "url": "https://www.fool.com/coverage/stock-market-today/2026/12/18/stock-market-today-dec-18-stocks-surge-again-as-s-and-p-500-reclaims-7-300-can-the-rally-continue/"
+    }
+   ]
+  },
+  {
+   "headline": "日銀升息到1.5%創1995年來新高，日圓仍守不住",
+   "paragraphs": [
+    "日本央行12月18日以7比2的票數，把無擔保拆款利率引導目標由1.25%調升到約1.5%，是1995年以來最高，也是今年繼6月、9月之後第三度升息。據Rates Plainly引述日銀聲明，新利率12月21日生效。"
+   ],
+   "why": [
+    "Yahoo Finance報導，日銀升息的理由是通膨面臨上行風險。Seeking Alpha指出，日本11月核心通膨達2.6%，植田和男警告2027年3月前後可能超過3%。"
+   ],
+   "impact": [
+    "Bush Letter報導日圓決議後的漲幅沒守住，東京收盤前美元兌日圓回到161以上，套利交易持續施壓。Rates Plainly認為植田語氣偏耐心，加上美國殖利率接近5%，美日利差仍大，日圓彈升很快消退。Seeking Alpha引述經濟學家中位數預估，這一輪利率高點在2%。"
+   ],
+   "mechanism": "兩國政策利率的差距一般會影響「借低利貨幣、買高利資產」的套利交易：只要利差維持寬，借入低利貨幣的部位通常不會大量平倉；一國單獨升息時，匯率反應也取決於另一國利率怎麼走。",
+   "sources": [
+    {
+     "title": "Bank of Japan hikes rate by 25 basis points as expected",
+     "outlet": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/economy/policy/articles/bank-japan-hikes-rate-25-081823305.html"
+    },
+    {
+     "title": "Bank of Japan Raises Interest Rates To Their Highest Level Since 1995 - Yen Still Weak?",
+     "outlet": "Seeking Alpha",
+     "url": "https://seekingalpha.com/article/4978967-bank-of-japan-raises-interest-rates-highest-level-since-1995-yen-still-weak"
+    },
+    {
+     "title": "Bank of Japan raises interest rates but yen stays weak",
+     "outlet": "Bush Letter",
+     "url": "https://www.bushletter.com/japan-rate-rises-barely-budge-yen/"
+    }
+   ]
+  },
+  {
+   "headline": "紐約聯準銀行總裁威廉斯：AI帶動的需求可能需要更高利率",
+   "paragraphs": [
+    "紐約聯準銀行總裁威廉斯12月18日接受CNBC專訪表示，人工智慧在經濟中創造需求、推升物價，可能需要「略高一些」的利率維持供需平衡，但沒說要升幾次。聯準會12月9日才升息1碼到4.00%–4.25%，是今年第二次升息。"
+   ],
+   "why": [
+    "據StockAnalysis整理，威廉斯把AI投資形容為持續性的需求衝擊，認為明年還需進一步緊縮、通膨要到2029年才回到2%，但隨政策收緊、供給衝擊消退，通膨會降溫。",
+    "Briefs報導，白宮國家經濟委員會主任哈塞特看法不同，他以11月近六個月CPI年化1.9%為證，認為供給衝擊正在消退。"
+   ],
+   "impact": [
+    "報導沒有說明市場對這番談話的即時反應。大通銀行報導，聯準會12月點陣圖顯示2027年還有兩次以上升息；威廉斯的說法讓外界看到委員會內部並不認為升息已結束。"
+   ],
+   "mechanism": "一般而言，央行對供給衝擊（如能源、關稅）較願意「看穿」，因為它推高物價也壓抑產出；對持續性需求衝擊則通常較傾向以利率回應，因為需求過熱會同時推升產出缺口與物價。",
+   "sources": [
+    {
+     "title": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
+     "outlet": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/18/fed-williams-ai-inflation-interest-rates.html"
+    },
+    {
+     "title": "Fed's Williams sees AI spending pushing prices up for years, calls for 'somewhat higher' rates",
+     "outlet": "StockAnalysis",
+     "url": "https://stockanalysis.com/news/fed-williams-ai-demand-higher-rates/"
+    },
+    {
+     "title": "NY Fed's Williams: AI Could Boost Inflation, Rates",
+     "outlet": "Briefs",
+     "url": "https://www.briefs.co/news/ny-fed-s-john-williams-warns-ai-demand-could-push-inflation/"
+    }
+   ]
+  }
+ ],
+ "sections": {
+  "us": {
+   "heading": "最近一個交易日的美國市場（12/18 週五）",
+   "paragraphs": [
+    "美股最近一次收盤是2026-12-18（週五，美東），19日休市。那斯達克收24,888，道瓊收49,575，標普500同步收高。",
+    "10年期殖利率4.99%，10年實質2.86%，30年期5.38%；10減2年利差0.18個百分點，曲線形態大致不變。美元廣體指數最新一筆125.16（2026-12-11），近一月漲2.5%。黃金每盎司3,632.78美元，今年以來跌16.5%。"
+   ]
+  },
+  "markets": {
+   "heading": "台股美股",
+   "paragraphs": [
+    "台股2026-12-18收38,437點，漲170點；櫃買指數300.16，跌3.46點。台積電收2,125元，漲1.7%；鴻海222.50元，漲3.0%；廣達281元，漲3.9%；台達電1,050元，漲1.4%。",
+    "美股權值股2026-12-18全面上漲：微軟漲2.9%，蘋果漲2.7%，輝達收141.22美元、漲2.5%，亞馬遜漲1.9%，Meta漲1.2%，Alphabet漲0.9%。"
+   ]
+  },
+  "watch": {
+   "heading": "今天要看什麼",
+   "paragraphs": [
+    "今天美台都沒有重大數據或政策決議。聯準會下次會議1/27，期貨定價升息機率16%、不變84%；到2027/7累計升息54 bp。",
+    "模型預估（克里夫蘭聯準銀行 Inflation Nowcasting，2026-12-18 的估計）：下次CPI年增3.44%、核心CPI年增2.93%，核心PCE年增3.36%。模型預估（亞特蘭大聯準銀行 GDPNow）2026年Q4年化季增1.5%。台灣央行下次理監事會是2027-03-18。"
+   ]
+  },
+  "verdict": {
+   "heading": "本站判定",
+   "paragraphs": [
+    "本站判定與上一份存檔相同：九宮格仍是「通膨未解」（就業 中 × 通膨 高），政策重心通膨優先，傾向偏升息（score 5）。訊號共11條，偏升息5、偏降息4、中性2，沒有新增或消失。",
+    "關鍵讀數全數持平：核心PCE 3.26%、核心CPI 2.89%、失業率4.00%、三月均非農47千人、10年期4.99%、衰退風險刻度55.96。台灣部分本站不做情境判定，國發會景氣燈號40分紅燈與上一份相同。"
+   ]
+  }
+ },
+ "session": {
+  "us_date": "2026-12-18",
+  "overnight": false
+ },
+ "checks": {
+  "numbers": 75,
+  "sources": 12,
+  "searches": 6
+ },
+ "usage": {
+  "requests": 1,
+  "input_tokens": 28,
+  "output_tokens": 21181,
+  "cache_creation_input_tokens": 58957,
+  "cache_read_input_tokens": 424322,
+  "web_search_requests": 6,
+  "attempts": 1,
+  "cost_usd": 0.8634
+ }
+}
