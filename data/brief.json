@@ -1,23 +1,24 @@
 {
  "date": "2026-12-20",
- "generated_at": "2026-12-20T12:30:00+08:00",
+ "generated_at": "2026-12-20T22:00:00+08:00",
  "sections": [
   {"key": "macro", "title": "總經數據與事件", "items": [
-   {"headline": "12/23 公布 11 月 PCE 與第三季 GDP 第三次估計，是耶誕週最重要的數據", "detail": "克里夫蘭聯準銀行的模型預估核心 PCE 年增 3.36%；本站最新讀數 3.26%，是「核心 PCE 顯著高於目標」這條訊號的依據。", "source": "Schaeffer's、克里夫蘭聯準銀行", "link": "https://www.schaeffersresearch.com/content/news/2026/12/17/the-week-ahead-inflation-gdp-data-close-out-christmas-week"},
+   {"headline": "12/23 公布 11 月 PCE 與第三季 GDP 第三次估計，是耶誕週最重要的數據", "detail": "克里夫蘭聯準銀行的模型預估核心 PCE 年增 3.36%；本站最新讀數 3.26%，是「核心 PCE 顯著高於目標」這條訊號的依據。", "source": "FXEmpire、克里夫蘭聯準銀行", "link": "https://www.fxempire.com/forecasts/article/the-week-ahead-pce-inflation-test-follows-stock-market-rebound-1653770"},
    {"headline": "美國 10 年期公債殖利率 4.99%，仍貼近 5%", "detail": "30 年期 5.38%、10 年實質利率 2.86%，是「10 年實質利率處於限制性水準」這條訊號的來源。", "source": "本站讀數（FRED）", "link": ""},
    {"headline": "歐洲央行 12/17 升息 1 碼，存款利率 2.75%；日本央行隔天升到 1.5%", "detail": "兩大央行同週升息，全球長端利率少了一個往下的理由。", "source": "歐洲央行、investingLive", "link": "https://stockanalysis.com/news/ecb-raises-rates-december-2026/"}
   ]},
   {"key": "company", "title": "公司新聞", "items": [
    {"headline": "美光單季營收 636.1 億美元創紀錄，12/18 股價仍跌 6.2%", "detail": "盤中一度跌逾 11%；報導點出新廠啟動成本、出口管制與個人電腦、手機需求偏弱，牽動記憶體供應鏈。", "source": "Motley Fool 等 3 家", "link": "https://www.fool.com/coverage/stock-market-today/2026/12/18/stock-market-today-dec-18-micron-stock-finds-its-footing-after-post-earnings-plunge-despite-record-results/"},
-   {"headline": "Anthropic 洽談約 170 億美元融資購買輝達晶片，輝達 12/17 大漲近 12%", "detail": "談判仍在初步階段，條件可能改變；消息緩解了市場對 AI 買家付款能力的疑慮，帶動晶片股。", "source": "彭博（Yahoo Finance 轉述）", "link": "https://finance.yahoo.com/markets/stocks/articles/anthropic-nvidia-deal-rescues-chip-120402205.html"}
+   {"headline": "Anthropic 洽談約 170 億美元融資購買輝達晶片，輝達 12/17 大漲近 12%", "detail": "談判仍在初步階段，條件可能改變；消息緩解了市場對 AI 買家付款能力的疑慮，帶動晶片股。", "source": "彭博（Yahoo Finance 轉述）", "link": "https://finance.yahoo.com/markets/stocks/articles/anthropic-nvidia-deal-rescues-chip-120402205.html"},
+   {"headline": "那斯達克 100 指數 12/21 開盤前換成分股，五進五出", "detail": "納入 Anthropic、通用汽車、希爾頓、金百利克拉克與 Medline；剔除 CoreWeave、微芯科技、DexCom、Alnylam 與 Old Dominion，追蹤指數的基金要跟著調整持股。", "source": "那斯達克公告", "link": "https://mondovisione.com/news/nasdaq-announces-annual-reconstitution-of-the-nasdaq100-index-20261212/"}
   ]},
   {"key": "geo", "title": "地緣政治", "items": [
    {"headline": "美國把 47 個對象列入出口管制實體清單，多數涉及轉供先進 AI 晶片與伺服器", "detail": "12/18 生效，涵蓋中國、台灣、南韓、新加坡、阿聯等地；傳導路徑是 AI 伺服器的轉口貿易與供應鏈法遵成本。", "source": "Business Standard、台北時報等多家", "link": "https://www.taipeitimes.com/News/front/archives/2026/12/20/2003869774"},
-   {"headline": "伊朗稱又有兩艘油輪在荷莫茲海峽觸雷起火", "detail": "說法未經獨立證實。傳導路徑：航道風險 → 油價 → 通膨；布蘭特 12/17 結算價 89.66 美元，本站 FRED 讀數較落後。", "source": "Investing.com、CNBC", "link": "https://investing.com/news/economy-news/iran-says-two-more-tankers-hit-mines-in-hormuz-raising-risk-of-clash-with-us-5096549"}
+   {"headline": "伊朗稱又有兩艘油輪在荷莫茲海峽觸雷起火", "detail": "說法未經獨立證實；美軍中央司令部曾否認 12/13、12/14 的同類說法。傳導路徑：航道風險 → 油價 → 通膨；布蘭特 12/17 結算價 89.66 美元，本站 FRED 讀數較落後。", "source": "Investing.com、CNBC、Oilprice", "link": "https://investing.com/news/economy-news/iran-says-two-more-tankers-hit-mines-in-hormuz-raising-risk-of-clash-with-us-5096549"}
   ]},
   {"key": "taiwan", "title": "台灣", "items": [
    {"headline": "10 家台灣企業與 2 名個人遭美國列入實體清單，經濟部將查核相關出口", "detail": "上櫃公司德晉列名，該公司稱是前員工的個人行為，將申請移除；經濟部說部分對象已遭台灣檢方起訴。", "source": "台北時報、Yahoo 新聞等多家", "link": "https://www.taipeitimes.com/News/front/archives/2026/12/20/2003869774"},
-   {"headline": "台股 12/18 收 38,437.38 點，一週上漲 4.41%", "detail": "週日無交易；台積電收 2,125 元。12/25 行憲紀念日休市，本週只有四個交易日。", "source": "經濟日報", "link": "https://money.udn.com/money/story/5607/9948911"},
+   {"headline": "台股 12/18 收 38,437.38 點，一週上漲 4.41%；台指期夜盤再漲 842 點", "detail": "週日無交易；台積電收 2,125 元，期貨盤後漲 50 元，但 ADR 下跌 0.56%。12/25 行憲紀念日休市，本週只有四個交易日。", "source": "經濟日報、三立新聞", "link": "https://inews.setn.com/news/1958175"},
    {"headline": "經濟部 12/22 公布 11 月外銷訂單，自估年增 57.6% 至 62.7%", "detail": "若達標是連續第 22 個月成長；10 月是年增 78.3%。", "source": "聯合報", "link": "https://udn.com/news/story/7238/9950783"}
   ]}
  ],
