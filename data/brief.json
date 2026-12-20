@@ -1,27 +1,29 @@
 {
- "date": "2026-12-19",
- "generated_at": "2026-12-19T14:55:00+08:00",
+ "date": "2026-12-20",
+ "generated_at": "2026-12-20T12:30:00+08:00",
  "sections": [
   {"key": "macro", "title": "總經數據與事件", "items": [
-   {"headline": "日本央行升息 1 碼至 1.5%，為 31 年來最高", "detail": "投票 7 比 2，表示會再升息但沒有給時間表；日圓幾乎沒有反應，在 161 附近。", "source": "investingLive、Kitco", "link": "https://investinglive.com/news/investinglive-asia-pacific-market-news-wrap-japan-raises-rates-to-a-31-year-high/"},
-   {"headline": "美國 10 年期公債殖利率 4.99%，前一份存檔是 4.90%", "detail": "30 年期 5.38%；期貨定價 1/27 會議不動 84%、升息 16%，到 2027/7 累計升息 54 bp。", "source": "本站讀數（FRED、期貨定價）", "link": ""},
-   {"headline": "12/23 公布個人所得與支出，克里夫蘭聯準銀行的模型預估核心 PCE 年增 3.36%", "detail": "本站核心 PCE 最新讀數 3.26%，是「核心 PCE 顯著高於目標」這條訊號的依據。", "source": "克里夫蘭聯準銀行 Inflation Nowcasting", "link": ""}
+   {"headline": "12/23 公布 11 月 PCE 與第三季 GDP 第三次估計，是耶誕週最重要的數據", "detail": "克里夫蘭聯準銀行的模型預估核心 PCE 年增 3.36%；本站最新讀數 3.26%，是「核心 PCE 顯著高於目標」這條訊號的依據。", "source": "Schaeffer's、克里夫蘭聯準銀行", "link": "https://www.schaeffersresearch.com/content/news/2026/12/17/the-week-ahead-inflation-gdp-data-close-out-christmas-week"},
+   {"headline": "美國 10 年期公債殖利率 4.99%，仍貼近 5%", "detail": "30 年期 5.38%、10 年實質利率 2.86%，是「10 年實質利率處於限制性水準」這條訊號的來源。", "source": "本站讀數（FRED）", "link": ""},
+   {"headline": "歐洲央行 12/17 升息 1 碼，存款利率 2.75%；日本央行隔天升到 1.5%", "detail": "兩大央行同週升息，全球長端利率少了一個往下的理由。", "source": "歐洲央行、investingLive", "link": "https://stockanalysis.com/news/ecb-raises-rates-december-2026/"}
   ]},
   {"key": "company", "title": "公司新聞", "items": [
-   {"headline": "晶片股領漲，美股走出兩年多來最好的三天；美光股價跌逾 7%", "detail": "AI 晶片與記憶體分歧，牽動台股記憶體族群。", "source": "CP24、Eurasia Business News", "link": "https://www.cp24.com/news/money/2026/12/18/us-futures-mostly-lower-as-ai-related-stocks-slip/"}
+   {"headline": "美光單季營收 636.1 億美元創紀錄，12/18 股價仍跌 6.2%", "detail": "盤中一度跌逾 11%；報導點出新廠啟動成本、出口管制與個人電腦、手機需求偏弱，牽動記憶體供應鏈。", "source": "Motley Fool 等 3 家", "link": "https://www.fool.com/coverage/stock-market-today/2026/12/18/stock-market-today-dec-18-micron-stock-finds-its-footing-after-post-earnings-plunge-despite-record-results/"},
+   {"headline": "Anthropic 洽談約 170 億美元融資購買輝達晶片，輝達 12/17 大漲近 12%", "detail": "談判仍在初步階段，條件可能改變；消息緩解了市場對 AI 買家付款能力的疑慮，帶動晶片股。", "source": "彭博（Yahoo Finance 轉述）", "link": "https://finance.yahoo.com/markets/stocks/articles/anthropic-nvidia-deal-rescues-chip-120402205.html"}
   ]},
   {"key": "geo", "title": "地緣政治", "items": [
-   {"headline": "本週中東油輪遇襲後，布蘭特原油在 90 美元附近", "detail": "傳導路徑：航道風險 → 油價 → 通膨。本站 FRED 的 WTI 讀數 77.73 美元、近一月 −15.5%，有落後。", "source": "Kitco 等 2 家", "link": "https://www.kitco.com/news/off-the-wire/2026-12-18/stock-indexes-more-1-yen-briefly-strengthens-after-boj-hike"}
+   {"headline": "美國把 47 個對象列入出口管制實體清單，多數涉及轉供先進 AI 晶片與伺服器", "detail": "12/18 生效，涵蓋中國、台灣、南韓、新加坡、阿聯等地；傳導路徑是 AI 伺服器的轉口貿易與供應鏈法遵成本。", "source": "Business Standard、台北時報等多家", "link": "https://www.taipeitimes.com/News/front/archives/2026/12/20/2003869774"},
+   {"headline": "伊朗稱又有兩艘油輪在荷莫茲海峽觸雷起火", "detail": "說法未經獨立證實。傳導路徑：航道風險 → 油價 → 通膨；布蘭特 12/17 結算價 89.66 美元，本站 FRED 讀數較落後。", "source": "Investing.com、CNBC", "link": "https://investing.com/news/economy-news/iran-says-two-more-tankers-hit-mines-in-hormuz-raising-risk-of-clash-with-us-5096549"}
   ]},
   {"key": "taiwan", "title": "台灣", "items": [
-   {"headline": "台股 12/18 收 38,437.38 點、漲 170.15 點，成交逾 1 兆元；櫃買指數跌 1.1%", "detail": "盤中一度大漲逾千點後收斂，適逢富時台灣指數季度調整生效。週六無交易。", "source": "中央社、聯合報", "link": "https://www.cna.com.tw/news/afe/202612180287.aspx"},
-   {"headline": "外資轉為買超 207.71 億元，台積電收 2,125 元；記憶體與 PCB 族群承受賣壓", "detail": "", "source": "中央社、Yahoo 股市", "link": "https://udn.com/news/story/7251/9948691"},
-   {"headline": "央行 12/17 升息半碼，重貼現率 2.125%，12/18 起實施並調整房貸信用管制", "detail": "下次理監事會 2027-03-18。", "source": "中央銀行", "link": ""}
+   {"headline": "10 家台灣企業與 2 名個人遭美國列入實體清單，經濟部將查核相關出口", "detail": "上櫃公司德晉列名，該公司稱是前員工的個人行為，將申請移除；經濟部說部分對象已遭台灣檢方起訴。", "source": "台北時報、Yahoo 新聞等多家", "link": "https://www.taipeitimes.com/News/front/archives/2026/12/20/2003869774"},
+   {"headline": "台股 12/18 收 38,437.38 點，一週上漲 4.41%", "detail": "週日無交易；台積電收 2,125 元。12/25 行憲紀念日休市，本週只有四個交易日。", "source": "經濟日報", "link": "https://money.udn.com/money/story/5607/9948911"},
+   {"headline": "經濟部 12/22 公布 11 月外銷訂單，自估年增 57.6% 至 62.7%", "detail": "若達標是連續第 22 個月成長；10 月是年增 78.3%。", "source": "聯合報", "link": "https://udn.com/news/story/7238/9950783"}
   ]}
  ],
- "synthesis": "與本期判斷的交集：10 年期升到 4.99%、布蘭特在 90 美元附近與日本央行升息，方向都與「通膨優先」、偏升息的判定一致。",
+ "synthesis": "與本期判斷的交集：10 年期貼近 5%、荷莫茲油輪接連出事、歐日央行同週升息，方向都與「通膨優先」、偏升息的判定一致。",
  "article": {
-  "us": ["今天美國沒有重大數據或聯準會決議，本站的判定與昨天相同。核心 PCE 年增 3.26%，三月均非農 4.7 萬人，低於損益兩平的 5.8 萬人；10 年期公債殖利率 4.99%，比上一份存檔的 4.90% 上升。期貨定價 1/27 會議有 84% 的機率不動。克里夫蘭聯準銀行的模型預估下一次核心 PCE 年增 3.36%。", "新聞的焦點在日本央行：升息 1 碼至 1.5%，為 31 年來最高，投票 7 比 2，日圓幾乎沒有反應、在 161 附近。晶片股領漲美股，但美光股價跌逾 7%。本週中東油輪遇襲後，布蘭特原油在 90 美元附近。"],
-  "tw": ["今天台灣沒有重大數據或央行決議；央行 12/17 理監事會決議升息半碼，重貼現率由 2% 調至 2.125%，12/18 起實施，下次理監事會在 2027 年 3 月 18 日。國發會 10 月景氣對策信號 40 分，連續第 11 個月紅燈。11 月出口年增 44.8%，11 月 CPI 年增 2.53%。", "台股最後一個交易日 12/18 加權指數收 38,437.38 點，漲 170.15 點，櫃買指數跌 1.1%。外資買超 207.71 億元，台積電收 2,125 元、漲 1.7%；賣壓集中在記憶體與 PCB 族群。"]
+  "us": ["今天美國沒有重大數據或聯準會決議，本站的判定與昨天相同：九宮格在「通膨未解」，政策重心是通膨優先。核心 PCE 年增 3.26%，三月均非農 4.7 萬人，低於損益兩平的 5.8 萬人；10 年期公債殖利率 4.99%。11 月 PCE 在 12/23 公布，克里夫蘭聯準銀行的模型預估核心 PCE 年增 3.36%。", "新聞的焦點在晶片管制與能源航道：美國把 47 個對象列入出口管制實體清單，多數涉及轉供先進 AI 晶片與伺服器。伊朗稱又有兩艘油輪在荷莫茲海峽觸雷起火，說法未經獨立證實。"],
+  "tw": ["今天台灣沒有重大數據或央行決議。央行 12/17 決議升息半碼，重貼現率 2.125%，下次理監事會在 2027 年 3 月 18 日。國發會 10 月景氣對策信號 40 分，連續第 11 個月紅燈；11 月出口年增 44.8%，11 月 CPI 年增 2.53%。台灣各項讀數與上一份存檔相同。", "台股最後一個交易日是 12/18，加權指數收 38,437.38 點、漲 170.15 點，台積電收 2,125 元。新聞的焦點在美國實體清單：10 家台灣企業與 2 名個人入列，經濟部將查核相關出口。"]
  }
 }
