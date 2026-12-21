@@ -1,30 +1,28 @@
 {
- "date": "2026-12-20",
- "generated_at": "2026-12-20T22:00:00+08:00",
+ "date": "2026-12-21",
+ "generated_at": "2026-12-21T09:12:00+08:00",
  "sections": [
   {"key": "macro", "title": "總經數據與事件", "items": [
-   {"headline": "12/23 公布 11 月 PCE 與第三季 GDP 第三次估計，是耶誕週最重要的數據", "detail": "克里夫蘭聯準銀行的模型預估核心 PCE 年增 3.36%；本站最新讀數 3.26%，是「核心 PCE 顯著高於目標」這條訊號的依據。", "source": "FXEmpire、克里夫蘭聯準銀行", "link": "https://www.fxempire.com/forecasts/article/the-week-ahead-pce-inflation-test-follows-stock-market-rebound-1653770"},
-   {"headline": "美國 10 年期公債殖利率 4.99%，仍貼近 5%", "detail": "30 年期 5.38%、10 年實質利率 2.86%，是「10 年實質利率處於限制性水準」這條訊號的來源。", "source": "本站讀數（FRED）", "link": ""},
-   {"headline": "歐洲央行 12/17 升息 1 碼，存款利率 2.75%；日本央行隔天升到 1.5%", "detail": "兩大央行同週升息，全球長端利率少了一個往下的理由。", "source": "歐洲央行、investingLive", "link": "https://stockanalysis.com/news/ecb-raises-rates-december-2026/"}
+   {"headline": "11 月 PCE 與第三季 GDP 最終估計週三（12/23）公布，是耶誕週唯一的重頭數據", "detail": "克里夫蘭聯準銀行的模型預估核心 PCE 年增 3.36%；本站最新讀數 3.26%，是「核心 PCE 顯著高於目標」這條訊號的依據。", "source": "路透（Business Recorder 轉載）、克里夫蘭聯準銀行", "link": "https://www.brecorder.com/news/40454550/wall-street-week-ahead-inflation-data-headlines-holiday-shortened-week-as-investors-hope-for-santa-rally"},
+   {"headline": "美國 10 年期公債殖利率 4.99%，近一月下降 0.11 個百分點", "detail": "10 年實質利率 2.86%，是「10 年實質利率處於限制性水準」這條訊號的來源。", "source": "本站讀數（FRED）", "link": ""},
+   {"headline": "美元指數（廣體）125.16，近一月上升 2.5%", "detail": "讀數停在 12/11；美元走強與聯準會仍在升息的方向一致。", "source": "本站讀數（FRED）", "link": ""}
   ]},
   {"key": "company", "title": "公司新聞", "items": [
-   {"headline": "美光單季營收 636.1 億美元創紀錄，12/18 股價仍跌 6.2%", "detail": "盤中一度跌逾 11%；報導點出新廠啟動成本、出口管制與個人電腦、手機需求偏弱，牽動記憶體供應鏈。", "source": "Motley Fool 等 3 家", "link": "https://www.fool.com/coverage/stock-market-today/2026/12/18/stock-market-today-dec-18-micron-stock-finds-its-footing-after-post-earnings-plunge-despite-record-results/"},
-   {"headline": "Anthropic 洽談約 170 億美元融資購買輝達晶片，輝達 12/17 大漲近 12%", "detail": "談判仍在初步階段，條件可能改變；消息緩解了市場對 AI 買家付款能力的疑慮，帶動晶片股。", "source": "彭博（Yahoo Finance 轉述）", "link": "https://finance.yahoo.com/markets/stocks/articles/anthropic-nvidia-deal-rescues-chip-120402205.html"},
-   {"headline": "那斯達克 100 指數 12/21 開盤前換成分股，五進五出", "detail": "納入 Anthropic、通用汽車、希爾頓、金百利克拉克與 Medline；剔除 CoreWeave、微芯科技、DexCom、Alnylam 與 Old Dominion，追蹤指數的基金要跟著調整持股。", "source": "那斯達克公告", "link": "https://mondovisione.com/news/nasdaq-announces-annual-reconstitution-of-the-nasdaq100-index-20261212/"}
+   {"headline": "那斯達克 100 指數今天開盤前換成分股，Anthropic 等五檔納入、CoreWeave 等五檔剔除", "detail": "追蹤這個指數的基金要跟著調整持股，影響個股短線買賣。", "source": "TalkMarkets、那斯達克公告", "link": "https://talkmarkets.com/article/the-week-ahead-us-inflation-anthropics-nasdaq-100-debut-and-santa-claus-rally-in"}
   ]},
   {"key": "geo", "title": "地緣政治", "items": [
-   {"headline": "美國把 47 個對象列入出口管制實體清單，多數涉及轉供先進 AI 晶片與伺服器", "detail": "12/18 生效，涵蓋中國、台灣、南韓、新加坡、阿聯等地；傳導路徑是 AI 伺服器的轉口貿易與供應鏈法遵成本。", "source": "Business Standard、台北時報等多家", "link": "https://www.taipeitimes.com/News/front/archives/2026/12/20/2003869774"},
-   {"headline": "伊朗稱又有兩艘油輪在荷莫茲海峽觸雷起火", "detail": "說法未經獨立證實；美軍中央司令部曾否認 12/13、12/14 的同類說法。傳導路徑：航道風險 → 油價 → 通膨；布蘭特 12/17 結算價 89.66 美元，本站 FRED 讀數較落後。", "source": "Investing.com、CNBC、Oilprice", "link": "https://investing.com/news/economy-news/iran-says-two-more-tankers-hit-mines-in-hormuz-raising-risk-of-clash-with-us-5096549"}
+   {"headline": "週末波斯灣再傳油輪在船對船轉運時遇襲，WTI 亞洲盤約 80.70 美元", "detail": "報導指波斯灣產油國出口量大致維持在戰前水準；傳導路徑是油價風險溢酬 → 通膨 → 升息預期。", "source": "FXStreet、Seatrade Maritime", "link": "https://www.fxstreet.com/news/wti-remains-below-8100-despite-shipping-attacks-jeddah-drone-strike-supply-risks-202612210056"},
+   {"headline": "胡塞組織宣稱週日攻擊沙烏地吉達港，尚未證實", "detail": "沒有商船受損的報告；紅海航線是沙烏地繞開荷莫茲的出口路徑。", "source": "Seatrade Maritime", "link": "https://www.seatrade-maritime.com/security/four-vessels-hit-in-hormuz-as-houthis-threaten-saudi-ports"}
   ]},
   {"key": "taiwan", "title": "台灣", "items": [
-   {"headline": "10 家台灣企業與 2 名個人遭美國列入實體清單，經濟部將查核相關出口", "detail": "上櫃公司德晉列名，該公司稱是前員工的個人行為，將申請移除；經濟部說部分對象已遭台灣檢方起訴。", "source": "台北時報、Yahoo 新聞等多家", "link": "https://www.taipeitimes.com/News/front/archives/2026/12/20/2003869774"},
-   {"headline": "台股 12/18 收 38,437.38 點，一週上漲 4.41%；台指期夜盤再漲 842 點", "detail": "週日無交易；台積電收 2,125 元，期貨盤後漲 50 元，但 ADR 下跌 0.56%。12/25 行憲紀念日休市，本週只有四個交易日。", "source": "經濟日報、三立新聞", "link": "https://inews.setn.com/news/1958175"},
-   {"headline": "經濟部 12/22 公布 11 月外銷訂單，自估年增 57.6% 至 62.7%", "detail": "若達標是連續第 22 個月成長；10 月是年增 78.3%。", "source": "聯合報", "link": "https://udn.com/news/story/7238/9950783"}
+   {"headline": "台股今天開盤漲 442.33 點至 38,879.71 點，台積電開高", "detail": "上週五（12/18）收 38,437.38 點；永豐投顧估本週區間 3.7 萬到 4 萬點。", "source": "中央社、壹蘋新聞網", "link": "https://www.cna.com.tw/news/afe/202612210012.aspx"},
+   {"headline": "美國實體清單新增 47 個對象，台灣占 12 筆，12/22 刊登聯邦公報", "detail": "被點名的多是貿易與物流業者，涉及轉供 AI 晶片與伺服器。", "source": "台北時報、方格子等多家", "link": "https://vocus.cc/article/6b281394fd89780001f4d13b"},
+   {"headline": "11 月外銷訂單 12/22 公布，經濟部自估年增 57.6% 至 62.7%", "detail": "10 月年增 78.3%，但動向指數 49.0 低於 50。", "source": "聯合報", "link": "https://udn.com/news/story/7238/9950783"}
   ]}
  ],
- "synthesis": "與本期判斷的交集：10 年期貼近 5%、荷莫茲油輪接連出事、歐日央行同週升息，方向都與「通膨優先」、偏升息的判定一致。",
+ "synthesis": "與本期判斷的交集：週末油輪再遇襲讓油價風險溢酬延續，與「通膨優先」的判斷方向一致；週三的 PCE 是對物價訊號的直接檢驗。",
  "article": {
-  "us": ["今天美國沒有重大數據或聯準會決議，本站的判定與昨天相同：九宮格在「通膨未解」，政策重心是通膨優先。核心 PCE 年增 3.26%，三月均非農 4.7 萬人，低於損益兩平的 5.8 萬人；10 年期公債殖利率 4.99%。11 月 PCE 在 12/23 公布，克里夫蘭聯準銀行的模型預估核心 PCE 年增 3.36%。", "新聞的焦點在晶片管制與能源航道：美國把 47 個對象列入出口管制實體清單，多數涉及轉供先進 AI 晶片與伺服器。伊朗稱又有兩艘油輪在荷莫茲海峽觸雷起火，說法未經獨立證實。"],
-  "tw": ["今天台灣沒有重大數據或央行決議。央行 12/17 決議升息半碼，重貼現率 2.125%，下次理監事會在 2027 年 3 月 18 日。國發會 10 月景氣對策信號 40 分，連續第 11 個月紅燈；11 月出口年增 44.8%，11 月 CPI 年增 2.53%。台灣各項讀數與上一份存檔相同。", "台股最後一個交易日是 12/18，加權指數收 38,437.38 點、漲 170.15 點，台積電收 2,125 元。新聞的焦點在美國實體清單：10 家台灣企業與 2 名個人入列，經濟部將查核相關出口。"]
+  "us": ["今天美國沒有重大數據或聯準會決議，本站的判定與昨天相同，仍是「通膨未解」，政策重心在物價。核心 PCE 年增 3.26%，距 2% 目標 1.3 個百分點；三月均非農 4.7 萬人，低於損益兩平約 5.8 萬人；10 年期公債殖利率 4.99%。11 月 PCE 週三公布，克里夫蘭聯準銀行的模型預估核心 PCE 年增 3.36%。", "新聞面，週末波斯灣再傳油輪在船對船轉運時遇襲，WTI 在亞洲盤約 80.70 美元；胡塞組織宣稱攻擊沙烏地吉達港，尚未證實。那斯達克 100 指數今天開盤前換成分股，納入 Anthropic 等五檔。"],
+  "tw": ["今天台灣沒有重大數據或央行決議。國發會 10 月景氣對策信號 40 分，紅燈已連續 11 個月；11 月出口年增 44.8%，其中積體電路年增 56.5%；11 月 CPI 年增 2.53%。央行 12/17 升息半碼，重貼現率 2.125%，下次理監事會在 2027 年 3 月 18 日。", "台股上週五（12/18）收 38,437.38 點，今天開盤漲 442.33 點至 38,879.71 點。美國實體清單新增 47 個對象，台灣占 12 筆，12/22 刊登聯邦公報；11 月外銷訂單同日公布，經濟部自估年增 57.6% 至 62.7%。"]
  }
 }
