@@ -1,0 +1,179 @@
+{
+ "date": "2026-12-22",
+ "written_at": "2026-12-22T11:37:27+08:00",
+ "model": "claude-opus-5-5",
+ "title": "美國會通過晶片管制 台股回落",
+ "lede": "美國眾議院以331票對0票通過AI晶片出口管制法案，連台積電等代工產能如何供應中國都被納入規範，台股今早自千點大漲後回落。中東攻擊推高油價，美國10年期殖利率重回5%之上，美股連四漲。台灣今天下午公布失業率與外銷訂單。",
+ "stories": [
+  {
+   "headline": "美國會通過AI晶片出口管制法案，連代工產能分配也要管",
+   "paragraphs": [
+    "自由時報報導，美國眾議院21日以331票對0票，通過參議院版《2026年出口管制現代化法案》，送交川普簽署。聯合報引述彭博，參院20日凌晨一致通過，內容涵蓋《AI監督法案》、《晶片安全法案》與要求盟友收緊設備管制的《MATCH法案》。",
+    "CNBC報導，法案把對中國等國的最先進AI晶片出口禁令寫進法律，並讓國會能審查、阻擋個別許可。自由時報引述techtarget，申請者須證明出口不排擠供美國市場的代工產能，對中國與澳門的同款晶片出貨量不得超過供美國客戶的50%。"
+   ],
+   "why": [
+    "CNBC報導，立法動能來自輝達執行長黃仁勳的醜聞，以及新加坡公司Megaspeed涉嫌把晶片轉運到中國遭調查；條文原本要放進國防授權法，談判破局後改為單獨表決。聯合報則說國防授權法卡關，是因參院對伊朗戰爭意見分歧。"
+   ],
+   "impact": [
+    "經濟日報指出，法案生效後，輝達能賣多少晶片給大陸、能否動用台積電產能供應大陸都受法律約束，該報認為輝達與設備商營收可能受衝擊。NOWNEWS報導台積電今天開盤2165元、跌30元。TVBS點名川普是否簽署是下一個焦點。"
+   ],
+   "mechanism": "出口管制通常經由限制可銷售市場、改變代工產能分配，以及提高合規成本影響供應鏈；規則細節未定時，一般會以政策不確定性的形式反映在相關類股評價上。",
+   "sources": [
+    {
+     "title": "美國會通過晶片管制法案！輝達銷陸設限、連台積電產能怎麼用也要管",
+     "outlet": "經濟日報",
+     "url": "https://money.udn.com/money/story/5599/9954482"
+    },
+    {
+     "title": "House passes AI export control bills, sending them to Trump amid Nvidia scandal fallout",
+     "outlet": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html"
+    },
+    {
+     "title": "美國AI晶片管制法案懶人包！超嚴格規範重點一次看懂",
+     "outlet": "自由時報",
+     "url": "https://ec.ltn.com.tw/article/breakingnews/5679921"
+    }
+   ]
+  },
+  {
+   "headline": "胡塞攻擊沙國吉贊港、伊朗襲擊油輪，布蘭特逼近91美元",
+   "paragraphs": [
+    "路透21日報導，油價上漲，焦點重回葉門胡塞組織對沙烏地油氣設施的攻擊與中東油輪遇襲。胡塞攻擊沙國吉贊港，1名工人死亡；BusinessMirror指出該港連接沙烏地阿美的碼頭與煉油廠，沙國稱營運未受影響。The Edge報導布蘭特逼近每桶91美元，上週已漲逾6%，WTI站上81美元。"
+   ],
+   "why": [
+    "The Edge報導，伊朗加強攻擊中東航運，美伊戰爭已近第10個月。BusinessMirror說明，美以2月對伊朗開戰後，波斯灣與荷莫茲海峽商船愈來愈常遇襲。路透則指出油價先前一度在4個月低點。"
+   ],
+   "impact": [
+    "The Edge報導，這波升級將考驗華爾街銀行與國際能源署對明年供給過剩的看法，也延續全球通膨壓力。Phillip Nova的Priyanka Sachdeva認為，地緣風險溢價回來得和消失一樣快，但油價要持續走高需要長期且重大的供給中斷證據。報導點名以色列新總理艾森柯特22日與川普會面，伊朗戰爭是重點議題。"
+   ],
+   "mechanism": "油價變動通常先反映在能源項目與整體物價，再經由運輸與原料成本擴散；對石油進口國，也會經由貿易條件影響經常帳與匯率。",
+   "sources": [
+    {
+     "title": "Oil extends advance as Iran steps up tanker attacks in Mideast",
+     "outlet": "The Edge Malaysia",
+     "url": "https://theedgemalaysia.com/node/830452"
+    },
+    {
+     "title": "Houthi Attack on Saudi Port Kills Worker and Injures Two",
+     "outlet": "Perspecta（彙整路透）",
+     "url": "https://perspecta.news/story/houthi-attack-on-saudi-port-kills-worker-and-injures-two-2fa0b5cc-40d5-43be-b83f-09f21f3d356b"
+    },
+    {
+     "title": "Saudi port attacked as Houthis step up strikes on key facilities",
+     "outlet": "BusinessMirror",
+     "url": "https://businessmirror.com.ph/2026/12/21/saudi-port-attacked-as-houthis-step-up-strikes-on-key-facilities/"
+    }
+   ]
+  },
+  {
+   "headline": "美股連四漲，10年期殖利率兩週來首度站上5%",
+   "paragraphs": [
+    "CNBC報導，標普500週一漲0.66%收7,349.16點，是2025年4月以來最好的四天漲勢；那斯達克漲0.52%至25,017.28點，道瓊漲225.20點。雅虎財經報導，10年期公債殖利率兩週來首度升破5%；Quartz整理，10年期21日升至5.011%，2年期4.852%，30年期5.402%。"
+   ],
+   "why": [
+    "CNBC說科技股延續上週後三天的反彈，晶片與資安股領漲。雅虎財經把殖利率上升歸於風險偏好回升。Quartz回顧，10年期從4.15%回到5%之上，背後是伊朗戰爭推升能源價格、聯準會的升息訊號，以及17日進口物價讓殖利率單日上升10個基點。"
+   ],
+   "impact": [
+    "美聯社報導，晶片股漲跌互見，博通漲2.4%，超微跌1.5%、美光跌0.8%；通用汽車加入那斯達克100後漲7.4%；Capital One以每股17美元現金收購Cars.com，後者大漲32%。雅虎財經引述Oxford Economics的John Canavan，他對美債的看法沒有因殖利率上升而改變。"
+   ],
+   "mechanism": "長天期殖利率上升，通常經由提高折現率壓低長存續期資產的評價，並傳導到房貸與公司債的借款成本。",
+   "sources": [
+    {
+     "title": "S&P 500 rises for a fourth session as tech stocks extend rally",
+     "outlet": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/20/stock-market-today-live-updates.html"
+    },
+    {
+     "title": "Stock market today: Dow, S&P 500, Nasdaq rise for 4th straight day to kick off shortened Christmas week",
+     "outlet": "雅虎財經",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-edge-higher-in-kick-off-to-shortened-christmas-trading-week-174326565.html"
+    },
+    {
+     "title": "How the 10-year Treasury yield rose from 4.15% to back above 5%",
+     "outlet": "Quartz",
+     "url": "https://qz.com/how-the-10-year-treasury-yield-rose-from-4-15-to-back-above-5"
+    }
+   ]
+  },
+  {
+   "headline": "台股前一天大漲千點收復月線，今早回測39000點",
+   "paragraphs": [
+    "經濟日報報導，加權指數週一大漲1,083.31點，收39,520.69點，站上月線；台積電漲3.29%、聯發科漲5.51%、台達電漲5.71%，共63檔漲停。聯合新聞網報導今天早盤一度回測39,000點，在39,165點附近整理。"
+   ],
+   "why": [
+    "經濟日報說，週一反彈來自上週五費城半導體指數走揚，沖淡美光財測的衝擊，資安商機也帶動光通訊股。聯合新聞網把今天的回落連到美國通過AI晶片出口管制法案。"
+   ],
+   "impact": [
+    "經濟日報資料顯示，外資台指期淨空單增至107,488口。該報認為年底作帳有利族群輪動，但AI管制讓盤面來回震盪，反彈能否延續要看量。聯合新聞網報導外資回補472億元但空單仍高，並點名聖誕節前最後三個交易日的走勢。"
+   ],
+   "mechanism": "外資現貨買賣通常經由資金進出牽動新台幣匯率與權值股；期貨空單則常作為現貨部位的避險，不一定代表看法轉向。",
+   "sources": [
+    {
+     "title": "12月22日盤前／美 AI 晶片出口管制升級、台股區間震盪 聚焦集團概念股",
+     "outlet": "經濟日報",
+     "url": "https://money.udn.com/money/story/5607/9954535"
+    },
+    {
+     "title": "台股能重返4萬點嗎？外資回補472億空單仍高 美過晶片法台廠影響曝光",
+     "outlet": "聯合新聞網",
+     "url": "https://udn.com/news/story/7251/9954866"
+    },
+    {
+     "title": "【台股開盤】跌296.55點",
+     "outlet": "中央社",
+     "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%96%8B%E7%9B%A4-%E8%B7%8C296-55%E9%BB%9E-010528352.html"
+    }
+   ]
+  }
+ ],
+ "sections": {
+  "us": {
+   "heading": "昨夜美國市場",
+   "paragraphs": [
+    "道瓊工業指數週一收在49,800點，那斯達克與標普500的收盤見要聞三。本站序列的10年期殖利率為4.98%，較上一份的4.99%下降；10年實質殖利率2.84%。VIX為17.39，處於常態區間。",
+    "廣體美元指數最新為125.88，近一月漲2.2%。黃金每盎司3,627美元，近一月漲1.5%；銅每噸13,109美元，近一月跌9.6%。油價見要聞二。"
+   ]
+  },
+  "markets": {
+   "heading": "台股美股",
+   "paragraphs": [
+    "台股今天盤中加權指數39,185點，跌335點、跌0.8%；櫃買指數漲1.0%。台積電2,165元，跌30元、跌1.4%；台達電跌2.7%，鴻海跌0.9%，聯發科跌0.4%，廣達漲0.2%。",
+    "美股大型科技股週一全面收高：Alphabet漲2.7%，亞馬遜漲2.0%，微軟漲1.5%，Meta漲1.4%，蘋果漲1.3%，輝達漲0.2%。"
+   ]
+  },
+  "watch": {
+   "heading": "今天要看什麼",
+   "paragraphs": [
+    "美國今天沒有重大數據。台灣下午16:00，主計總處公布11月失業率（10月為3.35%），經濟部公布11月外銷訂單（10月年增78.3%，動向指數49.0）。",
+    "下一次CPI的模型預估（克里夫蘭聯準銀行 Inflation Nowcasting）為年增3.44%、核心2.93%；核心PCE年增3.36%。第四季模型預估（亞特蘭大聯準銀行 GDPNow）為年化季增1.5%。期貨定價顯示1/27會議不變84%、升息16%，到2027/7累計升息54 bp。"
+   ]
+  },
+  "verdict": {
+   "heading": "本站判定",
+   "paragraphs": [
+    "本站判定沒有變：九宮格仍是「通膨未解」（就業 中 × 通膨 高），政策重心通膨優先，傾向偏升息（score 5）。訊號共11條，偏升息5、偏降息4、中性2，沒有新增或消失的訊號。",
+    "關鍵讀數只有利率類小幅變動：10年期4.98%（原4.99%）、10年實質2.84%（原2.86%）、10減2利差0.17個百分點（原0.18）、衰退風險刻度55.89（原55.96）；核心PCE 3.26%、核心CPI 2.89%、失業率4.00%等與上一份相同。"
+   ]
+  }
+ },
+ "session": {
+  "us_date": "2026-12-21",
+  "overnight": true
+ },
+ "checks": {
+  "numbers": 68,
+  "sources": 12,
+  "searches": 6
+ },
+ "usage": {
+  "requests": 1,
+  "input_tokens": 28,
+  "output_tokens": 24779,
+  "cache_creation_input_tokens": 61321,
+  "cache_read_input_tokens": 417298,
+  "web_search_requests": 6,
+  "attempts": 1,
+  "cost_usd": 0.9458
+ }
+}
