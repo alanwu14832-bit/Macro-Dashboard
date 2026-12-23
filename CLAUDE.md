@@ -208,7 +208,7 @@ ZIP 要用 `http.get_bytes()`，不是 `get()`——後者會把二進位解成 
 
 - **決議的真相是聯準會自己的聲明**（`fomc_text.latest_decision`），不是 FRED。
   RSS 只快取 30 分鐘；動詞與前後兩次的利率區間對不上就當作讀不出，不猜。
-- 建置時先用聲明校正政策利率（`fomc.reconcile_policy`），所有模組才讀它。
+- 建置與每日摘要都先用聲明校正政策利率（`fomc.reconcile_policy`），所有模組才讀它。
   補上的點在序列 meta 標 `patched_from`，頁面要寫「依聲明，FRED 尚未更新」；
   FRED 補上後以 FRED 為準，不一致時保留 FRED 並印警告。
 - **會後一週內，總覽的「今天」一定有決議或決議遺漏**
