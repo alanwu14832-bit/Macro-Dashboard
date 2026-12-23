@@ -79,7 +79,9 @@ def _pending(name: str, state: dict, at: datetime, now: datetime, href: str,
         }
     when = "今晚公布" if at.date() == today and at.hour >= 18 else f"台北 {at.month}/{at.day} {at:%H:%M} 公布"
     return {
-        "kind": "policy", "policy": "待公布", "today": at.date() in (today, today + timedelta(days=1)),
+        # 還沒公布的一律算今天：不算今天的會被列到「本週稍早」，那裡只放已經發生的事。
+        # 提前多久開始列，由 fomc.decision_states 與 cbc_board.decision_states 決定。
+        "kind": "policy", "policy": "待公布", "today": True,
         "sev": "medium", "tag": f"{name}　{when}", "title": f"{name}利率決議",
         "detail": _built_note(now), "href": href, "at": at,
     }
