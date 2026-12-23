@@ -16,11 +16,8 @@ CURVE = [
     ("DGS7", "7Y", 7), ("DGS10", "10Y", 10), ("DGS20", "20Y", 20), ("DGS30", "30Y", 30),
 ]
 
-SPREADS = [
-    ("BAMLC0A1CAAA", "AAA"), ("BAMLC0A0CM", "投資級"),
-    ("BAMLC0A4CBBB", "BBB"), ("BAMLH0A0HYM2", "高收益"),
-    ("BAMLEMCBPIOAS", "新興市場"),
-]
+# 公司債利差：聯準會自己的檔案，月資料（sources/credit.py 有為什麼不用 ICE 的說明）
+CREDIT = [("GZ_SPREAD", "公司債利差"), ("EBP", "超額債券溢酬")]
 
 
 def yield_curve(bundle: Bundle) -> dict:
@@ -127,43 +124,47 @@ def long_end_decomposition(bundle: Bundle) -> dict:
 
 
 def credit(bundle: Bundle) -> dict:
-    """信用利差與其歷史百分位 — 壓力已經反映多少。"""
+    """公司債利差與它在十年裡的位置。月資料，「近幾個月」照日曆找，不往回數筆數。"""
     rows = []
-    for series_id, name in SPREADS:
+    for series_id, name in CREDIT:
         s = bundle[series_id]
         if not s:
             continue
+
+        def change(months: int, s=s):
+            before = s.months_ago(months)
+            return s.last - before if before is not None else None
+
         rows.append({
             "id": series_id, "name": name, "value": s.last,
-            "chg_1m": (s.last - _lookback(s, 21)) if (s.last is not None and _lookback(s, 21) is not None) else None,
-            "chg_3m": (s.last - _lookback(s, 63)) if (s.last is not None and _lookback(s, 63) is not None) else None,
-            "pct10y": s.percentile_rank(10),
-            "z10y": s.zscore(10),
+            "chg_1m": change(1), "chg_3m": change(3),
+            "pct10y": s.percentile_rank(10), "z10y": s.zscore(10),
             "series": s,
         })
-    hy = bundle["BAMLH0A0HYM2"]
     return {
         "rows": rows,
-        "hy_series": hy,
-        "ig_series": bundle["BAMLC0A0CM"],
+        "as_of": bundle["GZ_SPREAD"].last_date,
+        "spread_series": bundle["GZ_SPREAD"],
+        "ebp_series": bundle["EBP"],
         "verdict": _credit_verdict(rows),
     }
 
 
+def _rank_word(rank: float) -> str:
+    return ("處在十年低檔" if rank < 20 else "偏低" if rank < 40
+            else "在十年中位附近" if rank < 60 else "偏高" if rank < 80 else "處在十年高檔")
+
+
 def _credit_verdict(rows: list[dict]) -> str:
-    ranks = [r["pct10y"] for r in rows if r["pct10y"] is not None]
-    if not ranks:
+    """兩個數字各講各的，不取平均：利差可以偏低、同時扣掉違約風險後的溢酬偏高。"""
+    ranks = {r["id"]: r["pct10y"] for r in rows if r["pct10y"] is not None}
+    if "GZ_SPREAD" not in ranks:
         return "資料不足"
-    avg = sum(ranks) / len(ranks)
-    if avg < 20:
-        return "利差處在十年低檔，市場幾乎沒有反映壓力"
-    if avg < 40:
-        return "利差偏低，壓力反映有限"
-    if avg < 60:
-        return "利差在十年中位附近"
-    if avg < 80:
-        return "利差偏高，市場已反映一定壓力"
-    return "利差處在十年高檔，壓力反映充分"
+    text = f'公司債利差{_rank_word(ranks["GZ_SPREAD"])}（十年第 {ranks["GZ_SPREAD"]:.0f} 百分位）'
+    if "EBP" in ranks:
+        text += (f'；扣掉預期違約之後的超額溢酬{_rank_word(ranks["EBP"])}'
+                 f'（第 {ranks["EBP"]:.0f} 百分位）')
+    return text
 
 
 def financial_conditions(bundle: Bundle) -> dict:
@@ -246,11 +247,12 @@ def health_checks(bundle: Bundle, shape: dict, decomp: dict,
         add("10 年期減政策利率", "normal", f'{decomp["ten_minus_policy"]:+.2f} pp',
             "含未來短率預期與期限溢酬，本站拆不開")
 
-    hy = next((r for r in credit_data["rows"] if r["name"] == "高收益"), None)
-    if hy and hy["value"] is not None:
-        state = "alert" if hy["value"] > 5.0 else "watch" if hy["value"] > 3.5 else "normal"
-        add("高收益利差", state, f"{hy['value']:.2f}%",
-            f"十年百分位 {hy['pct10y']:.0f}%" if hy["pct10y"] is not None else "")
+    spread = next((r for r in credit_data["rows"] if r["id"] == "GZ_SPREAD"), None)
+    if spread and spread["pct10y"] is not None:
+        rank = spread["pct10y"]
+        state = "alert" if rank >= 90 else "watch" if rank >= 75 else "normal"
+        add("公司債利差", state, f"{spread['value']:.2f}%",
+            f"十年第 {rank:.0f} 百分位（{credit_data['as_of'].month} 月，聯準會月資料）")
 
     if fci.get("nfci") is not None:
         state = "alert" if fci["nfci"] > 0.5 else "watch" if fci["nfci"] > 0 else "normal"

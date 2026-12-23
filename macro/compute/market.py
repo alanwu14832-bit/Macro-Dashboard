@@ -237,7 +237,9 @@ RISK_WEIGHTS = [("vix", 0.30), ("credit", 0.30), ("dollar", 0.20), ("stock_bond"
 def risk_appetite(bundle: Bundle, sb: dict) -> dict:
     """把散在各處的風險定價收斂成一個刻度。
 
-    VIX 與高收益利差取十年百分位反轉（利差低 = 市場不擔心違約 = 偏貪婪）；
+    VIX 與信用壓力取十年百分位反轉（信用壓力低 = 市場不擔心違約 = 偏貪婪）；
+    信用壓力是 OFR 金融壓力指數的信用分項。2026-12-23 以前用 ICE 的高收益利差，
+    它在 FRED 上只剩三年，「十年百分位」其實是三年百分位（見 sources/credit.py）。
     美元取近三月變化的十年百分位反轉（美元急升 = 避險資金流 = 偏恐慌）；
     股債相關性直接線性映射（正相關 = 成長主導 = 風險偏好有支撐）。
     """
@@ -250,12 +252,12 @@ def risk_appetite(bundle: Bundle, sb: dict) -> dict:
             parts.append({"key": "vix", "name": "VIX 波動率",
                           "reading": f"{vix.last:.1f}", "score": 100.0 - pct})
 
-    hy = bundle["BAMLH0A0HYM2"]
-    if hy.last is not None:
-        pct = hy.percentile_rank(10)
+    stress = bundle["OFR_CREDIT"]
+    if stress.last is not None:
+        pct = stress.percentile_rank(10)
         if pct is not None:
-            parts.append({"key": "credit", "name": "高收益利差",
-                          "reading": f"{hy.last:.2f}%", "score": 100.0 - pct})
+            parts.append({"key": "credit", "name": "信用壓力（OFR）",
+                          "reading": f"{stress.last:+.2f}", "score": 100.0 - pct})
 
     dxy = bundle["DTWEXBGS"]
     if dxy:
@@ -313,12 +315,12 @@ def health_checks(bundle: Bundle, vol: dict, sb: dict, rr: dict) -> list[dict]:
         add("標普距一年高點", state, f"{drawdown:+.1f}%",
             "已進入修正區間" if drawdown < -10 else "")
 
-    hy = bundle["BAMLH0A0HYM2"]
-    if hy.last is not None and vix.last is not None:
-        pct_hy = hy.percentile_rank(10)
+    stress = bundle["OFR_CREDIT"]
+    if stress.last is not None and vix.last is not None:
+        pct_credit = stress.percentile_rank(10)
         pct_vix = vix.percentile_rank(10)
-        if pct_hy is not None and pct_vix is not None:
-            gap = pct_hy - pct_vix
+        if pct_credit is not None and pct_vix is not None:
+            gap = pct_credit - pct_vix
             state = "watch" if abs(gap) > 30 else "normal"
             add("信用 vs 股市風險定價", state, f"差 {gap:+.0f} 個百分位",
                 "信用市場比股市更緊張" if gap > 30

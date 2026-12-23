@@ -44,7 +44,7 @@ def render(ctx: dict, signals: list[dict]) -> str:
             f'<div class="hero-figure">{fmt(risk["score"], 0)}'
             f'<span style="font-size:.3em;color:var(--ink-muted)"> /100　{esc(risk["label"])}</span></div>'
             + table(["組成", "讀數", "風險偏好分數"], rows)
-            + callout("固定規則的加權平均：VIX 與高收益利差取十年百分位反轉"
+            + callout("固定規則的加權平均：VIX 與信用壓力（OFR 金融壓力指數的信用分項）取十年百分位反轉"
                       "（各 30%），美元近三月變化取百分位反轉（20%），"
                       "股債相關性線性映射（20%）。高 = 貪婪、低 = 恐慌，"
                       "同一份資料永遠算出同一個分數，可拿去跟存檔比對。")

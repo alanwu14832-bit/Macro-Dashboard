@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 
 from . import catalogue
 from .series import Series, EMPTY
-from .sources import fred
+from .sources import credit, fred
 
 
 @dataclass
@@ -51,6 +51,10 @@ def load(groups: list[str] | None = None, *, verbose: bool = True,
         bundle.add(series_id, s)
         if verbose and (i % 25 == 0 or i == total):
             print(f"  資料載入 {i}/{total}", flush=True)
+    # 公司債利差不在 FRED 目錄裡，直接讀聯準會與 OFR 的檔案（sources/credit.py）
+    if not groups or "rates" in groups:
+        for series_id, s in credit.load(ttl=ttl).items():
+            bundle.add(series_id, s)
     if verbose and bundle.missing:
         print(f"  ⚠ 缺漏 {len(bundle.missing)} 檔：{', '.join(bundle.missing)}", flush=True)
     return bundle

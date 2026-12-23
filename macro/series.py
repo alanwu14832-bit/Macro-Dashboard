@@ -264,7 +264,19 @@ class Series:
         mu = self.mean()
         return math.sqrt(sum((x - mu) ** 2 for x in self.values) / (len(self.values) - 1))
 
+    def covers(self, years: float) -> bool:
+        """歷史夠不夠長，能不能說「N 年」。容許短一成（標普的 FRED 序列是 9.99 年）。
+
+        2026-12 以前沒有這一關：FRED 把 ICE 的利差指數砍到只剩三年，頁面照樣寫
+        「十年第 93 百分位」，而那個利差放回十年裡其實偏低。
+        """
+        if len(self.dates) < 2:
+            return False
+        return (self.dates[-1] - self.dates[0]).days >= years * 365.25 * 0.9
+
     def zscore(self, lookback_years: float = 10) -> Number:
+        if not self.covers(lookback_years):
+            return None
         window = self.last_years(lookback_years)
         mu, sd = window.mean(), window.stdev()
         if mu is None or not sd:
@@ -273,7 +285,7 @@ class Series:
 
     def percentile_rank(self, lookback_years: float = 10) -> Number:
         window = self.last_years(lookback_years)
-        if len(window) < 5 or self.last is None:
+        if len(window) < 5 or self.last is None or not self.covers(lookback_years):
             return None
         below = sum(1 for x in window.values if x <= self.last)
         return below / len(window) * 100.0
