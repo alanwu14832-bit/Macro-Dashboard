@@ -2060,6 +2060,34 @@ html.still .enter { opacity: 1; transform: none; transition: none; }   /* ?still
 .pg .mb-src a span { color: var(--ink-muted); }
 .pg .dd-item[aria-current="page"] .dd-title::after { content: "　本期"; font-weight: var(--w-regular); color: var(--ink-muted); font-size: var(--t-13); }
 .pg .dd-prose h3 { font-family: var(--ming); font-size: var(--t-18); }
+/* 台灣資本市場：籌資條件一列講一種做法；月曆的橫條兩欄共用一把尺，數字在前、橫條只是輔助 */
+.pg .cap-way {
+  display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: var(--s05) var(--gap);
+  padding: var(--s3) 0; border-bottom: 1px solid var(--hair);
+}
+.pg .cap-way h3 { grid-row: span 2; font-family: var(--ming); font-size: var(--t-16); line-height: var(--lead-ui); font-weight: var(--w-bold); }
+.pg .cap-way p { margin: 0; font-size: var(--t-14); line-height: var(--lead-ui); }
+.pg .cap-way p + p { font-size: var(--t-13); color: var(--ink-2); }
+.pg .cap-cal { table-layout: fixed; }
+.pg .cap-cal th:first-child { width: 9em; }
+.pg .cap-bar { display: grid; grid-template-columns: 3.6em 3em minmax(0, 1fr); align-items: center; column-gap: var(--s2); }
+.pg .cap-bar b { text-align: right; font-family: var(--serif); font-size: var(--t-15); font-variant-numeric: lining-nums tabular-nums; font-weight: var(--w-semibold); }
+.pg .cap-bar small { color: var(--ink-2); }
+.pg .cap-bar i { height: 9px; width: calc(var(--w) * 1%); min-width: 1px; background: var(--ink-2); }
+.pg .cap-seg { margin-left: .4em; font-size: var(--t-13); color: var(--ink-2); }
+.pg .cap-nw { white-space: nowrap; }
+.pg .cap-wide { display: inline-block; min-width: 13em; }
+.pg .cap-h { margin: var(--s6) 0 var(--s2); font-family: var(--ming); font-size: var(--t-16); font-weight: var(--w-bold); }
+.pg .cap-src { margin: 0; padding-left: 1.2em; font-size: var(--t-14); line-height: var(--lead-body); }
+.pg .cap-src + .cap-src { margin-top: var(--s3); }
+@media (max-width: 699px) {
+  .pg .cap-way { grid-template-columns: minmax(0, 1fr); }
+  .pg .cap-way h3 { grid-row: auto; }
+  .pg .cap-cal th:first-child { width: 5.6em; }
+  .pg .cap-cal small.muted { display: block; }
+  .pg .cap-bar { grid-template-columns: auto 1fr; justify-items: start; row-gap: var(--s05); }
+  .pg .cap-bar i { grid-column: 1 / -1; height: 6px; }
+}
 @media (max-width: 699px) {
   .pg .signal .headline { font-size: var(--t-16); }
   .pg .dd-prose { font-size: var(--t-15); line-height: var(--lead-prose); }
