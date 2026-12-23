@@ -1,6 +1,6 @@
 {
  "date": "2026-12-24",
- "generated_at": "2026-12-24T02:18:26+08:00",
+ "generated_at": "2026-12-24T07:36:13+08:00",
  "signals": [
   {
    "key": "core_pce_above_target",
@@ -71,7 +71,7 @@
    "headline": "10年實質利率處於限制性水準",
    "direction": "dovish",
    "severity": "medium",
-   "evidence": "10年實質利率 2.87%",
+   "evidence": "10年實質利率 2.86%",
    "module": "利率"
   },
   {
@@ -115,10 +115,10 @@
   "core_pce": 3.4130791517159587,
   "supercore": 3.558642438515114,
   "ten_year": 5.02,
-  "real_ten_year": 2.87,
+  "real_ten_year": 2.86,
   "policy_upper": 4.25,
-  "curve_10_2": 0.15999999999999925,
-  "recession_gauge": 54.803693346885105,
+  "curve_10_2": 0.16999999999999993,
+  "recession_gauge": 54.79880659506056,
   "composite_labor": -0.8916902554270623
  },
  "readings_tw": {
@@ -135,6 +135,6 @@
  "as_of": {
   "labor": "2026-11-01",
   "inflation": "2026-11-01",
-  "rates": "2026-12-21"
+  "rates": "2026-12-22"
  }
 }
