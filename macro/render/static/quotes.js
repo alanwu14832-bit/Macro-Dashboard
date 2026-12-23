@@ -4,53 +4,100 @@
  * 頁面上每個報價欄位都帶 data-quote="代號" 與 data-field="price|change|..."，
  * 這支腳本向 /api/quotes（serverless function 代理）拿新報價後就地換掉數字。
  *
+ * 狀態列只講這一輪真的發生的事，三種結果的寫法都不一樣：
+ *   全部拿到  已更新 10:13:42　·　台股每 5 秒
+ *   一部分    只拿到 53／100 檔……沒拿到的那幾格畫虛線，寫明停在幾點
+ *   完全沒有  沒拿到新報價……寫明現在顯示的是哪個時間的數字
+ * 代理回 HTTP 200 不等於拿到報價：2026-12-23 證交所塞車，代理每次都回 200 加空清單，
+ * 頁面照樣寫「已更新」，讀者看到的其實是建置快照。
+ *
+ * 「沒有變化」（收盤、假日）跟「沒有拿到」也是兩回事：都會放慢，但要說清楚是哪一種。
+ *
+ * 燈號只有一個意思：畫面上的數字現在是活的。頁面送出來時就是灰的（沒有 JS 也不會說謊），
+ * 拿到盤中的報價才亮；收盤、放慢、沒拿到都是灰的；只拿到一部分是空心的。
+ *
  * 沒有 /api/quotes 時（本機用 python http.server 預覽、或部署到不支援
- * functions 的主機）會安靜停用，頁面就維持建置時烤進去的快照——不顯示
- * 錯誤，也不會讓使用者誤以為數字有在更新。
+ * functions 的主機）停止輪詢，頁面維持建置時烤進去的快照並註明。
  * ========================================================================== */
 (() => {
   "use strict";
 
   const root = document.querySelector("[data-quotes-live]");
   if (!root) return;
+  const status = document.getElementById("quote-status");
 
   // 兩種節奏。台股 5 秒——證交所 MIS 每 5 秒對外發布一次行情快照，
   // 這是它公開資料的即時上限，再快也只會拿到同一筆。
   // 美股與新興市場 45 秒——頁面上有四十幾個非台股代號，而 Finnhub
   // 免費層是每分鐘 60 次呼叫，45 秒是單一訪客不超額的最短間隔。
-  const TW_REFRESH_MS = 5_000;
-  const OTHER_REFRESH_MS = 45_000;
-  const status = document.getElementById("quote-status");
+  //
+  // idleMax：連兩輪完全沒有任何欄位變化（收盤、週末、假日）就把間隔加倍，
+  // 一路放慢到這裡；一偵測到變化立刻回到基本節奏。台股一天只有 4.5 小時盤中，
+  // 這一招把其餘 19.5 小時的呼叫量砍掉九成以上，而且不用維護交易日曆。
+  // retryMax：沒拿到、或盤中卻停住不動時的上限。低得多——來源恢復了要很快接上。
+  // fresh：最新一筆報價超過這麼久，就算來源說還在盤中，數字也不是活的
+  // （平常台股落後 5–15 秒；2026-12-23 塞車時證交所給的報價落後到三四分鐘）。
+  const GROUPS = {
+    tw: { param: "tw", name: "台股", base: 5_000, idleMax: 90_000, retryMax: 30_000, fresh: 60_000 },
+    other: { param: "us", name: "美股", base: 45_000, idleMax: 300_000, retryMax: 300_000, fresh: 180_000 },
+  };
+  // 代理自己 12 秒就會放棄。再等下去只可能是這一段連線斷了（手機換網路時請求會懸著），
+  // 不設上限的話燈會一直亮著等
+  const ASK_MS = 20_000;
 
-  // 自選清單的列是動態生成的，所以 cells 與符號清單要能重收集
-  let cells = [], twSymbols = [], otherSymbols = [];
+  const pace = {};
+  for (const kind of Object.keys(GROUPS)) {
+    pace[kind] = { wait: GROUPS[kind].base, idle: 0, misses: 0,
+                   timer: null, busy: false, again: false, round: null };
+  }
+
+  // 自選清單的列是動態生成的，所以 cells 與代號清單要能重收集
+  let cells = [];
+  const symbols = { tw: [], other: [] };
+  const groupOf = (cell) => (cell.dataset.market === "tw" ? "tw" : "other");
+  const kinds = () => Object.keys(GROUPS).filter((kind) => symbols[kind].length);
   function recollect() {
     cells = [...document.querySelectorAll("[data-quote]")];
-    twSymbols = [...new Set(cells.filter(c => c.dataset.market === "tw")
-                                 .map(c => c.dataset.quote))];
-    otherSymbols = [...new Set(cells.filter(c => c.dataset.market !== "tw")
-                                    .map(c => c.dataset.quote))];
+    const of = (kind) => [...new Set(cells.filter((c) => groupOf(c) === kind)
+                                          .map((c) => c.dataset.quote))];
+    symbols.tw = of("tw");
+    // ^ 開頭的原始指數不在供應商的免費層，問了一定沒有；頁面上的說明寫明它們維持快照
+    symbols.other = of("other").filter((s) => !s.startsWith("^"));
   }
   recollect();
   if (!cells.length && !document.querySelector("[data-watchlist]")) return;
 
-  let failures = 0;
-  let disabled = false;
-  // 兩個群組各自輪詢，狀態列要合起來講，所以記住彼此的最新狀態
-  const state = { provider: null, notSupported: false };
+  // 畫面上每一檔的數字是幾點的報價：先是建置時寫進頁面的，拿到新的就換掉。
+  // 用報價自己的時間，不用建置時間——建置那一輪也可能沒抓到、拿更早的補上
+  // （2026-12-23 10:42 那次建置，100 檔裡有 80 檔其實是 09:19–09:40 的報價）。
+  const quotedAt = new Map(Object.entries(
+    JSON.parse(document.getElementById("quote-times")?.textContent || "{}"))
+    .map(([symbol, when]) => [symbol, Date.parse(when)]));
+  const builtAt = Date.parse(root.dataset.built);
+  const updated = new Set();                 // 開頁之後由代理更新過的
+  const listed = new Set(cells.map((c) => c.dataset.quote));   // 頁面自己列的，一定存在
 
-  // 自適應節奏：連兩輪完全沒有任何欄位變化（收盤、週末、假日）就把
-  // 間隔加倍，一路放慢到上限；一偵測到變化立刻回到基本節奏。
-  // 台股一天只有 4.5 小時盤中，這一招把其餘 19.5 小時的呼叫量
-  // 砍掉九成以上，而且不用維護交易日曆——假日自己會慢下來。
-  const CADENCE = {
-    tw:    { base: TW_REFRESH_MS,    max: 90_000 },
-    other: { base: OTHER_REFRESH_MS, max: 300_000 },
-  };
-  const pace = {
-    tw:    { wait: CADENCE.tw.base,    idle: 0, timer: null },
-    other: { wait: CADENCE.other.base, idle: 0, timer: null },
-  };
+  let strikes = 0;
+  let answered = false;                      // 代理有沒有好好回過話
+  let disabled = false;
+
+  // 時間一律寫台北的（+8，沒有日光節約）：更新時間、報價時間、建置時間會出現在同一句裡
+  const taipei = (ms) => new Date(ms + 8 * 3_600_000).toISOString();
+  const clock = (ms) => taipei(ms).slice(11, 19);
+
+  /** 一組時間 → 「09:19–10:38」；不是今天的，前面加上日期。 */
+  function span(times) {
+    const sorted = times.filter(Number.isFinite).sort((a, b) => a - b);
+    if (!sorted.length) return "時間不明";
+    const write = (ms, today) => {
+      const [day, time] = taipei(ms).split("T");
+      return (day === today ? "" : `${day.slice(5).replace("-", "/")} `) + time.slice(0, 5);
+    };
+    const first = sorted[0], last = sorted[sorted.length - 1];
+    const from = write(first, taipei(Date.now()).slice(0, 10));
+    const to = write(last, taipei(first).slice(0, 10));
+    return from.endsWith(to) ? from : `${from}–${to}`;
+  }
 
   const fmt = (value, digits) =>
     value === null || value === undefined || Number.isNaN(value)
@@ -137,104 +184,184 @@
     return changed;
   }
 
-  function report(text, kind = "") {
-    if (!status) return;
-    status.textContent = text;
-    status.className = "quote-status" + (kind ? " " + kind : "");
+  /* --------------------------------------------------- 狀態列與燈號 ---- */
+
+  const seconds = (ms) => `${ms / 1000} 秒`;
+
+  /** 這幾檔現在畫面上的數字是什麼時候的。 */
+  function showing(list) {
+    const known = list.filter((s) => quotedAt.has(s));     // 剛加進自選、還沒拿到過的不算
+    const when = span(known.map((s) => quotedAt.get(s)));
+    const old = known.filter((s) => !updated.has(s)).length;
+    const built = `${span([builtAt])} 的建置快照`;
+    if (old === known.length) return `現在顯示的是 ${built}，報價時間 ${when}`;
+    if (!old) return `現在顯示的是稍早拿到的報價（${when}）`;
+    return `現在顯示的報價停在 ${when}，其中 ${old} 檔是 ${built}`;
   }
 
-  function stopTimers() {
-    for (const p of Object.values(pace)) {
-      clearTimeout(p.timer);
-      p.timer = null;
+  /** 一組報價的狀態：[要讀者先看到的那句, 其餘]。正常時沒有前面那句。 */
+  function line(kind) {
+    const { name, base } = GROUPS[kind], { round, wait } = pace[kind];
+    if (!round) return null;                 // 還沒問完第一輪：維持頁面送出來的那句
+    const { at, got, missing, absent, why, newest, live, session } = round;
+    const retry = `${seconds(wait)}後再試`, last = `最後報價 ${span([newest])}`;
+
+    if (!got) {
+      return ["沒拿到新報價", `：${why}（${clock(at)} 試過，${retry}）。${showing(symbols[kind])}。`];
+    }
+    if (missing.length) {
+      const known = missing.filter((s) => quotedAt.has(s));
+      const rest = known.length
+        ? `畫虛線的 ${missing.length} 檔停在 ${span(known.map((s) => quotedAt.get(s)))}`
+        : `另外 ${missing.length} 檔還沒有報價`;
+      return [`只拿到 ${got}／${got + missing.length} 檔`,
+              `（${clock(at)}${live ? "" : `，${last}`}）：${why}。${rest}，${retry}。`];
+    }
+
+    // 全部拿到。燈沒亮的時候一定要說為什麼
+    const note = wait > base ? (session ? `${last}，沒有變化，自動放慢` : "盤外沒有變化，自動放慢")
+               : live ? "" : last;
+    const via = kind === "other" && round.provider ? `　·　美股經 ${round.provider}` : "";
+    const none = absent.length ? `　·　沒有 ${absent.join("、")} 這個代號的報價` : "";
+    return ["", `已更新 ${clock(at)}${via}　·　${name}每 ${seconds(wait)}`
+                + (note ? `（${note}）` : "") + none];
+  }
+
+  function report(parts) {
+    if (!status) return;
+    status.textContent = "";
+    parts.forEach(([lead, text], i) => {
+      if (i) status.append("　·　");
+      if (lead) {
+        const strong = document.createElement("strong");
+        strong.textContent = lead;
+        status.append(strong);
+      }
+      status.append(text);
+    });
+  }
+
+  /** 燈：亮＝數字是活的；空心＝有一部分是活的；灰＝不是（沒拿到、收盤、放慢、還沒問）。 */
+  function lamp(state) {
+    root.classList.toggle("is-static", state === "off");
+    root.classList.toggle("is-partial", state === "part");
+  }
+
+  function show() {
+    const lines = kinds().map(line).filter(Boolean);
+    if (lines.length) report(lines);
+    const lit = kinds().filter((kind) => pace[kind].round?.live
+                                         && pace[kind].wait <= GROUPS[kind].base);
+    lamp(!lit.length ? "off"
+         : lit.some((kind) => pace[kind].round.missing.length) ? "part" : "on");
+  }
+
+  /** 沒拿到的那幾格旁邊就是剛更新的數字，不標出來會被當成同一個時間的。 */
+  function markOld(kind, missing) {
+    const old = new Set(missing);
+    for (const cell of cells) {
+      if (groupOf(cell) === kind) cell.classList.toggle("q-old", old.has(cell.dataset.quote));
+    }
+    if (kind !== "tw") return;
+    for (const tile of document.querySelectorAll("[data-heat]")) {
+      tile.classList.toggle("q-old", old.has(tile.dataset.heat));
     }
   }
 
-  function schedule(kind, delay) {
-    clearTimeout(pace[kind].timer);
-    pace[kind].timer = setTimeout(() => refresh(kind), delay ?? pace[kind].wait);
+  /* --------------------------------------------------------- 輪詢 ------ */
+
+  function stopTimers() {
+    for (const p of Object.values(pace)) clearTimeout(p.timer);
   }
 
-  function startTimers() {
-    if (twSymbols.length) schedule("tw");
-    if (otherSymbols.length) schedule("other");
+  function schedule(kind, delay = pace[kind].wait) {
+    clearTimeout(pace[kind].timer);
+    if (disabled || document.hidden) return;          // 分頁在背景時不必一直打 API
+    pace[kind].timer = setTimeout(() => refresh(kind), delay);
+  }
+
+  /** 問一次代理。拿不到就回 { why }；noProxy 表示這個環境根本沒有代理。 */
+  async function ask(kind, list) {
+    const query = new URLSearchParams({ [GROUPS[kind].param]: list.join(",") });
+    let response;
+    try {
+      response = await fetch("/api/quotes?" + query,
+                             { cache: "no-store", signal: AbortSignal.timeout?.(ASK_MS) });
+    } catch {
+      return { why: navigator.onLine === false ? "這台裝置沒有網路" : "連不上本站的報價代理" };
+    }
+    if (response.ok) {
+      try { return await response.json(); } catch { return { noProxy: true }; }
+    }
+    return response.status === 404 ? { noProxy: true }
+         : { why: `本站的報價代理回了 HTTP ${response.status}` };
   }
 
   async function refresh(kind) {
-    if (disabled) return;
-    const params = new URLSearchParams();
-    if (kind === "tw") params.set("tw", twSymbols.join(","));
-    else params.set("us", otherSymbols.join(","));
+    const p = pace[kind], list = symbols[kind];
+    // 上一輪還沒回來就不再送。塞車時一輪要十幾秒，照 5 秒的節拍硬送會變成兩條輪詢
+    // 同時跑，只是在幫證交所更塞。
+    if (disabled || p.busy || !list.length) return;
+    p.busy = true;
+    clearTimeout(p.timer);
+    const payload = await ask(kind, list);
+    p.busy = false;
 
-    let payload;
-    try {
-      const response = await fetch("/api/quotes?" + params.toString(),
-                                   { cache: "no-store" });
-      if (!response.ok) throw new Error("HTTP " + response.status);
-      payload = await response.json();
-    } catch (error) {
-      failures++;
-      // 沒有 functions 的環境（本機預覽、其他靜態主機）第一次就會失敗。
-      // 快速重試一次確認不是暫時性的，再確定停用——不要讓「live」燈號在
-      // 根本不會更新的頁面上繼續跳。
-      if (failures === 1) {
-        stopTimers();
-        setTimeout(() => refresh(kind), 2000);
-      } else {
-        stopTimers();
-        disabled = true;
-        root.classList.add("is-static");
-        report("此環境沒有報價代理，顯示的是建置當下的快照", "muted");
-      }
+    if (payload.noProxy && !answered) {
+      // 沒有 functions 的環境（本機預覽、其他靜態主機）第一次就會這樣。
+      // 隔 2 秒再確認一次不是暫時的，再停用。
+      if (++strikes < 2) return schedule(kind, 2000);
+      disabled = true;
+      stopTimers();
+      lamp("off");
+      report([["", `此環境沒有報價代理。${showing(list)}。`]]);
+      status?.classList.add("muted");
       return;
     }
+    if (!payload.noProxy && !payload.why) answered = true;
 
-    const recovering = failures > 0;
-    failures = 0;
-    const changed = apply([...(payload.tw || []), ...(payload.other || [])]);
+    settle(kind, list, payload);
+    show();
+    if (p.again) { p.again = false; refresh(kind); } else schedule(kind);
+  }
 
-    // 自適應：有變化 → 回到基本節奏；連兩輪沒變化 → 間隔加倍到上限
-    const p = pace[kind];
-    if (changed > 0) {
+  /** 把一輪的結果記下來：拿到幾檔、缺哪些、為什麼、下一輪隔多久。 */
+  function settle(kind, list, payload) {
+    const p = pace[kind], { base, idleMax, retryMax, fresh } = GROUPS[kind];
+    const quotes = payload[kind] || [], gap = payload.gaps?.[kind] || {};
+    const have = new Set(quotes.map((q) => String(q.symbol)));
+    // 來源說「沒有這一檔」只有對自選清單才可信（打錯或已下市）。頁面自己列的、
+    // 先前拿到過的都一定存在，這一輪少了就是沒拿到。
+    const absent = (gap.absent || []).filter((s) => !listed.has(s) && !updated.has(s));
+    const missing = list.filter((s) => !have.has(s) && !absent.includes(s));
+    const changed = apply(quotes);
+
+    let newest = null;
+    for (const q of quotes) {
+      const when = Date.parse(q.quoted_at);
+      if (when) quotedAt.set(String(q.symbol), when);
+      updated.add(String(q.symbol));
+      if (when > (newest?.when ?? 0)) newest = { when, session: q.is_intraday };
+    }
+    const at = Date.parse(payload.fetched_at) || Date.now();
+    p.round = {
+      at, got: have.size, missing, absent, provider: payload.provider,
+      why: payload.why || gap.why || (have.size ? "來源這次沒有給其餘的" : "代理沒有回任何報價"),
+      newest: newest?.when, session: !!newest?.session,
+      live: !!newest?.session && at - newest.when < fresh,
+    };
+
+    if (!have.size) {                        // 沒有拿到：退避，但這不是「沒有變化」
       p.idle = 0;
-      p.wait = CADENCE[kind].base;
+      p.wait = Math.min(base * 2 ** ++p.misses, retryMax);
+      return;
+    }
+    markOld(kind, missing);
+    if (p.misses || changed || (missing.length && p.round.session)) {
+      p.misses = p.idle = 0;                 // 剛恢復、有變化、盤中還缺幾檔 → 基本節奏
+      p.wait = base;
     } else if (++p.idle >= 2) {
-      p.wait = Math.min(p.wait * 2, CADENCE[kind].max);
-    }
-    // 脈動的語意是「連線是活的」。收盤後節奏會自動爬到 90 秒（台股）、
-    // 300 秒（美股），那顆點還在 2.4 秒跳一次就是在說謊。
-    if (!disabled) {
-      const slow = (twSymbols.length && pace.tw.wait > CADENCE.tw.base)
-                || (otherSymbols.length && pace.other.wait > CADENCE.other.base);
-      document.documentElement.classList.toggle("is-static", !!slow);
-    }
-    if (recovering) startTimers();   // 失敗時兩組都停了，一起接回來
-    else schedule(kind);
-
-    if (kind === "other") {
-      state.notSupported = payload.other_supported === false
-                           && otherSymbols.length > 0;
-      state.provider = payload.provider || null;
-    }
-    const when = new Date(payload.fetched_at || Date.now());
-    const clock = when.toLocaleTimeString("zh-TW", { hour12: false });
-    const via = state.provider ? `　·　美股經 ${state.provider}` : "";
-    // 拆頁後單一頁面可能只有其中一組，節奏說明只列存在的那組
-    const slowed = (twSymbols.length && pace.tw.wait > CADENCE.tw.base)
-                || (otherSymbols.length && pace.other.wait > CADENCE.other.base);
-    const parts = [];
-    if (twSymbols.length) parts.push(`台股每 ${pace.tw.wait / 1000} 秒`);
-    if (otherSymbols.length && !state.notSupported) {
-      parts.push(`美股每 ${pace.other.wait / 1000} 秒`);
-    }
-    const cadence = parts.join("、")
-      + (slowed ? "（盤外沒有變化，自動放慢）" : "");
-    report(state.notSupported
-      ? `台股已更新 ${clock}（每 ${pace.tw.wait / 1000} 秒）　·　`
-        + "美股與新興市場維持建置快照（代理未設定 Finnhub 金鑰）"
-      : `已更新 ${clock}${via}　·　${cadence}`);
-    if (payload.errors?.length) {
-      status.title = payload.errors.join("；");   // 詳情放 tooltip，不佔版面
+      p.wait = Math.min(p.wait * 2, p.round.session ? retryMax : idleMax);
     }
   }
 
@@ -251,10 +378,11 @@
   };
 
   function kick(kind) {
-    if (disabled) return;
-    pace[kind].wait = CADENCE[kind].base;
-    pace[kind].idle = 0;
-    refresh(kind);
+    const p = pace[kind];
+    p.wait = GROUPS[kind].base;
+    p.idle = 0;
+    if (p.busy) p.again = true;              // 這一輪回來之後立刻再問一次
+    else refresh(kind);
   }
 
   function wlRow(market, symbol) {
@@ -353,19 +481,14 @@
   }
   recollect();
 
-  if (twSymbols.length) refresh("tw");
-  if (otherSymbols.length) refresh("other");
-  startTimers();
+  for (const kind of kinds()) refresh(kind);
 
-  // 分頁在背景時不必一直打 API
+  // 分頁在背景時不輪詢；回到前景先熄燈再問——離開多久沒人知道，那段時間的數字不是活的
   document.addEventListener("visibilitychange", () => {
     document.documentElement.classList.toggle("page-hidden", document.hidden);
-    if (document.hidden) {
-      stopTimers();
-    } else if (!disabled) {
-      if (twSymbols.length) refresh("tw");
-      if (otherSymbols.length) refresh("other");
-      startTimers();
-    }
+    if (document.hidden) { stopTimers(); return; }
+    if (disabled) return;
+    lamp("off");
+    for (const kind of kinds()) refresh(kind);
   });
 })();
