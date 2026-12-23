@@ -48,7 +48,9 @@ def upcoming(*, days: int = 21, ttl: float = 6 * 3600) -> list[dict]:
         label = next((v for k, v in TERMS.items() if term.startswith(k)), None)
         if not label:
             continue
-        when = _parse(row.get("auctionDate") or row.get("issueDate"))
+        # 這個端點的 auctionDate 是空的，標售日在 competitiveAuctionCloseDate。不退到 issueDate：
+        # 那是交割日，晚兩三天，頁面上只會變成錯的「幾天後」而不報錯。
+        when = _parse(row.get("auctionDate") or row.get("competitiveAuctionCloseDate"))
         if not when or not (0 <= (when - today).days <= days):
             continue
         kind = str(row.get("securityType", ""))

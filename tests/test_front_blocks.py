@@ -343,6 +343,17 @@ class RelativeDaysFollowTheTaipeiCalendar(unittest.TestCase):
                     mock.patch.object(treasury, "get_json", return_value=rows):
                 self.assertEqual([a["days"] for a in treasury.upcoming()], [days])
 
+    def test_auctions_are_dated_by_the_close_of_bidding_not_by_settlement(self):
+        """2026-12-23 的來源就是這個樣子：auctionDate 是空的。原本退到 issueDate（交割日），
+        12/28 的標售寫成「9 天後」，而且不報錯。只有交割日的那一列寧可不列。"""
+        rows = [{"securityTerm": "2-Year", "securityType": "Note", "auctionDate": None,
+                 "competitiveAuctionCloseDate": "2026-12-28T00:00:00", "issueDate": "2026-12-31T00:00:00"},
+                {"securityTerm": "7-Year", "securityType": "Note", "auctionDate": None,
+                 "competitiveAuctionCloseDate": None, "issueDate": "2026-12-31T00:00:00"}]
+        with at_taipei(2026, 12, 23, 9, 21), mock.patch.object(treasury, "get_json", return_value=rows):
+            self.assertEqual([(a["term"], a["date"], a["days"]) for a in treasury.upcoming()],
+                             [("2 年期", date(2026, 12, 28), 6)])       # 台北 12/29 凌晨截止
+
     # ---- 日期往前推之後，預估不能還是上一期的 ----
 
     def test_the_model_estimate_belongs_to_the_release_it_is_printed_beside(self):
