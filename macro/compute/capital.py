@@ -234,7 +234,9 @@ def compute(bundle: Bundle | None = None) -> dict:
     # 抓不到時會沿用上一次的快取，不講的話讀者看不出來
     if out["cb"] and (today - out["cb"]["date"]).days > OLD_BONDS:
         out["gaps"].append(f'可轉債檔停在 {out["cb"]["date"].isoformat()}，沒有拿到更新的一份')
-    if out["ipo"] and (not out["ipo"]["latest"] or (today - out["ipo"]["latest"]).days > OLD_LISTINGS):
+    if out["ipo"] and not out["ipo"]["latest"]:
+        out["gaps"].append("上市櫃申請檔裡讀不到任何日期，沒辦法確認是不是最新的一份")
+    elif out["ipo"] and (today - out["ipo"]["latest"]).days > OLD_LISTINGS:
         out["gaps"].append(f'上市櫃申請檔最新的一筆停在 {out["ipo"]["latest"]}，可能是舊檔')
     out["events"] = events(out["cb"], out["ipo"], today)
     return out

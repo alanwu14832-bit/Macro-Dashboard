@@ -72,6 +72,13 @@ class TestCredit(unittest.TestCase):
     def test_missing_source_is_a_gap(self):
         self.assertEqual(rates.credit(Bundle())["verdict"], "資料不足")
 
+    def test_one_column_alone_still_has_a_date(self):
+        """兩欄來自同一份檔；只剩一欄讀得到時，表頭的月份不能是空的（會讓整頁算不出來）。"""
+        b = Bundle()
+        b.add("EBP", monthly("EBP", [0.1] * 130))
+        d = rates.credit(b)
+        self.assertEqual((d["verdict"], d["as_of"]), ("資料不足", date(2026, 11, 1)))
+
     def test_complacent_rule_reads_the_fed_spread(self):
         falling = [2.0 - i / 100 for i in range(140)]
         ctx = {"rates": {"credit": rates.credit(self.bundle(falling, falling))}}

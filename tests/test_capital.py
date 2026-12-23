@@ -251,6 +251,13 @@ class TestPage(unittest.TestCase):
         self.assertIn("可轉債檔停在 2026-12-10", text)
         self.assertIn("上市櫃申請檔最新的一筆停在 2026-11-25", text)
 
+    def test_no_dates_at_all_is_not_printed_as_none(self):
+        with mock.patch.object(capital.clock, "today", return_value=TODAY), \
+                mock.patch.object(source, "convertibles", return_value={"date": TODAY, "rows": [bond()]}), \
+                mock.patch.object(source, "listings", return_value={"queue": [], "listed": []}):
+            got = capital.compute(None)
+        self.assertEqual(got["gaps"], ["上市櫃申請檔裡讀不到任何日期，沒辦法確認是不是最新的一份"])
+
     def test_states_the_limits(self):
         text = page.render(self.context())
         for words in ("不是預計要還的錢", "兩欄不能相加", "不能拿來跟股價比", "檔案未載", "看不到創新板"):

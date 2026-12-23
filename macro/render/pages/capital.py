@@ -83,7 +83,7 @@ def _summary(d: dict) -> str:
         year = ipo["yearly"][0]
         tiles += [
             stat("排隊上市櫃", f'{len(ipo["queue"])} 家',
-                 delta=f'{ready["twse"] + ready["tpex"]} 家契約完成、只差掛牌',
+                 delta=f'{ready["twse"] + ready["tpex"]} 家契約已完成、還沒掛牌',
                  asof="階段由本站依日期欄推得"),
             stat(f'{year["year"]} 年掛牌', f'{year["total"]} 家',
                  delta=f'去年到同一天 {ipo["last_year_to_date"]} 家',

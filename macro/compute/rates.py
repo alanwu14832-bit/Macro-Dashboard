@@ -143,7 +143,7 @@ def credit(bundle: Bundle) -> dict:
         })
     return {
         "rows": rows,
-        "as_of": bundle["GZ_SPREAD"].last_date,
+        "as_of": max((r["series"].last_date for r in rows), default=None),
         "spread_series": bundle["GZ_SPREAD"],
         "ebp_series": bundle["EBP"],
         "verdict": _credit_verdict(rows),
