@@ -141,6 +141,8 @@ async function misFetch(symbols) {
   });
   if (!response.ok) throw new Error(`回了 HTTP ${response.status}`);
   const text = await response.text();
+  // 塞車時的另一種樣子：HTTP 200、一秒內就回，內容整個是空白
+  if (!text.trim()) throw new Error("回了空白的內容");
   let payload;
   try { payload = JSON.parse(text); } catch { throw new Error("回了看不懂的內容"); }
   // 證交所限流時回的是 HTTP 200 加非 0000 的 rtcode，只看狀態碼會誤判成功

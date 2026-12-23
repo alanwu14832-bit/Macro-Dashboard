@@ -34,13 +34,13 @@
   // idleMax：連兩輪完全沒有任何欄位變化（收盤、週末、假日）就把間隔加倍，
   // 一路放慢到這裡；一偵測到變化立刻回到基本節奏。台股一天只有 4.5 小時盤中，
   // 這一招把其餘 19.5 小時的呼叫量砍掉九成以上，而且不用維護交易日曆。
-  // retryMax：沒拿到時也退避，但上限低得多——來源恢復了要很快接上。
+  // retryMax：沒拿到、或盤中卻停住不動時的上限。低得多——來源恢復了要很快接上。
+  // fresh：最新一筆報價超過這麼久，就算來源說還在盤中，數字也不是活的
+  // （平常台股落後 5–15 秒；2026-12-23 塞車時證交所給的報價落後到三四分鐘）。
   const GROUPS = {
-    tw: { param: "tw", name: "台股", base: 5_000, idleMax: 90_000, retryMax: 30_000 },
-    other: { param: "us", name: "美股", base: 45_000, idleMax: 300_000, retryMax: 300_000 },
+    tw: { param: "tw", name: "台股", base: 5_000, idleMax: 90_000, retryMax: 30_000, fresh: 60_000 },
+    other: { param: "us", name: "美股", base: 45_000, idleMax: 300_000, retryMax: 300_000, fresh: 180_000 },
   };
-  // 最新一筆報價比這個舊，就算來源說還在盤中，也不能說數字是活的
-  const LIVE_MS = 5 * 60_000;
   // 代理自己 12 秒就會放棄。再等下去只可能是這一段連線斷了（手機換網路時請求會懸著），
   // 不設上限的話燈會一直亮著等
   const ASK_MS = 20_000;
@@ -193,18 +193,18 @@
     const known = list.filter((s) => quotedAt.has(s));     // 剛加進自選、還沒拿到過的不算
     const when = span(known.map((s) => quotedAt.get(s)));
     const old = known.filter((s) => !updated.has(s)).length;
-    if (!old) return `現在顯示的是稍早拿到的報價（${when}）`;
     const built = `${span([builtAt])} 的建置快照`;
     if (old === known.length) return `現在顯示的是 ${built}，報價時間 ${when}`;
+    if (!old) return `現在顯示的是稍早拿到的報價（${when}）`;
     return `現在顯示的報價停在 ${when}，其中 ${old} 檔是 ${built}`;
   }
 
   /** 一組報價的狀態：[要讀者先看到的那句, 其餘]。正常時沒有前面那句。 */
   function line(kind) {
-    const { name } = GROUPS[kind], { round, wait } = pace[kind];
+    const { name, base } = GROUPS[kind], { round, wait } = pace[kind];
     if (!round) return null;                 // 還沒問完第一輪：維持頁面送出來的那句
     const { at, got, missing, absent, why, newest, live, session } = round;
-    const retry = `${seconds(wait)}後再試`;
+    const retry = `${seconds(wait)}後再試`, last = `最後報價 ${span([newest])}`;
 
     if (!got) {
       return ["沒拿到新報價", `：${why}（${clock(at)} 試過，${retry}）。${showing(symbols[kind])}。`];
@@ -215,14 +215,13 @@
         ? `畫虛線的 ${missing.length} 檔停在 ${span(known.map((s) => quotedAt.get(s)))}`
         : `另外 ${missing.length} 檔還沒有報價`;
       return [`只拿到 ${got}／${got + missing.length} 檔`,
-              `（${clock(at)}）：${why}。${rest}，${retry}。`];
+              `（${clock(at)}${live ? "" : `，${last}`}）：${why}。${rest}，${retry}。`];
     }
 
     // 全部拿到。燈沒亮的時候一定要說為什麼
-    let note = "";
-    if (wait > GROUPS[kind].base) note = session ? "沒有變化，自動放慢" : "盤外沒有變化，自動放慢";
-    else if (!live) note = `最後報價 ${span([newest])}`;
-    const via = round.provider ? `　·　美股經 ${round.provider}` : "";
+    const note = wait > base ? (session ? `${last}，沒有變化，自動放慢` : "盤外沒有變化，自動放慢")
+               : live ? "" : last;
+    const via = kind === "other" && round.provider ? `　·　美股經 ${round.provider}` : "";
     const none = absent.length ? `　·　沒有 ${absent.join("、")} 這個代號的報價` : "";
     return ["", `已更新 ${clock(at)}${via}　·　${name}每 ${seconds(wait)}`
                 + (note ? `（${note}）` : "") + none];
@@ -328,7 +327,7 @@
 
   /** 把一輪的結果記下來：拿到幾檔、缺哪些、為什麼、下一輪隔多久。 */
   function settle(kind, list, payload) {
-    const p = pace[kind], { base, idleMax, retryMax } = GROUPS[kind];
+    const p = pace[kind], { base, idleMax, retryMax, fresh } = GROUPS[kind];
     const quotes = payload[kind] || [], gap = payload.gaps?.[kind] || {};
     const have = new Set(quotes.map((q) => String(q.symbol)));
     // 來源說「沒有這一檔」只有對自選清單才可信（打錯或已下市）。頁面自己列的、
@@ -349,7 +348,7 @@
       at, got: have.size, missing, absent, provider: payload.provider,
       why: payload.why || gap.why || "代理沒有回任何報價",
       newest: newest?.when, session: !!newest?.session,
-      live: !!newest?.session && at - newest.when < LIVE_MS,
+      live: !!newest?.session && at - newest.when < fresh,
     };
 
     if (!have.size) {                        // 沒有拿到：退避，但這不是「沒有變化」
@@ -358,11 +357,11 @@
       return;
     }
     markOld(kind, missing);
-    if (p.misses || changed) {               // 剛恢復，或有變化 → 回到基本節奏
-      p.misses = p.idle = 0;
+    if (p.misses || changed || (missing.length && p.round.session)) {
+      p.misses = p.idle = 0;                 // 剛恢復、有變化、盤中還缺幾檔 → 基本節奏
       p.wait = base;
     } else if (!missing.length && ++p.idle >= 2) {
-      p.wait = Math.min(p.wait * 2, idleMax);
+      p.wait = Math.min(p.wait * 2, p.round.session ? retryMax : idleMax);
     }
   }
 
