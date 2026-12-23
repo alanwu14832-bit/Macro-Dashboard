@@ -6,9 +6,9 @@
  *   html     equities.py 產出的頁面（欄位、燈、報價時間都從這裡讀）
  *   now      開頁的時間
  *   rounds   每一輪上游怎麼回，用完之後重複最後一個：
- *            { answer: "all" | "head" | "none" | "blank" | "rtcode"
+ *            { answer: "all" | "head" | "none" | "blank" | "rtcode" | "mixed"
  *              price, quoted（報價時間；不給就是當下）, took（幾毫秒才回） }
- *            head：只有包含大盤指數的那一批有回應，其他批逾時
+ *            head：只有包含大盤指數的那一批有回應，其他批逾時；mixed：那一批回空白，其他批逾時
  *   run      跑幾輪
  *   watch    自選清單裡的代號；unknown 上游沒有的代號
  *   proxy    "404" | "html" | "500" | "down"：代理本身的狀況
@@ -74,9 +74,9 @@ async function exchange(url) {
   }
   const channels = searchParams.get("ex_ch").split("|");
   upstream.push(channels.length);
-  if (answer === "none" || (answer === "head" && !channels.includes("tse_t00.tw"))) return timeout();
+  if (answer === "none" || (["head", "mixed"].includes(answer) && !channels.includes("tse_t00.tw"))) return timeout();
   await later(took);
-  if (answer === "blank") return reply("\r\n".repeat(21));
+  if (["blank", "mixed"].includes(answer)) return reply("\r\n".repeat(21));
   if (answer === "rtcode") return reply({ rtcode: "9999", rtmessage: "" });
   const codes = [...new Set(channels.map((c) => c.split("_")[1].split(".")[0]))]
     .filter((c) => !(input.unknown || []).includes(c));
