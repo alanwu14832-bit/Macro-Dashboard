@@ -314,6 +314,49 @@ class OverviewNeverOmits(unittest.TestCase):
         self.assertNotIn("FOMC", front_blocks.since_block(items, prior, False))
 
 
+class BeforeTheMeeting(unittest.TestCase):
+    """還沒開的會不能出現在「本週稍早」。
+
+    待公布原本從「公布前 36 小時」開始列。聲明是台北凌晨（冬令 03:00、夏令 02:00），往前推
+    36 小時是會前兩天的下午——那時聲明既不是今天也不是明天，而頭版與每日摘要把「今天」以外的
+    一律歸到「本週稍早」，讀起來像會已經開完了。2027-01-26 台北 15:00 到午夜就會這樣。
+    """
+
+    @staticmethod
+    def eve(meeting):
+        """聲明前一天的台北零點：從這一刻起，讀者的「今天」要看得到這場會。"""
+        at = datetime.combine(meeting, fomc.ANNOUNCE_AT, tzinfo=NEW_YORK).astimezone(TAIPEI)
+        return datetime.combine(at.date() - timedelta(days=1), time(0, 0), tzinfo=TAIPEI), at
+
+    @staticmethod
+    def listed(meeting, now):
+        """那一刻的事件與頭版「今天」。手上只有上一次例會的決議。"""
+        states = fomc.decision_states(ok((meeting - timedelta(days=42)).isoformat()), now)
+        ev = events.build(states, None, {}, [], now, tw_ok=True)
+        return ev, today_section({"events": ev})
+
+    def test_two_days_ahead_it_is_not_listed_yet(self):
+        for meeting in fomc.MEETINGS:
+            eve, _ = self.eve(meeting)
+            for hours in range(1, 25):
+                now = eve - timedelta(hours=hours)
+                with self.subTest(meeting=meeting.isoformat(), taipei=f"{now:%m-%d %H:%M}"):
+                    ev, html = self.listed(meeting, now)
+                    self.assertEqual(ev["events"], [])
+                    self.assertNotIn("本週稍早", html)
+
+    def test_the_whole_day_before_and_until_the_statement_it_is_under_today(self):
+        for meeting in fomc.MEETINGS:
+            now, at = self.eve(meeting)
+            while now < at:
+                with self.subTest(meeting=meeting.isoformat(), taipei=f"{now:%m-%d %H:%M}"):
+                    ev, html = self.listed(meeting, now)
+                    self.assertEqual([(e["policy"], e["today"]) for e in ev["events"]],
+                                     [("待公布", True)])
+                    self.assertNotIn("本週稍早", html)
+                now += timedelta(hours=1)
+
+
 class Catalogue(unittest.TestCase):
     def test_patched_points_are_labelled_in_the_api_catalogue(self):
         from macro.render import api
