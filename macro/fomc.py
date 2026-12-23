@@ -35,17 +35,28 @@ MEETINGS = [
 ]
 
 
-def next_meeting(today: date | None = None) -> dict | None:
+def announcement(meeting: date) -> datetime:
+    """那一場例會聲明的公布時刻（美東 14:00）。"""
+    return datetime.combine(meeting, ANNOUNCE_AT, tzinfo=NEW_YORK)
+
+
+def upcoming(now: datetime | None = None) -> list[date]:
+    """聲明還沒到公布時間的會議（美東日期），近的在前。
+
+    公布時間一到就換下一場，不等美東換日：聲明是台北凌晨，美東換日是台北下午一點，
+    中間十個小時「接下來」會一直列著已經開完的會，期貨機率也還在算它。
+    """
+    now = now or clock.us_now()
+    return [m for m in MEETINGS if announcement(m) > now]
+
+
+def next_meeting() -> dict | None:
     """下一次 FOMC 決策日（美東日期）與離公布幾天。行事曆走完回 None。
 
-    哪一場算「下一場」看美東的今天，聲明公布前不會先翻到下一場；還有幾天是給讀者看的，
-    照台北算——聲明美東 14:00，台北已經是隔天凌晨。
+    還有幾天是給讀者看的，照台北算——聲明美東 14:00，台北已經是隔天凌晨。
     """
-    today = today or clock.us_today()
-    for when in MEETINGS:
-        if when >= today:
-            return {"date": when, "days": clock.days_until(when, ANNOUNCE_AT)}
-    return None
+    when = next(iter(upcoming()), None)
+    return {"date": when, "days": clock.days_until(when, ANNOUNCE_AT)} if when else None
 
 
 # ------------------------------------------------------------------ 決議 ----

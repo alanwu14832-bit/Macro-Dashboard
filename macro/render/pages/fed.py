@@ -143,7 +143,7 @@ def _futures_block(ff: dict) -> str:
         return section(
             "futures", "期貨隱含升降息機率",
             callout(f'<strong>缺：</strong>{esc(ff.get("reason") or "這一輪拿不到聯邦基金期貨報價")}。'
-                    f'舊報價算出來的機率方向可能相反，所以不登。'
+                    f'硬算出來的機率方向可能相反，所以不登。'
                     f'上方「2 年期 vs 政策利率」每天更新，可以讀一到兩年的方向。')
             + (accordion("各月合約最後一筆報價停在哪一天",
                          table(["合約月", "代號", "價格", "報價日", "能不能用"], quotes))

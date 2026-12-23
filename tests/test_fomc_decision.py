@@ -357,6 +357,18 @@ class BeforeTheMeeting(unittest.TestCase):
                 now += timedelta(hours=1)
 
 
+class AfterTheStatement(unittest.TestCase):
+    def test_the_next_meeting_is_the_next_one_from_the_minute_it_is_due(self):
+        """公布時間一到就換下一場。原本等美東換日，那是台北下午一點（夏令中午），
+        中間十個小時「接下來」與期貨機率都還指著已經開完的會。"""
+        for held, following in zip(fomc.MEETINGS, fomc.MEETINGS[1:] + [None]):
+            due = datetime.combine(held, fomc.ANNOUNCE_AT, tzinfo=NEW_YORK)
+            for now, expected in ((due - timedelta(minutes=1), held), (due, following),
+                                  (due + timedelta(hours=9), following)):
+                with self.subTest(taipei=f"{now.astimezone(TAIPEI):%Y-%m-%d %H:%M}"):
+                    self.assertEqual(next(iter(fomc.upcoming(now)), None), expected)
+
+
 class Catalogue(unittest.TestCase):
     def test_patched_points_are_labelled_in_the_api_catalogue(self):
         from macro.render import api

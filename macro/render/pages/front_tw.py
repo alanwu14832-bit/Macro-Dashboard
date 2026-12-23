@@ -47,11 +47,9 @@ def _md(day: date) -> str:
 
 def next_meeting(taiwan: dict) -> dict | None:
     """下一次央行理監事會。日程用央行公告的，公告抓不到時退回寫死的那一份。"""
-    today = clock.today()
-    for meeting in cbc_board.meetings((taiwan or {}).get("cbc_schedule") or []):
-        if meeting >= today:
-            return {"date": meeting, "days": (meeting - today).days}
-    return None
+    schedule = cbc_board.meetings((taiwan or {}).get("cbc_schedule") or [])
+    when = next(iter(cbc_board.upcoming(schedule)), None)
+    return {"date": when, "days": (when - clock.today()).days} if when else None
 
 
 def light_gate(score: float | None, light: str | None) -> dict | None:

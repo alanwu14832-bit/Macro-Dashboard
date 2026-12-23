@@ -326,6 +326,14 @@ class RelativeDaysFollowTheTaipeiCalendar(unittest.TestCase):
                 _, coming = self.front_page(*now, calendar={})
                 self.assertEqual(self.schedule(coming).get("FOMC 利率決策（1/28 凌晨）"), expected)
 
+    def test_a_meeting_that_has_been_held_is_no_longer_coming(self):
+        """聲明台北 03:00 公布，美東要到台北 13:00 才換日。這十個小時「接下來」原本還寫
+        「今天　FOMC 利率決策」，而頭條已經是那次會議的決議。"""
+        for hour, minute in ((3, 0), (5, 50), (12, 50), (13, 10)):
+            with self.subTest(taipei=f"1/28 {hour}:{minute:02d}"):
+                _, coming = self.front_page(2027, 1, 28, hour, minute, calendar={})
+                self.assertEqual([name for name in self.schedule(coming) if "FOMC" in name], [])
+
     def test_options_expiry_counts_the_same_in_the_morning_and_at_night(self):
         for hour in (0, 9, 23):
             with self.subTest(taipei=f"12/23 {hour}:30"):

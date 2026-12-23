@@ -14,11 +14,15 @@
 一筆，而且請求是成功的、不會標成存檔。1/27 那場會議因此用 10/23 的報價算出「84% 不動」，
 那是 12/9 升息以前的價格，方向跟市場相反。現在每一個用到的合約都要過 `quote_problem()`：
 早於最近一次決議、或超過 MAX_QUOTE_DAYS 天的不用，頁面寫缺、講明停在哪一天。
+
+聲明的公布時間一到就改算下一場會。以前等美東換日才換，台北凌晨三點到下午一點還在算
+剛開完的那一場：2026-12-10 早上頭條是「聯準會升息 1 碼」，市場欄寫「12/9 降息機率 82%」。
+剛開完的決議本站還沒讀到時，不知道從哪個利率算起，寫缺（`unread_decision()`）。
 """
 from __future__ import annotations
 
 import calendar
-from datetime import date, datetime, time
+from datetime import date, datetime, time, timedelta
 
 from .. import clock, fomc
 from ..data import Bundle
@@ -47,6 +51,21 @@ def last_decision(bundle: Bundle, now: datetime) -> datetime | None:
     return max((m for m in moments if m <= now), default=None)
 
 
+def unread_decision(bundle: Bundle, now: datetime) -> date | None:
+    """已經到了公布時間、起點卻還沒反映決議的那一場例會；沒有就回 None。
+
+    決議隔天生效。EFFR 有生效日之後的值，或目標區間已經補到生效日（依聲明或 FRED），
+    才知道會後從哪個利率算起。不知道還硬算，剛宣布的那一碼會掛到下一場會頭上。
+    """
+    held = next((m for m in reversed(fomc.MEETINGS) if fomc.announcement(m) <= now), None)
+    if held is None:
+        return None
+    effective = held + timedelta(days=1)
+    known = any(series.last_date and series.last_date >= effective
+                for series in (bundle["DFF"], bundle["DFEDTARL"]))
+    return None if known else held
+
+
 def quote_problem(quoted_at: str | None, now: datetime, decided: datetime | None) -> str | None:
     """這一筆報價為什麼不能用；能用就回 None。報價日寫台北日期，跟頁面上的報價時間一致。"""
     try:
@@ -57,6 +76,10 @@ def quote_problem(quoted_at: str | None, now: datetime, decided: datetime | None
         quoted = quoted.replace(tzinfo=clock.TAIPEI)
     local = quoted.astimezone(clock.TAIPEI)
     if decided is not None and quoted < decided:
+        if local.date() > decided.date():
+            # 決議在台北是隔天凌晨。同一晚的報價只寫日期，會變成「停在 12/10，早於 12/9 的決議」
+            return (f"報價停在 {local.month}/{local.day} {local:%H:%M}，"
+                    f"早於 {decided.astimezone(clock.TAIPEI):%H:%M} 公布的決議")
         return (f"報價停在 {local.month}/{local.day}，"
                 f"早於 {decided.month}/{decided.day} 的決議")
     if (now - quoted).days > MAX_QUOTE_DAYS:
@@ -197,12 +220,17 @@ def compute(bundle: Bundle) -> dict:
                         "source": row.get("source"),
                         "problem": quote_problem(row.get("quoted_at"), now, decided)})
     prices = {m["ym"]: m["price"] for m in monthly if not m["problem"]}
-    rows = implied_path(prices, effr, fomc.MEETINGS, today)
+    coming = fomc.upcoming(now)
+    unread = unread_decision(bundle, now)
+    rows = [] if unread else implied_path(prices, effr, coming, today)
     if not rows:
-        meeting = next((m for m in fomc.MEETINGS if m >= today), None)
+        meeting = coming[0] if coming else None
         needed = next((m for m in monthly if meeting and m["ym"] == contract_for(meeting)), None)
-        gap = ((needed["problem"] if needed else "沒有拿到對應的合約") if monthly
-               else "這一輪拿不到聯邦基金期貨報價")
+        if unread:
+            gap = f"{unread.month}/{unread.day} 的決議本站還沒取得"
+        else:
+            gap = ((needed["problem"] if needed else "沒有拿到對應的合約") if monthly
+                   else "這一輪拿不到聯邦基金期貨報價")
         return {"available": False,
                 "meeting": f"{meeting.month}/{meeting.day}" if meeting else None,
                 "gap": gap,

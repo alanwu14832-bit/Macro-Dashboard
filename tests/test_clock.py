@@ -134,6 +134,12 @@ class UsEventsUseNewYorkDate(unittest.TestCase):
             meeting = fomc.next_meeting()
         self.assertEqual(meeting, {"date": date(2026, 9, 16), "days": 0})
 
+    def test_fomc_countdown_moves_on_when_the_statement_is_due(self):
+        """公布時間一到就換下一場，不等美東換日。"""
+        with _utc_runner_at(datetime(2026, 9, 16, 18, 0, tzinfo=timezone.utc)):   # 紐約 14:00＝台北 02:00
+            self.assertEqual(clock.us_today(), date(2026, 9, 16))
+            self.assertEqual(fomc.next_meeting(), {"date": date(2026, 10, 28), "days": 42})
+
 
 class ReadersCountOnTheTaipeiCalendar(unittest.TestCase):
     """要不要劃掉一件事看美東的今天；給讀者看的「今天／明天／N 天後」看台北的今天，

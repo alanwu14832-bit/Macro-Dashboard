@@ -14,9 +14,10 @@ from __future__ import annotations
 
 import json
 import unittest
-from datetime import date
+from datetime import date, datetime
 from unittest import mock
 
+from macro.clock import TAIPEI
 from macro.compute import expectations as ex
 from macro.data import Bundle
 from macro.render.pages import front_blocks as front
@@ -350,6 +351,16 @@ class TodaysEvents(unittest.TestCase):
         self.assertIs(front.expected(ctx, decided), decided)
         taiwan = {**pending, "region": "台灣"}
         self.assertIs(front.expected(ctx, taiwan), taiwan)
+
+    def test_an_overdue_fomc_does_not_borrow_the_next_meetings_odds(self):
+        """過了公布時間，期貨算的已經是下一場會，不能印在還沒取得決議的這一場旁邊。"""
+        from macro.compute import events
+        state = {"state": "pending", "meeting": "2026-10-28", "overdue": True,
+                 "at": "2026-10-28T14:00:00-04:00"}
+        now = datetime(2026, 10, 29, 2, 20, tzinfo=TAIPEI)
+        overdue = events.policy_events(state, None, now)[0]
+        self.assertIn("公布時間已過", overdue["tag"])
+        self.assertIs(front.expected(self.ctx(cpi_item()), overdue), overdue)
 
     def test_the_whole_list_is_enriched_once(self):
         events = {"events": [self.PENDING], "summary": "一項數據"}

@@ -97,6 +97,15 @@ def load_context():
     bundle = data.load(verbose=False, ttl=float("inf"))
     news.TTL_OVERRIDE = float("inf")
     ctx: dict = {"_bundle": bundle}
+    # 跟建置同一個順序：先用聲明校正政策利率，其他模組才讀它。決議隔天生效、FRED 又晚
+    # 一兩天才補上，沒有這一步，會後那天早上的晨報與導讀會拿舊利率當現在的政策利率。
+    try:
+        decision = fomc_text.latest_decision(ttl=float("inf"))
+        fomc.reconcile_policy(bundle, decision)
+        ctx["fomc"] = fomc.decision_states(decision)
+    except Exception as exc:
+        ctx["fomc"] = []
+        print(f"   ✗ fomc 計算失敗：{exc}", file=sys.stderr)
     for name, module in MODULES:
         try:
             ctx[name] = module.compute(bundle)
@@ -105,8 +114,6 @@ def load_context():
             print(f"   ✗ {name} 計算失敗：{exc}", file=sys.stderr)
     # 台灣與「今天的事件」：頭版台灣版的導讀要用。
     for name, build in (("taiwan", lambda: taiwan.compute(bundle)),
-                        ("fomc", lambda: fomc.decision_states(
-                            fomc_text.latest_decision(ttl=float("inf")))),
                         ("cbc", lambda: cbc_board.decision_states(
                             (ctx.get("taiwan") or {}).get("cbc_decision"),
                             cbc_board.meetings((ctx.get("taiwan") or {}).get("cbc_schedule") or []))),
@@ -398,7 +405,7 @@ def section_taiwan(ctx, found):
     print(f"重貼現率　　：{num(money.get('policy'), 3)}%，已 {money.get('policy_unchanged_months')} 個月未調整"
           f"；台美政策利差 {num(money.get('spread_vs_fed'))} pp")
     today = clock.today()
-    upcoming = [m for m in cbc_board.meetings(tw.get("cbc_schedule") or []) if m >= today]
+    upcoming = cbc_board.upcoming(cbc_board.meetings(tw.get("cbc_schedule") or []))
     if upcoming:
         print(f"下次理監事會：{upcoming[0]}（{(upcoming[0] - today).days} 天後）")
     print(f"M1B 減 M2　：{num(money.get('m1b_m2_spread'))} pp（{str(money.get('m1b_m2_date'))[:7]}）")
