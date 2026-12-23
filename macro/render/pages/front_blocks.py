@@ -866,7 +866,8 @@ def expected(ctx: dict, event: dict) -> dict:
     from ...compute import expectations
     extra = ""
     if event.get("kind") == "policy" and event.get("region") == "美國":
-        if event.get("policy") == "待公布":
+        # 過了公布時間，期貨算的已經是下一場會，不能印在這一場旁邊
+        if event.get("policy") == "待公布" and not event.get("overdue"):
             extra = futures_pricing(ctx.get("fedfunds"))
     elif event.get("kind") == "data" and event.get("id"):
         items = expectations.for_release(ctx.get("expectations"), event["id"])

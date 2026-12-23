@@ -71,7 +71,7 @@ def _pending(name: str, state: dict, at: datetime, now: datetime, href: str,
     today = now.date()
     if state.get("overdue"):
         return {
-            "kind": "policy", "policy": "待公布", "today": True, "sev": "high",
+            "kind": "policy", "policy": "待公布", "overdue": True, "today": True, "sev": "high",
             "tag": f"{name}　公布時間已過",
             "title": f"{name}決議應已在台北 {at.month}/{at.day} {at:%H:%M} 公布，本站尚未取得",
             "detail": f"請先看官方公告（{official}）。{_built_note(now)}",
