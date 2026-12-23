@@ -30,6 +30,15 @@ def meetings(published: list[date] | None = None) -> list[date]:
     return sorted(set(MEETINGS_FALLBACK) | set(published or []))
 
 
+def upcoming(schedule: list[date], now: datetime | None = None) -> list[date]:
+    """還沒到公布時間（16:30）的理監事會，近的在前。
+
+    公布時間一到就換下一場，不等午夜——決議當晚「接下來」不該還列著剛開完的會。
+    """
+    now = now or clock.now()
+    return [m for m in schedule if datetime.combine(m, ANNOUNCE_AT, tzinfo=TAIPEI) > now]
+
+
 def _step_label(step: float) -> str:
     quarters = step / 0.25
     if abs(quarters - 0.5) < 1e-9:

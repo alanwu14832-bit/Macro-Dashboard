@@ -405,7 +405,7 @@ def section_taiwan(ctx, found):
     print(f"重貼現率　　：{num(money.get('policy'), 3)}%，已 {money.get('policy_unchanged_months')} 個月未調整"
           f"；台美政策利差 {num(money.get('spread_vs_fed'))} pp")
     today = clock.today()
-    upcoming = [m for m in cbc_board.meetings(tw.get("cbc_schedule") or []) if m >= today]
+    upcoming = cbc_board.upcoming(cbc_board.meetings(tw.get("cbc_schedule") or []))
     if upcoming:
         print(f"下次理監事會：{upcoming[0]}（{(upcoming[0] - today).days} 天後）")
     print(f"M1B 減 M2　：{num(money.get('m1b_m2_spread'))} pp（{str(money.get('m1b_m2_date'))[:7]}）")

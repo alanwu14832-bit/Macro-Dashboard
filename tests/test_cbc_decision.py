@@ -12,8 +12,9 @@ import unittest
 from datetime import date, datetime, time, timedelta
 from unittest import mock
 
-from macro import cbc_board
+from macro import cbc_board, clock
 from macro.clock import TAIPEI
+from macro.render.pages import front_tw
 from macro.series import Series
 from macro.sources import cbc
 
@@ -254,6 +255,31 @@ class MoreStatus(unittest.TestCase):
         _rate, result = cbc_board.reconcile_discount(Reconcile.RATE, decision)
         self.assertFalse(result["patched"])
         self.assertIn("讀不出生效日", result["reason"])
+
+
+class AfterTheDecision(unittest.TestCase):
+    """公布時間（16:30）一到，台灣版「接下來」就換下一場理監事會，不等午夜。
+
+    2026-12-17 央行升息半碼，18:40 到 21:58 的六次建置，「今天」已經是升息決議，
+    「接下來」卻都還寫「今天　理監事會利率決議」。
+    """
+
+    @staticmethod
+    def coming(now):
+        taiwan = {"cbc_schedule": [date(2026, 12, 17), date(2027, 3, 18)]}
+        with mock.patch.object(clock, "now", return_value=now):
+            return [(item["date"], item["days"]) for item in front_tw.upcoming({"taiwan": taiwan}, None)
+                    if item["kind"] == "央行"]
+
+    def test_the_meeting_stays_until_it_is_due(self):
+        for hour, minute in ((9, 0), (16, 29)):
+            with self.subTest(taipei=f"12/17 {hour}:{minute:02d}"):
+                self.assertEqual(self.coming(tpe(2026, 12, 17, hour, minute)), [(date(2026, 12, 17), 0)])
+
+    def test_then_the_next_one_takes_its_place(self):
+        for hour, minute in ((16, 30), (18, 40), (23, 59)):
+            with self.subTest(taipei=f"12/17 {hour}:{minute:02d}"):
+                self.assertEqual(self.coming(tpe(2026, 12, 17, hour, minute)), [(date(2027, 3, 18), 91)])
 
 
 if __name__ == "__main__":

@@ -5,13 +5,18 @@
 """
 from __future__ import annotations
 
+import contextlib
+import io
 import os
 import sys
+import tempfile
 import unittest
-from datetime import date
+from datetime import date, datetime
 from types import SimpleNamespace
 from unittest import mock
 
+from macro import clock
+from macro.clock import TAIPEI
 from macro.data import Bundle
 from macro.series import Series
 
@@ -50,6 +55,23 @@ class PolicyRateIsCorrectedFirst(unittest.TestCase):
         rate, ctx = self.load(mock.Mock(side_effect=RuntimeError("聯準會網站沒有回應")))
         self.assertEqual(rate, 4.0)
         self.assertIsInstance(ctx["fomc"], list)
+
+
+class NextBoardMeeting(unittest.TestCase):
+    def line(self, *when) -> str:
+        """台灣那一段寫的下次理監事會。"""
+        now = datetime(*when, tzinfo=TAIPEI)
+        ctx = {"taiwan": {"cbc_schedule": [date(2026, 12, 17), date(2027, 3, 18)]}}
+        out = io.StringIO()
+        with tempfile.TemporaryDirectory() as empty, \
+                mock.patch.object(daily_digest.paths, "ARCHIVE_DIR", empty), \
+                mock.patch.object(clock, "now", return_value=now), contextlib.redirect_stdout(out):
+            daily_digest.section_taiwan(ctx, [])
+        return next(text for text in out.getvalue().splitlines() if text.startswith("下次理監事會"))
+
+    def test_it_moves_on_when_the_decision_is_due(self):
+        self.assertEqual(self.line(2026, 12, 17, 9, 0), "下次理監事會：2026-12-17（0 天後）")
+        self.assertEqual(self.line(2026, 12, 17, 18, 40), "下次理監事會：2027-03-18（91 天後）")
 
 
 if __name__ == "__main__":
