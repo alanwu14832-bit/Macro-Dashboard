@@ -36,11 +36,12 @@ const TW_INDEX = {
 };
 // 每檔要問上市（tse）與上櫃（otc）兩個 channel，因為事前不知道它在哪個市場。
 //
-// 證交所回得多慢跟一次問幾檔有關（2026-12-23 塞車時量的：2–4 檔有七成 12 秒內回得來，
-// 10 檔以上幾乎都不行），所以頁面最上面那五格（兩個指數、三檔權值股）自己一批，
-// 其餘每 50 檔一批。一頁一百檔，一輪剛好三次請求——再多就碰到證交所對請求次數的限制。
+// 證交所塞車時，一次問越多檔越回不來（2026-12-23 盤中量的：12 秒內回得來的，1–4 檔約
+// 七成、10 檔四成、20–40 檔一到兩成），所以頁面最上面那五格（兩個指數、三檔權值股）
+// 自己一批，其餘平分成幾批，每批最多 60 檔——120 個 channel 量過會回，196 個立刻回錯誤
+// 代碼 9999。頁面一百檔加滿二十檔自選，一輪也只有三次請求。
 const TW_HEAD = 5;
-const TW_BATCH = 50;
+const TW_BATCH = 60;
 const MIS_TIMEOUT_MS = 12_000;
 
 // 供應商每檔報價都要一次呼叫，而 Finnhub 免費層是 60 次/分。頁面上有
@@ -160,10 +161,9 @@ async function fetchTaiwan(symbols) {
   const hit = twCache.get(key);
   if (hit && Date.now() - hit.at < UPSTREAM_TTL_MS) return hit.value;
 
-  const batches = [symbols.slice(0, TW_HEAD)];
-  for (let i = TW_HEAD; i < symbols.length; i += TW_BATCH) {
-    batches.push(symbols.slice(i, i + TW_BATCH));
-  }
+  const batches = [symbols.slice(0, TW_HEAD)], rest = symbols.slice(TW_HEAD);
+  const size = Math.ceil(rest.length / Math.ceil(rest.length / TW_BATCH));
+  for (let i = 0; i < rest.length; i += size) batches.push(rest.slice(i, i + size));
   const settled = await Promise.allSettled(batches.map(misFetch));
 
   const reasons = new Set();

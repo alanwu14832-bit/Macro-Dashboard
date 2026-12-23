@@ -11,7 +11,7 @@ from __future__ import annotations
 from datetime import date, datetime, time, timedelta
 
 from . import clock
-from .clock import NEW_YORK
+from .clock import NEW_YORK, TAIPEI
 from .series import Series
 
 # 決議公布後在總覽留幾天。一週是「上週的決議」還算新聞的極限。
@@ -19,8 +19,9 @@ WINDOW_DAYS = 7
 # 例會聲明美東 14:00 發布；過了 14:30 還沒有就算遺漏，不是「還沒到」。
 ANNOUNCE_AT = time(14, 0)
 ANNOUNCE_BY = time(14, 30)
-# 公布前多久開始顯示「待公布」。36 小時讓台北會議日當天整天看得到。
-PENDING_HOURS = 36
+# 聲明是台北的今天或明天，才列「待公布」。照日曆算，不用「公布前幾小時」：聲明是台北凌晨，
+# 原本往前推 36 小時會落在會前兩天的下午，還沒開的會就被歸到「本週稍早」。
+PENDING_DAYS = 1
 
 MEETINGS = [
     # 2026 年（聯準會 2025-06 公布）
@@ -149,7 +150,7 @@ def decision_states(decision: dict | None, now: datetime | None = None) -> list[
 
       announced  讀到的決議（這次與上一次，只要在一週內都列——臨時會議之後緊接
                  例會時，兩次都要看得到）
-      pending    例會聲明快出來了（公布前 36 小時起）；過了 14:00 仍沒取得標 overdue
+      pending    例會聲明是台北的今天或明天；過了 14:00 仍沒取得標 overdue
       missing    例會開完卻沒有對應決議；或最新聲明像決議卻讀不出／抓不到
                  （臨時會議不在行事曆上，也照樣算）
     """
@@ -183,10 +184,12 @@ def decision_states(decision: dict | None, now: datetime | None = None) -> list[
             reason = decision.get("reason") or "沒有取得聲明"
         states.append({"state": "missing", "meeting": past.isoformat(), "reason": reason})
 
+    taipei_today = now.astimezone(TAIPEI).date()
     for meeting in MEETINGS:
         at = datetime.combine(meeting, ANNOUNCE_AT, tzinfo=NEW_YORK)
         by = datetime.combine(meeting, ANNOUNCE_BY, tzinfo=NEW_YORK)
-        if at - timedelta(hours=PENDING_HOURS) <= now < by:
+        ahead = (clock.taipei_day(meeting, ANNOUNCE_AT) - taipei_today).days
+        if ahead <= PENDING_DAYS and now < by:
             if latest_ok is None or latest_ok < meeting:
                 states.append({"state": "pending", "meeting": meeting.isoformat(),
                                "at": at.isoformat(), "overdue": now >= at})

@@ -6,7 +6,7 @@
  *
  * 狀態列只講這一輪真的發生的事，三種結果的寫法都不一樣：
  *   全部拿到  已更新 10:13:42　·　台股每 5 秒
- *   一部分    只拿到 60／100 檔……沒拿到的那幾格畫虛線，寫明停在幾點
+ *   一部分    只拿到 53／100 檔……沒拿到的那幾格畫虛線，寫明停在幾點
  *   完全沒有  沒拿到新報價……寫明現在顯示的是哪個時間的數字
  * 代理回 HTTP 200 不等於拿到報價：2026-12-23 證交所塞車，代理每次都回 200 加空清單，
  * 頁面照樣寫「已更新」，讀者看到的其實是建置快照。
@@ -346,7 +346,7 @@
     const at = Date.parse(payload.fetched_at) || Date.now();
     p.round = {
       at, got: have.size, missing, absent, provider: payload.provider,
-      why: payload.why || gap.why || "代理沒有回任何報價",
+      why: payload.why || gap.why || (have.size ? "來源這次沒有給其餘的" : "代理沒有回任何報價"),
       newest: newest?.when, session: !!newest?.session,
       live: !!newest?.session && at - newest.when < fresh,
     };
@@ -360,7 +360,7 @@
     if (p.misses || changed || (missing.length && p.round.session)) {
       p.misses = p.idle = 0;                 // 剛恢復、有變化、盤中還缺幾檔 → 基本節奏
       p.wait = base;
-    } else if (!missing.length && ++p.idle >= 2) {
+    } else if (++p.idle >= 2) {
       p.wait = Math.min(p.wait * 2, p.round.session ? retryMax : idleMax);
     }
   }
