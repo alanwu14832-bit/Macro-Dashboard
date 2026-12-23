@@ -180,7 +180,7 @@ async function fetchTaiwan(symbols) {
       else value.absent.push(symbol);
     }
   });
-  if (reasons.size) value.why = "證交所" + [...reasons].join("、");
+  if (reasons.size) value.why = "證交所" + [...reasons].join("，另一部分");
 
   // 沒拿到也記住這幾秒：塞車時每一次重問都是在幫它更塞
   twCache.set(key, { at: Date.now(), value });
@@ -256,7 +256,7 @@ async function fetchOther(symbols) {
       reasons.add(plainReason(outcome.reason, FINNHUB_TIMEOUT_MS));
     }
   });
-  if (reasons.size) value.why = "Finnhub " + [...reasons].join("、");
+  if (reasons.size) value.why = "Finnhub " + [...reasons].join("，另一部分");
   return value;
 }
 
