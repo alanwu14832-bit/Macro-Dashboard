@@ -35,11 +35,15 @@ MEETINGS = [
 
 
 def next_meeting(today: date | None = None) -> dict | None:
-    """下一次 FOMC 決策日與倒數天數。行事曆走完回 None。"""
+    """下一次 FOMC 決策日（美東日期）與離公布幾天。行事曆走完回 None。
+
+    哪一場算「下一場」看美東的今天，聲明公布前不會先翻到下一場；還有幾天是給讀者看的，
+    照台北算——聲明美東 14:00，台北已經是隔天凌晨。
+    """
     today = today or clock.us_today()
     for when in MEETINGS:
         if when >= today:
-            return {"date": when, "days": (when - today).days}
+            return {"date": when, "days": clock.days_until(when, ANNOUNCE_AT)}
     return None
 
 

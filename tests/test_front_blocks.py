@@ -7,10 +7,19 @@
 """
 from __future__ import annotations
 
+import re
 import unittest
+from datetime import date, datetime
+from unittest import mock
 
+from macro import clock, fomc
+from macro.compute import events, freshness
+from macro.data import Bundle
 from macro.render.layout import extract_sections
+from macro.render.pages import freshness as freshness_page
 from macro.render.pages import front_blocks as front
+from macro.series import Series
+from macro.sources import treasury
 
 BASE = dict(lo=1.5, hi=4.0, kind="threshold", step=0.1, ticks=[(2.3, "2.3"), (2.8, "2.8")],
             zones=[(1.5, 2.3, "低"), (2.3, 2.8, "中"), (2.8, 5.0, "高")])
@@ -173,3 +182,205 @@ class Dedup20261217(unittest.TestCase):
         self.assertIn("1/27 會議不動的機率；升息 1 碼 16%", html)
         self.assertIn("s-mkt", html)                 # 市場那一格蓋「市」
 
+
+# -------------------------------------------------- 相對日期照台北的日曆 ----
+
+def at_taipei(*when):
+    """把全站的「現在」釘在台北某一刻。美東的今天由 clock 自己換算，不另外假造。"""
+    instant = datetime(*when, tzinfo=clock.TAIPEI)
+
+    class Frozen(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return instant.astimezone(tz)
+
+    return mock.patch.object(clock, "datetime", Frozen)
+
+
+def monthly(series_id, last, updated):
+    """十五個月的假序列，最後一期是 last。updated 照 FRED 的寫法（美中時間）。"""
+    months = [last[0] * 12 + last[1] - 1 - back for back in range(14, -1, -1)]
+    return Series.from_pairs(series_id, [(date(m // 12, m % 12 + 1, 1), 100.0 + i)
+                                         for i, m in enumerate(months)],
+                             frequency="m", meta={"updated": updated})
+
+
+class RelativeDaysFollowTheTaipeiCalendar(unittest.TestCase):
+    """2026-12-23 台北早上，頭條是「核心 PCE，今晚公布」，底下第四格卻寫「12/23 核心 PCE
+    （明天）」：同一件事講兩次，日期還是錯的。
+
+    天數原本拿美東的今天去減。台北早上美東還在前一天，早上 8:30 公布的數據會多算一天；
+    FOMC 聲明（美東 14:00，台北隔天凌晨）則是台北下午以後少算一天。壞了不會報錯，
+    而且只在一天裡的某幾個小時出現，所以把「現在」釘在幾個時刻，走一遍真的
+    freshness → events → 頭條與「接下來」，比對讀者看到的字。
+    """
+    SCENARIO = {**HeroRendersEveryKindOfLede.SCENARIO, "transitions": [
+        {"name": "通膨由「高」轉「中」", "need": "核心 PCE 需降至 2.8% 以下", "gap": 0.46,
+         "unit": "個百分點", "series": "PCEPILFE", "line": 2.8, "cross": "below"}]}
+    # FRED 發布行事曆在 2026-12-23 的樣子（發布編號 → 美東日期）：核心 PCE 隔年的日期還沒公告
+    CALENDAR = {54: ["2026-12-23"], 180: ["2026-12-24", "2026-12-31"]}
+    BEFORE = "2026-11-25 07:42:00-06"      # 上一次登出：今晚的還沒到
+    TONIGHT = "2026-12-23 07:44:00-06"     # 台北 21:44 登出
+
+    def front_page(self, *now, calendar=None, posted=BEFORE, pce=(2026, 10), estimate=(2026, 11)):
+        """那一刻建置出來的 (頭條, 接下來)。pce＝本站手上到哪一期，estimate＝模型在估哪一期。"""
+        calendar = self.CALENDAR if calendar is None else calendar
+        bundle = Bundle()
+        bundle.add("PCEPILFE", monthly("PCEPILFE", pce, posted))
+        bundle.add("ICSA", Series.from_pairs(
+            "ICSA", [("2026-12-05", 220.0), ("2026-12-12", 222.0)], frequency="w",
+            meta={"updated": "2026-12-17 07:34:00-06"}))
+        with at_taipei(*now), \
+                mock.patch.object(freshness, "_release_dates", lambda rid: calendar.get(rid, [])), \
+                mock.patch.object(freshness, "load_state", dict), \
+                mock.patch.object(treasury, "upcoming", return_value=[]):
+            fresh = freshness.compute(bundle)
+            ctx = {"_bundle": bundle, "freshness": fresh, "fedfunds": None, "expectations": {"items": {
+                "core_pce": {"key": "core_pce", "name": "核心 PCE", "last": None, "track": None,
+                             "next": {"target": estimate, "yoy": 3.36, "mom": 0.25}}}}}
+            listed = events.build(fomc.decision_states(None), None, fresh, [], clock.now(), tw_ok=True)
+            listed = front.with_expectations(ctx, events.for_region(listed, "美國"))
+            hero, _ = front.hero(ctx, self.SCENARIO, HeroRendersEveryKindOfLede.SUMMARY,
+                                 {}, [], None, events=listed)
+            return hero, front.next_up(ctx, self.SCENARIO, fomc.next_meeting())
+
+    @staticmethod
+    def headline(hero):
+        return re.sub(r"<[^>]+>", "", re.search(r"<h1.*?</h1>", hero).group())
+
+    @staticmethod
+    def fourth(hero):
+        """第四格：（大字的日期, 底下那一行）。"""
+        cell = re.search(r"下一個關鍵</dt><dd><a[^>]*><b[^>]*>(.*?)</b><small>(.*?)</small>", hero)
+        return cell.groups() if cell else None
+
+    @staticmethod
+    def schedule(coming):
+        """「接下來」的日程：{名稱: 頁邊寫的相對日期}。"""
+        out = {}
+        for item in re.findall(r'<article class="row when rv".*?</article>', coming):
+            when = re.sub(r"<[^>]+>", "", re.search(r'<span class="k">.*?</span>', item).group())
+            for name in re.search(r"<h3>(.*?)</h3>", item).group(1).split("、"):
+                out[name] = when
+        return out
+
+    # ---- 第四格不重複頭條 ----
+
+    def test_the_fourth_cell_moves_on_when_the_headline_is_todays_release(self):
+        for hour, minute in ((9, 21), (20, 0), (21, 40)):        # 早上、公布前、公布了但 FRED 還沒登出
+            with self.subTest(taipei=f"12/23 {hour}:{minute:02d}"):
+                hero, _ = self.front_page(2026, 12, 23, hour, minute)
+                self.assertEqual(self.headline(hero), "核心 PCE")
+                self.assertEqual(self.fourth(hero), ("12/24", "初領失業金（明天）"))
+
+    def test_late_at_night_after_the_release_it_still_moves_on(self):
+        hero, _ = self.front_page(2026, 12, 23, 23, 30, posted=self.TONIGHT, pce=(2026, 11))
+        self.assertEqual(self.headline(hero), "核心 PCE年增")
+        self.assertIn("已公布", hero)
+        self.assertEqual(self.fourth(hero), ("12/24", "初領失業金（明天）"))
+
+    def test_the_fourth_cell_does_not_repeat_a_pending_fomc(self):
+        """聲明在台北 1/28 03:00。前一天（1/27）整天的頭條就是它，它又剛好是「明天」的事，
+        光靠「從明天起找」擋不掉。"""
+        for hour in (9, 20):
+            with self.subTest(taipei=f"1/27 {hour}:00"):
+                hero, _ = self.front_page(2027, 1, 27, hour, calendar={180: ["2027-01-28"]})
+                self.assertEqual(self.headline(hero), "FOMC利率決議")
+                self.assertEqual(self.fourth(hero), ("1/28", "初領失業金（明天）"))
+
+    def test_without_other_news_the_fourth_cell_may_be_the_fomc(self):
+        """日期是台北的那一天；旁邊「市場定價」寫的是美東的 1/27 會議，所以標明凌晨。"""
+        hero, _ = self.front_page(2027, 1, 25, 10, calendar={})
+        self.assertEqual(self.fourth(hero), ("1/28", "凌晨 FOMC 利率決策（3 天後）"))
+
+    # ---- 今天／明天／N 天後 ----
+
+    def test_a_us_morning_release_is_today_for_the_whole_taipei_day(self):
+        for hour, minute in ((0, 30), (9, 21), (12, 59), (13, 1), (20, 0), (21, 40)):
+            with self.subTest(taipei=f"12/23 {hour}:{minute:02d}"):
+                _, coming = self.front_page(2026, 12, 23, hour, minute)
+                days = self.schedule(coming)
+                self.assertEqual((days["核心 PCE"], days["初領失業金"]), ("今天", "明天"))
+                self.assertIn("下一次公布 12/23（今天）", coming)
+
+    def test_after_taipei_midnight_last_nights_release_is_no_longer_today(self):
+        """台北 12/24 00:30，美東還是 12/23。昨晚公布的核心 PCE 不能還寫「今天」。"""
+        hero, coming = self.front_page(2026, 12, 24, 0, 30, posted=self.TONIGHT, pce=(2026, 11))
+        self.assertEqual(self.fourth(hero), ("12/24", "初領失業金（今天）"))
+        self.assertEqual(self.schedule(coming)["初領失業金"], "今天")
+        self.assertNotIn("核心 PCE", self.schedule(coming))
+        self.assertNotIn("下一次公布", coming)                   # 行事曆還沒有下一次的日期
+
+    def test_a_release_already_on_the_site_is_not_the_next_one(self):
+        """公布當晚 23:30，數字已經進站：頭條寫「已公布」，「接下來」不能還寫今天要公布。"""
+        _, coming = self.front_page(2026, 12, 23, 23, 30, posted=self.TONIGHT, pce=(2026, 11))
+        self.assertNotIn("核心 PCE", self.schedule(coming))
+        self.assertNotIn("下一次公布", coming)
+        self.assertEqual(self.schedule(coming)["初領失業金"], "明天")
+
+    def test_the_fomc_statement_lands_on_the_next_taipei_day(self):
+        """美東 1/27 14:00＝台北 1/28 03:00。名稱裡的日期跟頁邊的天數要是同一套日曆。"""
+        for now, expected in (((2027, 1, 26, 10), "2 天後"), ((2027, 1, 27, 9), "明天"),
+                              ((2027, 1, 27, 20), "明天"), ((2027, 1, 28, 0, 30), "今天")):
+            with self.subTest(taipei=now):
+                _, coming = self.front_page(*now, calendar={})
+                self.assertEqual(self.schedule(coming).get("FOMC 利率決策（1/28 凌晨）"), expected)
+
+    def test_options_expiry_counts_the_same_in_the_morning_and_at_night(self):
+        for hour in (0, 9, 23):
+            with self.subTest(taipei=f"12/23 {hour}:30"):
+                _, coming = self.front_page(2026, 12, 23, hour, 30)
+                self.assertEqual(self.schedule(coming)["月選擇權到期日（1/15）"], "23 天後")
+        _, coming = self.front_page(2027, 1, 15, 23, calendar={})
+        self.assertEqual(self.schedule(coming)["月選擇權到期日（1/15）"], "今天")
+
+    def test_auctions_close_after_taipei_midnight(self):
+        """競標截止是美東 13:00，台北已經是隔天凌晨。"""
+        rows = [{"securityTerm": "10-Year", "securityType": "Note", "auctionDate": "2027-01-12T00:00:00"}]
+        for now, days in (((2027, 1, 11, 9), 2), ((2027, 1, 12, 9), 1), ((2027, 1, 12, 23), 1),
+                          ((2027, 1, 13, 0, 30), 0)):
+            with self.subTest(taipei=now), at_taipei(*now), \
+                    mock.patch.object(treasury, "get_json", return_value=rows):
+                self.assertEqual([a["days"] for a in treasury.upcoming()], [days])
+
+    # ---- 日期往前推之後，預估不能還是上一期的 ----
+
+    def test_the_model_estimate_belongs_to_the_release_it_is_printed_beside(self):
+        """公布隔天早上，來源還沒登錄實際值，它的「下一期」仍是本站手上這一期。
+        那個預估不能印在下一次公布的日期旁邊。"""
+        after = dict(calendar={54: ["2026-12-23", "2027-01-29"], 180: ["2026-12-31"]},
+                     posted=self.TONIGHT, pce=(2026, 11))
+        hero, coming = self.front_page(2026, 12, 24, 9, **after, estimate=(2026, 11))
+        self.assertEqual(self.fourth(hero), ("1/29", "核心 PCE（36 天後）"))
+        self.assertIn("下一次公布 1/29（36 天後）。</p>", coming)
+        hero, coming = self.front_page(2026, 12, 25, 9, **after, estimate=(2026, 12))
+        self.assertEqual(self.fourth(hero), ("1/29", "核心 PCE（35 天後）；模型預估年增 3.36%"))
+        self.assertIn("下一次公布 1/29（35 天後）。模型預估 12 月 核心 PCE", coming)
+
+    # ---- 資料新鮮度頁：同一批天數，旁邊的日期也要是同一套日曆 ----
+
+    def freshness_row(self, *now, series_id, frequency, updated, calendar):
+        """那一刻「各指標的資料日期與下次發布」表上，這一檔的 [下次發布, 倒數]。"""
+        bundle = Bundle()
+        bundle.add(series_id, Series.from_pairs(series_id, [("2026-10-01", 1.0), ("2026-11-01", 2.0)],
+                                                frequency=frequency, meta={"updated": updated}))
+        with at_taipei(*now), \
+                mock.patch.object(freshness, "_release_dates", lambda rid: calendar), \
+                mock.patch.object(freshness, "load_state", dict):
+            html = freshness_page.render({"freshness": freshness.compute(bundle)})
+        body = re.search(r'id="schedule".*?<tbody>(.*?)</tbody>', html, re.S).group(1)
+        cells = re.findall(r"<td[^>]*>(.*?)</td>", body)
+        return [re.sub(r"<[^>]+>", "", cell) for cell in cells[-2:]]
+
+    def test_the_freshness_page_prints_the_date_and_the_countdown_on_one_calendar(self):
+        pce = dict(series_id="PCEPILFE", frequency="m", updated=self.BEFORE, calendar=["2026-12-23"])
+        self.assertEqual(self.freshness_row(2026, 12, 23, 9, 21, **pce), ["2026-12-23", "今天"])
+        # 放款標準調查美東 14:00 公布：台北是隔天凌晨
+        sloos = dict(series_id="DRTSCILM", frequency="q", updated="2026-11-02 13:02:00-06",
+                     calendar=["2027-02-01"])
+        self.assertEqual(self.freshness_row(2027, 2, 1, 10, **sloos), ["2027-02-02", "明天"])
+        self.assertEqual(self.freshness_row(2027, 2, 2, 0, 30, **sloos), ["2027-02-02", "今天"])
+        # 公債殖利率美東 16:15 公布：台北清晨。今天清晨那一份已經到了，下一份是明天
+        yields = dict(series_id="DGS10", frequency="d", updated="2026-12-22 15:16:00-06",
+                      calendar=["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24"])
+        self.assertEqual(self.freshness_row(2026, 12, 23, 9, 45, **yields), ["2026-12-24", "明天"])

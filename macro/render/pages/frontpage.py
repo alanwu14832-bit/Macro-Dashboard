@@ -291,7 +291,7 @@ def _from_policy(event: dict, kind: str) -> dict:
     headline, figure = _split_policy_title(event["title"])
     return {"kind": kind, "eyebrow": event["tag"], "headline": headline,
             "figure": figure, "deck": event.get("detail", ""), "href": event.get("href", "/"),
-            "quiet": ""}
+            "quiet": "", "policy": event.get("policy")}
 
 
 def _decided(policy: list[dict]) -> dict | None:

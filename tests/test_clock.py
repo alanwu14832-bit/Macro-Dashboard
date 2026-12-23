@@ -135,6 +135,28 @@ class UsEventsUseNewYorkDate(unittest.TestCase):
         self.assertEqual(meeting, {"date": date(2026, 9, 16), "days": 0})
 
 
+class ReadersCountOnTheTaipeiCalendar(unittest.TestCase):
+    """要不要劃掉一件事看美東的今天；給讀者看的「今天／明天／N 天後」看台北的今天，
+    而且要看幾點：美東 8:30 是台北同一天晚上，美東 14:00 是台北隔天凌晨。"""
+
+    MORNING, STATEMENT = datetime(2000, 1, 1, 8, 30).time(), datetime(2000, 1, 1, 14, 0).time()
+
+    def test_the_taipei_day_depends_on_the_hour_not_only_the_date(self):
+        for day in (date(2026, 7, 14), date(2026, 12, 23)):          # 夏令、冬令
+            self.assertEqual(clock.taipei_day(day, self.MORNING), day)
+            self.assertEqual(clock.taipei_day(day, self.STATEMENT), day + timedelta(days=1))
+
+    def test_days_until_changes_at_taipei_midnight_only(self):
+        day = date(2026, 12, 23)
+        # 台北 12/22 23:59、12/23 00:01、12/23 12:59（美東 12/22 23:59）、12/23 13:01、12/24 00:01
+        for utc, expected in ((datetime(2026, 12, 22, 15, 59), 1), (datetime(2026, 12, 22, 16, 1), 0),
+                              (datetime(2026, 12, 23, 4, 59), 0), (datetime(2026, 12, 23, 5, 1), 0),
+                              (datetime(2026, 12, 23, 16, 1), -1)):
+            with self.subTest(utc=utc), _utc_runner_at(utc.replace(tzinfo=timezone.utc)):
+                self.assertEqual(clock.days_until(day, self.MORNING), expected)
+                self.assertEqual(clock.days_until(day, self.STATEMENT), expected + 1)
+
+
 # ------------------------------------------------------------ 靜態檢查 -----
 PACKAGES = ["macro", "tools"]
 EXTRA_FILES = ["build.py"]

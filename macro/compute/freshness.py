@@ -17,6 +17,7 @@ from .. import catalogue, clock, paths
 from ..data import Bundle
 from ..http import build_url, get_json
 from ..sources import fred
+from .events import DEFAULT_RELEASE, RELEASE_TIMES
 
 # 上一輪建置看到的每檔序列資料日期。build.py 每輪寫回。
 STATE_FILE = os.path.join(paths.DATA_DIR, "series_dates.json")
@@ -98,6 +99,27 @@ def load_state() -> dict:
         return {}
 
 
+def _next_release(series_id: str, calendar: list[str], updated: datetime | None) -> dict:
+    """行事曆上下一次公布。
+
+      next_release  美東日期——事件清單用它加上公布時刻換算（events.us_data_events）
+      next_taipei   同一次公布在台北是哪一天，給讀者看的
+      days_away     離台北的今天幾天，跟 next_taipei 是同一套日曆
+
+    FRED 已經登出的那一次不算「下一次」：公布當晚數字都進站了，不能還寫「下一次公布：今天」。
+    """
+    at = RELEASE_TIMES.get(series_id, DEFAULT_RELEASE)
+    for candidate in calendar:
+        when = date.fromisoformat(candidate)
+        days = clock.days_until(when, at)
+        posted = (updated is not None and updated.tzinfo is not None
+                  and updated >= datetime.combine(when, at, tzinfo=clock.NEW_YORK))
+        if days >= 0 and not posted:
+            return {"next_release": when, "next_taipei": clock.taipei_day(when, at),
+                    "days_away": days}
+    return {"next_release": None, "next_taipei": None, "days_away": None}
+
+
 def observed_updates(bundle: Bundle, state: dict, today: date) -> tuple[list[dict], dict]:
     """哪些序列的資料日期比上一輪建置往前推了。
 
@@ -138,7 +160,8 @@ def observed_updates(bundle: Bundle, state: dict, today: date) -> tuple[list[dic
 
 
 def compute(bundle: Bundle) -> dict:
-    # 發布日是美東日期，拿美東的今天比（見 clock.us_today）
+    # 資料齡與 FRED 的更新日都是美東日期，拿美東的今天比（見 clock.us_today）；
+    # 下一次公布還有幾天是給讀者看的，照台北算（_next_release）
     today = clock.us_today()
     rows = []
     calendar_failed: list[str] = []
@@ -163,14 +186,6 @@ def compute(bundle: Bundle) -> dict:
             if label not in calendar_failed:
                 calendar_failed.append(label)
             upcoming = []
-        next_release = None
-        days_away = None
-        for candidate in upcoming:
-            when = date.fromisoformat(candidate)
-            if when >= today:
-                next_release = when
-                days_away = (when - today).days
-                break
 
         rows.append({
             "id": series_id, "name": label, "module": module,
@@ -178,8 +193,7 @@ def compute(bundle: Bundle) -> dict:
             "data_age": (today - series.last_date).days if series.last_date else None,
             "updated": updated,
             "updated_days": (today - updated.date()).days if updated else None,
-            "next_release": next_release,
-            "days_away": days_away,
+            **_next_release(series_id, upcoming, updated),
             "frequency": series.frequency,
         })
 

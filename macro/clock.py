@@ -13,7 +13,7 @@
 """
 from __future__ import annotations
 
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 TAIPEI = timezone(timedelta(hours=8), "Asia/Taipei")
@@ -44,6 +44,21 @@ def us_today() -> date:
 def us_now() -> datetime:
     """美東的現在時間。判斷「FOMC 聲明應該已經公布了沒」要看到時分。"""
     return datetime.now(NEW_YORK)
+
+
+def taipei_day(day: date, at: time) -> date:
+    """美東某一天的某個時刻，在台北是哪一天。8:30 的數據是同一天晚上，
+    14:00 的 FOMC 聲明是隔天凌晨——只看日期換算不出來，一定要帶時刻。"""
+    return datetime.combine(day, at, tzinfo=NEW_YORK).astimezone(TAIPEI).date()
+
+
+def days_until(day: date, at: time) -> int:
+    """給讀者看的「今天／明天／N 天後」：美東那一刻離台北的今天幾天。
+
+    us_today() 只管一件事該不該劃掉。拿它去減，台北早上美東還在前一天，今晚的數據
+    會寫成「明天」（2026-12-23 的核心 PCE）。
+    """
+    return (taipei_day(day, at) - today()).days
 
 
 def stamp(prefix: str = "最後更新 ") -> str:

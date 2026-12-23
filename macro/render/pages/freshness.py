@@ -54,7 +54,7 @@ def render(ctx: dict) -> str:
         zh_date(r["data_date"], freq=r["frequency"]),
         _age(r["data_age"], r["frequency"]),
         (r["updated"].strftime("%Y-%m-%d %H:%M") if r["updated"] else "—"),
-        (str(r["next_release"]) if r["next_release"] else "—"),
+        (str(r["next_taipei"]) if r["next_taipei"] else "—"),
         _countdown(r["days_away"]),
     ] for r in d["rows"]]
 
@@ -62,7 +62,8 @@ def render(ctx: dict) -> str:
         "schedule", "各指標的資料日期與下次發布",
         table(["指標", "模組", "最新資料", "資料齡", "FRED 上次更新", "下次發布", "倒數"], rows,
               foot="「資料齡」是相對於該指標自己的頻率評估——季資料 90 天不算舊，"
-                   "日資料 30 天就有問題。標紅代表明顯超出正常延遲。"),
+                   "日資料 30 天就有問題。標紅代表明顯超出正常延遲。"
+                   "「下次發布」與「倒數」照台北的日期。"),
         note="發布日程取自 FRED 官方行事曆"))
 
     # ---- 為什麼沒有即時 ----

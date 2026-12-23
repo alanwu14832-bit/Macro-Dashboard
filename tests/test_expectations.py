@@ -274,7 +274,8 @@ class Wording(unittest.TestCase):
 
 class GateOutlook(unittest.TestCase):
     GATE = {"series": "PCEPILFE", "line": 2.8, "cross": "below", "gap": 0.21}
-    ROWS = {"rows": [{"id": "PCEPILFE", "next_release": date(2026, 10, 29), "days_away": 19}]}
+    ROWS = {"rows": [{"id": "PCEPILFE", "next_release": date(2026, 10, 29),
+                      "next_taipei": date(2026, 10, 29), "days_away": 19}]}
 
     def test_says_when_and_which_side_of_the_line(self):
         ctx = {**context(core_pce=core_pce_item()), "freshness": self.ROWS}
@@ -382,7 +383,7 @@ class ComingUp(unittest.TestCase):
             html = front.next_up(ctx, {"transitions": []}, fomc)
         self.assertEqual(items["CPI"]["expect"], "模型預估：CPI 年增 3.60%、月增 0.53%")
         self.assertEqual(items["零售銷售"]["expect"], "")
-        self.assertTrue(items["FOMC 利率決策（10/28）"]["expect"].startswith("期貨定價："))
+        self.assertTrue(items["FOMC 利率決策（10/29 凌晨）"]["expect"].startswith("期貨定價："))
         self.assertEqual(html.count('<p class="expect">'), 2)
         self.assertIn("市場共識是付費資料", html)
 

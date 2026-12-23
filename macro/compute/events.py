@@ -26,7 +26,9 @@ WEEKDAYS = "一二三四五六日"
 
 # 美國主要發布的美東公布時刻。FRED 的更新時間常比實際發布晚好幾個小時
 # （PPI 美東 8:30 發布，FRED 中午才更新，換成台北就跨到隔天），不能當公布時間。
-RELEASE_TIMES = {"JTSJOL": time(10, 0), "INDPRO": time(9, 15), "DRTSCILM": time(14, 0)}
+# 殖利率不算「今天」的事件，列在這裡是給新鮮度頁換算台北日期用的（H.15 每天 16:15）。
+RELEASE_TIMES = {"JTSJOL": time(10, 0), "INDPRO": time(9, 15), "DRTSCILM": time(14, 0),
+                 "DGS10": time(16, 15)}
 DEFAULT_RELEASE = time(8, 30)
 
 POLICY_ORDER = {"遺漏": 0, "轉向": 1, "變動": 2, "調整": 3, "待公布": 4, "不變": 5}

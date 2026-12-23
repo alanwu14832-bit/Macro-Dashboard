@@ -25,7 +25,7 @@ from __future__ import annotations
 
 import math
 import re
-from datetime import timedelta
+from datetime import time, timedelta
 
 from ... import clock
 from ...compute.scenario import EMPLOYMENT_BANDS, INFLATION_BANDS
@@ -283,18 +283,19 @@ def _unit(text: str) -> str:
 def next_catalyst(ctx: dict, scenario: dict, fomc: dict | None, *,
                   min_days: int = 0) -> dict | None:
     """下一個會動到判定的發布：第一道門檻那條序列的下一次公布；沒有就退回最近的一件事。
-    min_days＝1：頭條已經在報今天的事，這一格從明天起找，不重複頭條。
-    回傳 {date, days, what, expect}。"""
+    min_days＝1：頭條已經在報今天的事，這一格從明天起找，不重複頭條。兩條路都要看它——
+    2026-12-23 的頭條是今晚的核心 PCE，第一條路沒看，這一格又報了一次核心 PCE。
+    回傳 {date, days, what, expect}，date 與 days 都照台北的日曆。"""
     from ...compute import expectations
     first = next((t for t in (scenario.get("transitions") or []) if t.get("gap") is not None), None)
     series_id = (first or {}).get("series")
     row_ = next((r for r in ((ctx.get("freshness") or {}).get("rows") or [])
                  if series_id and r.get("id") == series_id and r.get("next_release")), None)
-    if row_:
+    if row_ and row_["days_away"] >= min_days:
         item = next(iter(expectations.for_release(ctx.get("expectations"), series_id)), None)
-        nxt = (item or {}).get("next")
+        nxt = next_estimate(ctx, series_id, item)
         expect = f'模型預估年增 {nxt["yoy"]:.2f}%' if nxt else ""
-        return {"date": row_["next_release"], "days": row_["days_away"],
+        return {"date": row_["next_taipei"], "days": row_["days_away"],
                 "what": row_.get("name") or (item or {}).get("name") or "", "expect": expect}
     dated = [i for i in upcoming(ctx, fomc) if i["days"] is not None and i["days"] >= min_days
              and i["kind"] in ("央行", "數據")]
@@ -302,10 +303,10 @@ def next_catalyst(ctx: dict, scenario: dict, fomc: dict | None, *,
         return None
     pick = min(dated, key=lambda i: i["days"])
     when = clock.today() + timedelta(days=pick["days"])
-    # 日期已經是這一格的大字，名稱裡的「（1/27）」拿掉；利率決議的期貨定價在「市場定價」那一格
-    what = re.sub(r"（\d{1,2}/\d{1,2}）$", "", pick["what"])
+    # 日期已經是這一格的大字，名稱用不帶日期的那個；利率決議的期貨定價在「市場定價」那一格
     expect = "" if pick["kind"] == "央行" else pick.get("expect", "")
-    return {"date": when, "days": pick["days"], "what": what, "expect": expect}
+    return {"date": when, "days": pick["days"], "what": pick.get("short") or pick["what"],
+            "expect": expect}
 
 
 # 頭條在報「今天」的事：決議、今天的數據、待公布、遺漏
@@ -395,9 +396,11 @@ def hero(ctx: dict, scenario: dict, summary: dict, diff: dict,
     lede = frontpage.lede(events, scenario, ctx.get("_bundle"), news)
     items = since_items(diff, reading_changes, scenario, prior)
     from ...fomc import next_meeting
+    # 頭條在報待公布的 FOMC 時，聲明往往是「明天」凌晨的事，光靠「從明天起找」擋不掉，
+    # 第四格直接不看這一場
+    fomc = None if lede.get("policy") == "待公布" else next_meeting()
     body = hero_shell(lede, since_block(items, prior, bool(diff.get("first_run"))),
-                      lead_note(key_strip(key_cells(ctx, scenario, summary, lede["kind"],
-                                                    next_meeting())),
+                      lead_note(key_strip(key_cells(ctx, scenario, summary, lede["kind"], fomc)),
                                 story_block(story, events)))
     return body, bool(items)
 
@@ -976,17 +979,22 @@ def _when(days: int | None) -> str:
     return {0: "今天", 1: "明天"}.get(days, f"{days} 天後")
 
 
+# 美股開盤的美東時刻：台北同一天晚上，所以到期日在兩邊是同一個日期
+US_OPEN = time(9, 30)
+
+
 def _next_opex() -> dict | None:
-    """下一個月選擇權到期日（每月第三個星期五）。到期日是美東日期，拿美東的今天比。"""
+    """下一個月選擇權到期日（每月第三個星期五）。以那一場開盤為準，離幾天照台北算。"""
     from datetime import date, timedelta
-    us_today = clock.us_today()
+    today_ = clock.today()
     for offset in (0, 1):
-        year = us_today.year + (us_today.month + offset - 1) // 12
-        month = (us_today.month + offset - 1) % 12 + 1
+        year = today_.year + (today_.month + offset - 1) // 12
+        month = (today_.month + offset - 1) % 12 + 1
         first = date(year, month, 1)
         third = first + timedelta(days=(4 - first.weekday()) % 7 + 14)
-        if third >= us_today:
-            return {"date": third, "days": (third - us_today).days}
+        days = clock.days_until(third, US_OPEN)
+        if days >= 0:
+            return {"date": third, "days": days}
     return None
 
 
@@ -1015,6 +1023,16 @@ def model_estimate(ctx: dict, series_id: str | None) -> str:
     return "模型預估：" + "；".join(parts) if parts else ""
 
 
+def next_estimate(ctx: dict, series_id: str, item: dict | None) -> dict | None:
+    """模型對「下一次公布」的預估。
+
+    來源隔天才登錄實際值，公布當晚到隔天，它的「下一期」還是本站手上已經有的這一期——
+    那個數字不能印在下一次公布的日期旁邊，回 None。
+    """
+    nxt = (item or {}).get("next")
+    return None if nxt and nxt["target"] == released_period(ctx, series_id) else nxt
+
+
 def gate_outlook(ctx: dict, transition: dict) -> str:
     """一道門檻旁邊的一句：哪一天會知道、模型預估下一個讀數在門檻的哪一邊。
 
@@ -1029,10 +1047,10 @@ def gate_outlook(ctx: dict, transition: dict) -> str:
                 if r.get("id") == series_id and r.get("next_release")), None)
     text = ""
     if row:
-        when = row["next_release"]
+        when = row["next_taipei"]
         text = f'下一次公布 {when.month}/{when.day}（{_when(row["days_away"])}）。'
     item = next(iter(expectations.for_release(ctx.get("expectations"), series_id)), None)
-    nxt = (item or {}).get("next")
+    nxt = next_estimate(ctx, series_id, item)
     if nxt and transition.get("line") is not None:
         line = transition["line"]
         crossed = nxt["yoy"] < line if transition.get("cross") == "below" else nxt["yoy"] > line
@@ -1048,12 +1066,17 @@ def gate_outlook(ctx: dict, transition: dict) -> str:
 
 
 def upcoming(ctx: dict, fomc: dict | None) -> list[dict]:
-    """未來會來的事。回傳 [{days, kind, what}]，days 可能是 None（日期未定）。"""
+    """未來會來的事。回傳 [{days, kind, what}]，days 照台北算，可能是 None（日期未定）。"""
+    from ...fomc import ANNOUNCE_AT
     from ...sources import treasury
     items: list[dict] = []
     if fomc:
+        # 名稱裡的日期跟頁邊的天數用同一套日曆：聲明在台北是會議日的隔天凌晨。
+        # 標明「凌晨」，因為「市場定價」寫的是美東的「1/27 會議」。
+        day = clock.taipei_day(fomc["date"], ANNOUNCE_AT)
         items.append({"days": fomc["days"], "kind": "央行",
-                      "what": f'FOMC 利率決策（{fomc["date"].month}/{fomc["date"].day}）',
+                      "what": f'FOMC 利率決策（{day.month}/{day.day} 凌晨）',
+                      "short": "凌晨 FOMC 利率決策",
                       "expect": futures_pricing(ctx.get("fedfunds"))})
     for item in ((ctx.get("freshness") or {}).get("imminent") or [])[:6]:
         # 日頻序列（公債殖利率）每個交易日都「今天公布」，列進來等於每天多一列雜訊

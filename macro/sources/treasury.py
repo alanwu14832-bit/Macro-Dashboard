@@ -9,12 +9,14 @@
 """
 from __future__ import annotations
 
-from datetime import date, datetime
+from datetime import date, datetime, time
 
 from .. import clock
 from ..http import get_json
 
 UPCOMING = "https://www.treasurydirect.gov/TA_WS/securities/upcoming?format=json"
+# 競標截止的美東時刻（結果接著公布）。台北已經是隔天凌晨，離幾天要用它換算。
+CLOSES_AT = time(13, 0)
 
 # 天期 → 中文名。只列這些，其餘（13-Week 之類的例行國庫券）不顯示。
 TERMS = {
@@ -54,7 +56,7 @@ def upcoming(*, days: int = 21, ttl: float = 6 * 3600) -> list[dict]:
         if key in out:
             continue
         out[key] = {
-            "date": when, "days": (when - today).days,
+            "date": when, "days": clock.days_until(when, CLOSES_AT),
             "term": label, "type": {"Note": "中期公債", "Bond": "長期公債",
                                     "TIPS": "抗通膨債", "FRN": "浮動利率"}.get(kind, kind),
         }
