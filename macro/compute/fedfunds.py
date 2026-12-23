@@ -9,11 +9,16 @@
 會議落在月底（10/28、1/27 這種）時，當月合約幾乎全是會前天數，反解會把
 雜訊放大幾十倍；FedWatch 的做法是改用下個月（沒有會議）的合約，它的
 月平均就是會後利率本身。這裡照做。
+
+報價要夠新才算（2026-12-23）。公開行情源對成交清淡的月份常常只給得出幾週前的最後
+一筆，而且請求是成功的、不會標成存檔。1/27 那場會議因此用 10/23 的報價算出「84% 不動」，
+那是 12/9 升息以前的價格，方向跟市場相反。現在每一個用到的合約都要過 `quote_problem()`：
+早於最近一次決議、或超過 MAX_QUOTE_DAYS 天的不用，頁面寫缺、講明停在哪一天。
 """
 from __future__ import annotations
 
 import calendar
-from datetime import date
+from datetime import date, datetime, time
 
 from .. import clock, fomc
 from ..data import Bundle
@@ -22,6 +27,48 @@ from ..sources import fedfunds as source
 STEP_BP = 25
 MIN_POST_DAYS = 10       # 會後天數少於這個，就改用下月合約
 HORIZON_MONTHS = 12
+MAX_QUOTE_DAYS = 5       # 日曆天：週五的報價過完連假到下週三還算新
+
+
+def last_decision(bundle: Bundle, now: datetime) -> datetime | None:
+    """最近一次政策利率可能改變的時刻（美東）。
+
+    行事曆上已經開完的會議；臨時會議不在行事曆上，用目標區間最後一次變動的生效日補。
+    例會的生效日是隔天，那一種照舊算會議當天。
+    """
+    moments = [datetime.combine(m, fomc.ANNOUNCE_AT, tzinfo=clock.NEW_YORK) for m in fomc.MEETINGS]
+    target = bundle["DFEDTARU"]
+    for i in range(len(target) - 1, 0, -1):
+        if abs(target.values[i] - target.values[i - 1]) > 1e-9:
+            effective = target.dates[i]
+            if not any(0 <= (effective - m).days <= 3 for m in fomc.MEETINGS):
+                moments.append(datetime.combine(effective, time(0, 0), tzinfo=clock.NEW_YORK))
+            break
+    return max((m for m in moments if m <= now), default=None)
+
+
+def quote_problem(quoted_at: str | None, now: datetime, decided: datetime | None) -> str | None:
+    """這一筆報價為什麼不能用；能用就回 None。報價日寫台北日期，跟頁面上的報價時間一致。"""
+    try:
+        quoted = datetime.fromisoformat(quoted_at or "")
+    except ValueError:
+        return "沒有附報價時間"
+    if quoted.tzinfo is None:
+        quoted = quoted.replace(tzinfo=clock.TAIPEI)
+    local = quoted.astimezone(clock.TAIPEI)
+    if decided is not None and quoted < decided:
+        return (f"報價停在 {local.month}/{local.day}，"
+                f"早於 {decided.month}/{decided.day} 的決議")
+    if (now - quoted).days > MAX_QUOTE_DAYS:
+        return f"報價停在 {local.month}/{local.day}，已經 {(now - quoted).days} 天沒有更新"
+    return None
+
+
+def contract_for(meeting: date) -> str:
+    """這場會議要看哪個月的合約：月中看當月，月底看下個月。"""
+    ym = f"{meeting.year}-{meeting.month:02d}"
+    days = calendar.monthrange(meeting.year, meeting.month)[1]
+    return ym if days - meeting.day >= MIN_POST_DAYS else _next_month(ym)
 
 
 def implied_rates(prices: dict[str, float]) -> dict[str, float]:
@@ -72,16 +119,11 @@ def implied_path(prices: dict[str, float], effr: float,
         days_in_month = calendar.monthrange(when.year, when.month)[1]
         # 決策日當天仍是舊利率，新利率隔天生效
         post_days = days_in_month - when.day
-        if post_days >= MIN_POST_DAYS:
-            if ym not in implied:
-                break
-            r_after = (implied[ym] * days_in_month - r_before * when.day) / post_days
-            basis = ym
-        else:
-            basis = _next_month(ym)
-            if basis not in implied:
-                break
-            r_after = implied[basis]
+        basis = contract_for(when)
+        if basis not in implied:
+            break
+        r_after = ((implied[ym] * days_in_month - r_before * when.day) / post_days
+                   if basis == ym else implied[basis])
         change_bp = (r_after - r_before) * 100
         probs = split_probability(change_bp)
         p_hike = probs["hike25"] + probs["hike50"]
@@ -140,6 +182,8 @@ def compute(bundle: Bundle) -> dict:
         return {"available": False, "reason": "沒有有效聯邦資金利率（DFF）可當起點",
                 "rows": [], "monthly": []}
 
+    now = clock.us_now()
+    decided = last_decision(bundle, now)
     months = source.contract_months(today, HORIZON_MONTHS)
     found = source.fetch([symbol for _, symbol in months])
     monthly = []
@@ -150,13 +194,20 @@ def compute(bundle: Bundle) -> dict:
         monthly.append({"ym": ym, "symbol": symbol, "price": row["price"],
                         "implied": round(100.0 - row["price"], 3),
                         "stale": row["stale"], "quoted_at": row.get("quoted_at"),
-                        "source": row.get("source")})
-    prices = {m["ym"]: m["price"] for m in monthly}
+                        "source": row.get("source"),
+                        "problem": quote_problem(row.get("quoted_at"), now, decided)})
+    prices = {m["ym"]: m["price"] for m in monthly if not m["problem"]}
     rows = implied_path(prices, effr, fomc.MEETINGS, today)
     if not rows:
+        meeting = next((m for m in fomc.MEETINGS if m >= today), None)
+        needed = next((m for m in monthly if meeting and m["ym"] == contract_for(meeting)), None)
+        gap = ((needed["problem"] if needed else "沒有拿到對應的合約") if monthly
+               else "這一輪拿不到聯邦基金期貨報價")
         return {"available": False,
-                "reason": ("這一輪拿不到聯邦基金期貨報價" if not monthly
-                           else "行事曆上的下次會議沒有對應的合約"),
+                "meeting": f"{meeting.month}/{meeting.day}" if meeting else None,
+                "gap": gap,
+                "reason": (f"{meeting.month}/{meeting.day} 會議的機率這一輪不算：{gap}"
+                           if meeting else "行事曆上沒有下一次會議"),
                 "rows": [], "monthly": monthly, "effr": effr}
 
     return {
@@ -167,7 +218,7 @@ def compute(bundle: Bundle) -> dict:
         "rows": rows,
         "monthly": monthly,
         "stale": all(m["stale"] for m in monthly),
-        "quoted_at": max((m["quoted_at"] for m in monthly if m["quoted_at"]), default=None),
+        "quoted_at": max((m["quoted_at"] for m in monthly if not m["problem"]), default=None),
         "summary": summarise(rows),
         "next": rows[0],
     }

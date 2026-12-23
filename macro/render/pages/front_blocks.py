@@ -344,6 +344,18 @@ def key_cells(ctx: dict, scenario: dict, summary: dict, lede_kind: str,
             "市場定價", f'{top_p * 100:.0f}{_unit("%")}',
             f'期貨定價 {esc(nxt.get("label", ""))} 會議{names[top_k]}的機率' + (f'；{rest}' if rest else ""),
             kind="市", href="/fed/"))
+    else:
+        # 期貨報價太舊、機率不算的時候，改報每天都有的那個市場價格：2 年期公債對政策利率。
+        # 它講的是一兩年的方向，不是下一次會議的機率，兩句話都要寫清楚。
+        stance = (ctx.get("rates") or {}).get("stance") or {}
+        futures = ctx.get("fedfunds") or {}
+        if stance.get("market_gap") is not None:
+            missing = (f'；{esc(futures["meeting"])} 升降息機率缺，{esc(futures["gap"])}'
+                       if futures.get("meeting") and futures.get("gap") else "")
+            cells.append(key_cell(
+                "市場定價", f'{fmt(stance["market_gap"], 2, signed=True)}{_unit("pp")}',
+                f'2 年期公債減政策利率：{esc(stance.get("market_implies", ""))}{missing}',
+                kind="市", href="/fed/"))
     # 頭條在報今天的發布或決議時，「下一個關鍵」從明天起找，免得兩處講同一件事
     cat = next_catalyst(ctx, scenario, fomc, min_days=1 if lede_kind in TODAY_KINDS else 0)
     if cat:
@@ -995,11 +1007,15 @@ def _next_opex() -> dict | None:
 #   期貨定價（市場）、模型預估（聯準銀行的即時預估）、沒有（其餘的發布）。
 
 def futures_pricing(fedfunds: dict | None) -> str:
-    """下一次 FOMC 的期貨隱含機率，一句話。只列超過 0.5% 的結果。"""
+    """下一次 FOMC 的期貨隱含機率，一句話。只列超過 0.5% 的結果。
+
+    報價太舊、這一輪不算的時候照實寫缺，不能整句消失——那看起來像「沒有定價」。
+    """
     nxt = (fedfunds or {}).get("next") or {}
     probs = nxt.get("probs") or {}
     if not probs:
-        return ""
+        gap = (fedfunds or {}).get("gap")
+        return f"期貨定價：缺（{gap}）" if gap else ""
     names = [("hike50", "升息 2 碼"), ("hike25", "升息 1 碼"), ("hold", "不動"),
              ("cut25", "降息 1 碼"), ("cut50", "降息 2 碼")]
     parts = [f'{name} {probs[key] * 100:.0f}%' for key, name in names if probs.get(key, 0) >= 0.005]
@@ -1147,7 +1163,6 @@ def price_rows(ctx: dict) -> list[dict]:
     us = eq.get("us") or {}
     vol = market.get("volatility") or {}
     shape = rates.get("shape") or {}
-    credit = {c["name"]: c for c in (rates.get("credit") or {}).get("rows") or []}
 
     rows: list[dict] = []
     live = {item["name"]: item for item in us.get("indices") or []}
@@ -1175,10 +1190,7 @@ def price_rows(ctx: dict) -> list[dict]:
         rows.append({"name": "10 年減 2 年", "href": "/fed/",
                      "level": fmt(shape["slope_10_2"], 2, signed=True), "unit": "pp",
                      "cap": "曲線形狀", "text": shape.get("label") or ""})
-    high_yield = credit.get("高收益")
-    if high_yield:
-        rows.append({"name": "高收益利差", "href": "/fed/", "level": fmt(high_yield["value"], 2),
-                     "unit": "%", "cap": f'十年第 {fmt(high_yield.get("pct10y"), 0)} 百分位', "chg": None})
+    # 信用利差不列在這裡：換成聯準會的月資料之後不是「今日價格」（2026-12-23），在 /fed/
     if vol.get("vix") is not None:
         rows.append({"name": "VIX", "href": "/market/", "level": fmt(vol["vix"], 1),
                      "cap": vol.get("verdict") or "", "chg": None})

@@ -217,6 +217,9 @@ def section_readings(ctx):
               f"（+50bp {probs.get('hike50', 0) * 100:.0f}%）／"
               f"不變 {probs.get('hold', 0) * 100:.0f}%／"
               f"降息 {probs.get('cut25', 0) * 100:.0f}%")
+    elif ff.get("gap"):
+        print(f"下次會議　：{ff.get('meeting')}　期貨隱含機率缺（{ff['gap']}）"
+              "——不要引用任何期貨機率，也不要用舊的")
     if ff.get("summary"):
         print(f"路徑　　　：{ff['summary']}")
     if ff.get("effr") is not None:
@@ -436,7 +439,10 @@ def section_taiwan(ctx, found):
 
 def section_expectations(ctx):
     head("8. 公布前的預期（模型與期貨；引用時一定要寫明來源，不能寫成「市場預期」或「共識」）")
-    ff = (ctx.get("fedfunds") or {}).get("next") or {}
+    futures = ctx.get("fedfunds") or {}
+    ff = futures.get("next") or {}
+    if not ff.get("probs") and futures.get("gap"):
+        print(f"FOMC {futures.get('meeting')}　期貨定價：缺（{futures['gap']}）")
     if ff.get("probs"):
         probs = ff["probs"]
         print(f"FOMC {ff.get('label')}　期貨定價：不動 {probs.get('hold', 0) * 100:.0f}%、"

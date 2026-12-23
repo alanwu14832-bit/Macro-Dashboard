@@ -390,14 +390,14 @@ def real_rate_restrictive(ctx):
 @rule
 def credit_complacent(ctx):
     rows = ctx["rates"]["credit"]["rows"]
-    hy = next((r for r in rows if r["name"] == "高收益"), None)
-    if not hy or hy.get("pct10y") is None or hy["pct10y"] > 20:
+    spread = next((r for r in rows if r["id"] == "GZ_SPREAD"), None)
+    if not spread or spread.get("pct10y") is None or spread["pct10y"] > 20:
         return None
     return _signal(
         "credit_complacent",
-        "信用利差處在十年低檔，市場幾乎沒有反映風險",
+        "公司債利差處在十年低檔",
         "利差低檔時，任何壞消息的重定價空間都特別大",
-        f"高收益利差 {hy['value']:.2f}%，十年百分位 {hy['pct10y']:.0f}%",
+        f"公司債利差 {spread['value']:.2f}%，十年百分位 {spread['pct10y']:.0f}%",
         "neutral", "low", "利率")
 
 

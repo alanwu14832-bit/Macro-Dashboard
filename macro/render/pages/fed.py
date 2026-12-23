@@ -1,8 +1,9 @@
 """聯準會與利率頁：政策立場、完整殖利率曲線、長端拆解、信用。"""
 from __future__ import annotations
 
-from ..common import (checks_block, curve_chart, hbar_chart,
-                      legend_note, line_chart, signals_block)
+from ...sources import credit as credit_source
+from ..common import (checks_block, curve_chart, legend_note, line_chart,
+                      signals_block)
 from ..html import (accordion, callout, delta_span, esc, fmt, kv, pct, section,
                     stat, table, zh_date)
 
@@ -136,10 +137,17 @@ def _prob_cell(p25: float, p50: float, word: str) -> str:
 def _futures_block(ff: dict) -> str:
     """每次 FOMC 的升降息機率——FedWatch 的算法，原料是公開的期貨報價。"""
     if not ff.get("available"):
+        quotes = [[esc(m["ym"]), f'<code>{esc(m["symbol"])}</code>', fmt(m["price"], 3),
+                   esc((m.get("quoted_at") or "—")[:10]), esc(m.get("problem") or "可用")]
+                  for m in ff.get("monthly") or []]
         return section(
             "futures", "期貨隱含升降息機率",
-            f'<p class="muted">{esc(ff.get("reason") or "這一輪拿不到聯邦基金期貨報價")}。'
-            f'上方「2 年期 vs 政策利率」仍可讀整段路徑的方向。</p>',
+            callout(f'<strong>缺：</strong>{esc(ff.get("reason") or "這一輪拿不到聯邦基金期貨報價")}。'
+                    f'舊報價算出來的機率方向可能相反，所以不登。'
+                    f'上方「2 年期 vs 政策利率」每天更新，可以讀一到兩年的方向。')
+            + (accordion("各月合約最後一筆報價停在哪一天",
+                         table(["合約月", "代號", "價格", "報價日", "能不能用"], quotes))
+               if quotes else ""),
             terms=["fed_funds_futures"])
 
     rows = []
@@ -159,7 +167,7 @@ def _futures_block(ff: dict) -> str:
     monthly = [[esc(m["ym"]), f'<code>{esc(m["symbol"])}</code>', fmt(m["price"], 3),
                 pct(m["implied"], 3),
                 esc((m.get("quoted_at") or "—")[:16].replace("T", " "))
-                + ("（存檔）" if m.get("stale") else "")]
+                + (f'（沒有採用：{esc(m["problem"])}）' if m.get("problem") else "")]
                for m in ff["monthly"]]
 
     stale_note = ("　報價取自存檔，這一輪沒抓到新價。" if ff.get("stale") else "")
@@ -277,30 +285,29 @@ def render(ctx: dict, signals: list[dict]) -> str:
     # ---- 信用 ----
     credit = d["credit"]
     if credit.get("rows"):
-        rows = [[esc(r["name"]), pct(r["value"], 2),
+        rows = [[esc(r["name"]), pct(r["value"], 2, signed=r["id"] == "EBP"),
                  delta_span(r["chg_1m"], 2, suffix=" pp", good_is_up=False),
                  delta_span(r["chg_3m"], 2, suffix=" pp", good_is_up=False),
                  fmt(r["pct10y"], 0, suffix="%"),
                  fmt(r["z10y"], 2, signed=True)]
                 for r in credit["rows"]]
         body.append(section(
-            "credit", "信用利差：壓力已經反映多少",
-            hbar_chart("各級距利差的十年百分位",
-                       [{"name": r["name"], "value": r["pct10y"]}
-                        for r in credit["rows"] if r["pct10y"] is not None],
-                       suffix="%", digits=0, label_width=90,
-                       sign_color=None,
-                       sub="百分位低＝利差在十年低檔＝市場沒有反映壓力")
-            + table(["級距", "利差", "近一月", "近三月", "十年百分位", "z 分數"], rows)
-            + callout(f'判定：<strong>{esc(credit["verdict"])}</strong>', key=True),
-        terms=["credit_spread", "percentile_rank", "zscore"]))
-
-    body.append(section("credit-trend", "高收益與投資級利差走勢", line_chart(
-        "信用利差", [(credit.get("hy_series"), "高收益", "series-2"),
-                    (credit.get("ig_series"), "投資級", "series-1")],
-        years=20, default_years=10, suffix="%", digits=2,
-        sub="利差擴大通常領先違約率與失業率"),
-                        terms=["credit_spread"]))
+            "credit", "公司債利差：在十年裡的什麼位置",
+            callout(f'判定：<strong>{esc(credit["verdict"])}</strong>', key=True)
+            + table(["", f'{credit["as_of"].month} 月', "近一月", "近三月", "十年百分位", "z 分數"], rows,
+                    foot="公司債利差是一大批美國非金融公司無擔保債的平均利差（Gilchrist–Zakrajšek），"
+                         "不是高收益債專屬；超額溢酬是其中扣掉預期違約之後剩下的部分，負值代表低於長期平均。")
+            + line_chart("公司債利差與超額溢酬",
+                         [(credit.get("spread_series"), "公司債利差", "series-1"),
+                          (credit.get("ebp_series"), "超額溢酬", "series-2")],
+                         years=30, default_years=10, suffix="%", digits=2, freq="m",
+                         sub="2020 年與 2008 年的高點可以拉長區間看")
+            + f'<p class="muted">來源：<a href="{credit_source.EBP_PAGE}" target="_blank" '
+              f'rel="noopener noreferrer">聯準會</a>，每次更新會重估整段歷史。'
+              f'<strong>更正：</strong>2026-12-23 以前這裡用 ICE 的高收益利差，寫成「十年高檔」；'
+              f'那份資料在 FRED 只剩三年，放回十年裡利差其實偏低。</p>',
+            note="月資料，每月第四個工作日更新",
+            terms=["credit_spread", "percentile_rank", "zscore"]))
 
     # ---- 金融情勢與資產負債表 ----
     conditions = d["conditions"]
