@@ -110,6 +110,8 @@ class Live(unittest.TestCase):
         for name, options, reason in [
                 ("空白", {"rounds": [{"answer": "blank"}]}, "證交所回了空白的內容"),
                 ("錯誤代碼", {"rounds": [{"answer": "rtcode"}]}, "證交所回了錯誤代碼 9999"),
+                ("兩種都有", {"rounds": [{"answer": "mixed"}]},
+                 "證交所回了空白的內容，另一部分在 12 秒內沒有回應"),
                 ("代理 500", {"proxy": "500"}, "本站的報價代理回了 HTTP 500"),
                 ("連不上", {"proxy": "down"}, "連不上本站的報價代理")]:
             with self.subTest(name):
