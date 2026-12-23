@@ -22,12 +22,13 @@ from macro import archive, cbc_board, clock, data, deepdive, fomc, morning, path
 from macro import http as http_layer
 from macro.sources import cbc as cbc_source, fomc_text
 from macro.sources import taiwan as dgbas_source
-from macro.compute import (commodities, debt, due, equities, expectations, fedfunds, freshness,
+from macro.compute import (capital, commodities, debt, due, equities, expectations, fedfunds, freshness,
                            reaction, events,
                            growth, inflation, labor, market, news, rates,
                            scenario, signals, taiwan, world)
 from macro.render import api, layout
 from macro.render.pages import (archive as archive_page,
+                                capital as capital_page,
                                 deepdive as deepdive_page,
                                 expense as expense_page,
                                 guide as guide_page,
@@ -59,7 +60,7 @@ MODULES = [
     ("labor", labor), ("inflation", inflation), ("rates", rates),
     ("fedfunds", fedfunds), ("debt", debt), ("growth", growth), ("market", market), ("world", world),
     ("commodities", commodities), ("equities", equities),
-    ("taiwan", taiwan),
+    ("taiwan", taiwan), ("capital", capital),
     ("news", news), ("freshness", freshness),
     ("expectations", expectations),
 ]
@@ -189,6 +190,8 @@ def main() -> int:
         print(f"   ⚠ 台灣 CPI：{dgbas_source.LAST_ERROR}", flush=True)
         if os.environ.get("GITHUB_ACTIONS"):
             print(f"::warning title=台灣 CPI 抓不到::{dgbas_source.LAST_ERROR}", flush=True)
+    for gap in (ctx.get("capital") or {}).get("gaps") or []:
+        print(f"   ⚠ 台灣資本市場：{gap}", flush=True)
     # 公布前的模型預估抓不到時頁面會講明「這一輪沒有取得」，紀錄裡也要看得見
     expect_error = (ctx.get("expectations") or {}).get("error")
     if expect_error:
@@ -357,6 +360,8 @@ def main() -> int:
         ("/tw/", "台股", "台股",
          "加權與櫃買指數、權值股、熱力圖、三大法人資金流向與融資融券，每 5 秒更新。",
          lambda: equities_page.render_tw(ctx)),
+        ("/capital/", "台灣資本市場", "台灣資本市場", capital_page.LEDE,
+         lambda: capital_page.render(ctx)),
         ("/market/", "市場面", "市場面",
          "股債相關性、波動率定位與實質利率張力——總經判斷被定價了多少。",
          lambda: market_page.render(ctx, found)),

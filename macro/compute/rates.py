@@ -150,7 +150,8 @@ def credit(bundle: Bundle) -> dict:
     }
 
 
-def _rank_word(rank: float) -> str:
+def rank_word(rank: float) -> str:
+    """百分位的說法。五段，全站的利率與利差都用這一套。"""
     return ("處在十年低檔" if rank < 20 else "偏低" if rank < 40
             else "在十年中位附近" if rank < 60 else "偏高" if rank < 80 else "處在十年高檔")
 
@@ -160,9 +161,9 @@ def _credit_verdict(rows: list[dict]) -> str:
     ranks = {r["id"]: r["pct10y"] for r in rows if r["pct10y"] is not None}
     if "GZ_SPREAD" not in ranks:
         return "資料不足"
-    text = f'公司債利差{_rank_word(ranks["GZ_SPREAD"])}（十年第 {ranks["GZ_SPREAD"]:.0f} 百分位）'
+    text = f'公司債利差{rank_word(ranks["GZ_SPREAD"])}（十年第 {ranks["GZ_SPREAD"]:.0f} 百分位）'
     if "EBP" in ranks:
-        text += (f'；扣掉預期違約之後的超額溢酬{_rank_word(ranks["EBP"])}'
+        text += (f'；扣掉預期違約之後的超額溢酬{rank_word(ranks["EBP"])}'
                  f'（第 {ranks["EBP"]:.0f} 百分位）')
     return text
 
