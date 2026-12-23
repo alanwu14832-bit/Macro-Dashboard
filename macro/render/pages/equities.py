@@ -1,6 +1,9 @@
 """股市報價頁：美股、台股、其他新興市場。"""
 from __future__ import annotations
 
+import json
+from datetime import datetime
+
 from ..common import hbar_chart, line_chart
 from ..html import (callout, delta_span, esc, fmt, section, stat, table,
                     zh_date)
@@ -9,6 +12,45 @@ from ..html import (callout, delta_span, esc, fmt, section, stat, table,
 def _stamp(rows: list[dict]) -> str:
     when = next((r["quoted_at"] for r in rows if r.get("quoted_at")), None)
     return when.strftime("%Y-%m-%d %H:%M") if when else "—"
+
+
+def _span(times: list[datetime], day) -> str:
+    """一組報價時間 → 「09:19–10:38」；不是 day 那天的，前面加上日期。
+
+    用整組的範圍，不用第一檔的時間：來源只給一部分時，沒拿到的那幾十檔停在更早。
+    quotes.js 的 span() 是同一種寫法，改一邊就要一起改另一邊。
+    """
+    def write(when: datetime, today) -> str:
+        return ("" if when.date() == today else f"{when:%m/%d} ") + f"{when:%H:%M}"
+    first, last = min(times), max(times)
+    start, end = write(first, day), write(last, first.date())
+    return start if start.endswith(end) else f"{start}–{end}"
+
+
+def _live_bar(rows: list[dict], fetched: datetime) -> str:
+    """頁面最上面那一列：燈、狀態，以及每一檔的報價時間（給 quotes.js 講「停在幾點」）。
+
+    送出去的就是最壞的情況：燈是灰的，寫的是快照與快照裡報價的時間。沒有 JS、第一輪
+    還沒回來、代理一檔都沒給，這一列都不必改就是對的；拿到盤中的報價才點亮。
+    """
+    times = {str(r["symbol"]): r["quoted_at"] for r in rows if r.get("quoted_at")}
+    when = f"（報價 {_span(list(times.values()), fetched.date())}）" if times else ""
+    stamps = json.dumps({s: t.isoformat(timespec="seconds") for s, t in times.items()})
+    return (
+        f'<div class="live-bar is-static" data-quotes-live '
+        f'data-built="{fetched.isoformat(timespec="seconds")}">'
+        f'<span class="live-dot"></span>'
+        f'<span class="quote-status" id="quote-status">'
+        f'建置快照 {fetched:%Y-%m-%d %H:%M}{when}</span></div>'
+        f'<script type="application/json" id="quote-times">{stamps}</script>')
+
+
+# 兩頁共用的說明：燈是什麼意思、拿不到的時候會看到什麼
+LAMP_NOTE = (
+    '<strong>燈亮著，才是盤中正在跳的報價。</strong>收盤、放慢或沒拿到時燈是灰的，'
+    '狀態列會寫明是哪一種。來源塞車時常常只給一部分，甚至一檔都不給：沒拿到的數字'
+    '畫虛線、停在原來的樣子，狀態列寫明拿到幾檔、沒拿到的停在幾點。沒有代理的環境'
+    '（例如本機以 http.server 預覽）只有建置快照。')
 
 
 def _live(symbol: str, field: str, market: str, digits: int, inner: str) -> str:
@@ -173,13 +215,10 @@ def render_us(ctx: dict) -> str:
                 '<code>~/Desktop/fincept-mcp</code>，可用環境變數 '
                 '<code>FINCEPT_ROOT</code> 指定其他位置）。</p></div>')
 
-    fetched = d["fetched_at"].strftime("%Y-%m-%d %H:%M")
-
+    us, em = d["us"], d["em"]
     body.append(
-        f'<div class="live-bar" data-quotes-live>'
-        f'<span class="live-dot"></span>'
-        f'<span class="quote-status" id="quote-status">建置快照 {esc(fetched)}</span>'
-        f'</div>'
+        _live_bar([*(us.get("proxies") or []), *us["stocks"], *us["sectors"], *em["etfs"]],
+                  d["fetched_at"])
         + callout(
             f'頁面載入後會透過 <code>/api/quotes</code> 代理更新報價：美股與'
             f'新興市場的個股與 ETF 每 45 秒，取自 Finnhub（免費層 60 次/分，'
@@ -188,13 +227,10 @@ def render_us(ctx: dict) -> str:
             f'加倍（最慢 5 分鐘），一偵測到變化立刻恢復。<br>'
             f'<strong>原始指數（^GSPC、^KS11 等）維持建置快照</strong>'
             f'——報價 API 的免費層不含指數，所以本站另列一組追蹤同標的的'
-            f'大盤 ETF，那一組才是會跳動的。<br>'
-            f'沒有代理的環境（例如本機以 http.server 預覽）會安靜降級成'
-            f'建置快照，狀態列的燈號會轉灰並註明。'
+            f'大盤 ETF，那一組才是會跳動的。<br>{LAMP_NOTE}'
             f'　<a href="/tw/">台股報價已獨立成頁 →</a>'))
 
     # ================================================================ 美股 ==
-    us = d["us"]
     if not us["indices"] and us.get("expired"):
         body.append(section("us", "美股", _expired_note(us["expired"])
                             + '<p class="muted">標普 500 與那斯達克的每日收盤見'
@@ -257,7 +293,6 @@ def render_us(ctx: dict) -> str:
             note="以 SPDR 類股 ETF 代表"))
 
     # ========================================================== 新興市場 ==
-    em = d["em"]
     if not em["indices"] and em.get("expired"):
         body.append(section("em", "其他新興市場指數", _expired_note(em["expired"])))
     if em["indices"]:
@@ -293,23 +328,19 @@ def render_tw(ctx: dict) -> str:
         return ('<div class="card"><p class="muted">'
                 '報價來源目前不可用，請稍後重新建置。</p></div>')
 
-    fetched = d["fetched_at"].strftime("%Y-%m-%d %H:%M")
+    tw = d["tw"]
+    tiles_in = [r for key in ("groups", "ai", "semi")
+                for group in tw.get(key) or [] for r in group["rows"]]
     body.append(
-        f'<div class="live-bar" data-quotes-live>'
-        f'<span class="live-dot"></span>'
-        f'<span class="quote-status" id="quote-status">建置快照 {esc(fetched)}</span>'
-        f'</div>'
+        _live_bar([*tw["index"], *tw["stocks"], *tw["etfs"], *tiles_in], d["fetched_at"])
         + callout(
             f'頁面載入後每 <strong>5 秒</strong>透過 <code>/api/quotes</code> 代理'
             f'向證交所更新報價（含加權與櫃買指數）——5 秒是證交所對外發布'
             f'行情快照的節奏，這已是公開資料的即時上限，真正的逐筆行情要'
             f'付費資訊源。<strong>收盤後自動放慢</strong>（最慢 90 秒），'
-            f'開盤偵測到變化立刻恢復。<br>'
-            f'沒有代理的環境（例如本機以 http.server 預覽）會安靜降級成'
-            f'建置快照，狀態列的燈號會轉灰並註明。'
+            f'開盤偵測到變化立刻恢復。<br>{LAMP_NOTE}'
             f'　<a href="/equities/">美股與其他市場 →</a>'))
 
-    tw = d["tw"]
     if tw["index"] or tw["stocks"]:
         tiles = []
         for r in tw["index"]:

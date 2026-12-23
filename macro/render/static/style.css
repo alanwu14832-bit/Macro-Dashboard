@@ -785,12 +785,13 @@ details.acc .acc-body { padding: var(--s05) 0 var(--s35); }
 
 /* ------------------------------------------------------------ 即時報價 ---- */
 .live-bar {
-  display: flex; align-items: center; gap: var(--s2); margin-bottom: var(--s3);
+  display: flex; align-items: flex-start; gap: var(--s2); margin-bottom: var(--s3);
   padding: var(--s15) var(--s3); border: 1px solid var(--border); border-radius: 999px;
   background: var(--surface); width: fit-content; max-width: 100%;
 }
 .live-dot {
   width: 7px; height: 7px; border-radius: 50%; background: var(--good);
+  margin-top: calc(var(--lh-13) / 2 - 3.5px);   /* 狀態列折成兩三行時，燈對齊第一行 */
   flex: none; animation: live-pulse 2.4s ease-in-out infinite;
 }
 @keyframes live-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
@@ -798,7 +799,14 @@ details.acc .acc-body { padding: var(--s05) 0 var(--s35); }
 :root.page-hidden .live-dot { animation-play-state: paused; }
 .quote-status { font-size: var(--t-13); line-height: var(--lh-13); color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .quote-status.muted { color: var(--ink-muted); }
+/* 燈有三種：亮＝數字是活的；空心＝只拿到一部分；灰＝不是活的（收盤、放慢、沒拿到）。
+   class 加在 .live-bar 自己身上——加在 <html> 上，這裡選不到，燈就會一直閃。 */
+.live-bar.is-partial .live-dot { background: none; box-shadow: inset 0 0 0 2px var(--good); animation: none; }
 .live-bar.is-static .live-dot { background: var(--ink-muted); animation: none; }
+.quote-status strong { color: var(--critical-ink); font-weight: var(--w-semibold); }
+
+/* 這一輪沒拿到的報價：旁邊的數字剛更新，這一格沒有。虛線＝缺口，跟圖表同一個意思。 */
+.q-old { text-decoration: underline dashed var(--ink-muted); text-underline-offset: 3px; }
 
 /* 數字更新時短暫打光，讓讀者看得到哪一格動了 */
 @keyframes q-flash { from { background: var(--neutral-wash); } to { background: transparent; } }
@@ -930,6 +938,9 @@ details.acc.terms > summary { color: var(--ink-muted); font-weight: var(--w-medi
 /* 格子的底色已經是漲跌色了：代號與漲跌幅再用灰字、紅字、綠字，壓在最深的底上只有
    2.5:1。格子裡的字一律用墨色（最深的底上 8:1），方向由底色與正負號表示。 */
 .heat-tile :is(.ht-code, .ht-chg, .ht-chg *) { color: var(--ink); }
+/* 沒拿到的那幾格：整格換成虛線框，數字就不必再畫一次 */
+.heat-tile.q-old { border-style: dashed; border-color: var(--ink-muted); }
+.heat-tile.q-old, .heat-tile .q-old { text-decoration: none; }
 
 /* ========================================================= 側欄子選單 == */
 /* 每個大標是一個 <details>：summary 裡是原本的 nav-item（點了就換頁）

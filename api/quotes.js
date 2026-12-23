@@ -10,6 +10,13 @@
  *   /api/quotes?tw=^TWII          加權指數 → 同一個 MIS，t00 channel
  *   /api/quotes?us=AAPL,SPY       其他市場 → 需要 FINNHUB_API_KEY
  *
+ * 狀態碼一律是 200，一檔都沒拿到也是。有沒有拿到要看內容：
+ *   tw / other          拿到的報價
+ *   gaps.tw / .other    { missing: 這一輪沒拿到的代號,
+ *                         absent:  來源有回應、但裡面沒有這一檔,
+ *                         why:     沒拿到的原因，寫成可以直接放上狀態列的話 }
+ * 2026-12-23 證交所塞車，這支每次都回 200 加一個空清單，頁面就一直寫「已更新」。
+ *
  * 用 CommonJS 是因為專案沒有 package.json，.js 會被當成 CommonJS；
  * Node 18+ 有全域 fetch，所以不影響功能。
  */
@@ -27,9 +34,20 @@ const TW_INDEX = {
   "^TWII": { channel: "tse_t00.tw", code: "t00" },
   "^TWOII": { channel: "otc_o00.tw", code: "o00" },
 };
+// 每檔要問上市（tse）與上櫃（otc）兩個 channel，因為事前不知道它在哪個市場。
+//
+// 證交所回得多慢跟一次問幾檔有關（2026-12-23 塞車時量的：2–4 檔有七成 12 秒內回得來，
+// 10 檔以上幾乎都不行），所以頁面最上面那五格（兩個指數、三檔權值股）自己一批，
+// 其餘每 50 檔一批。一頁一百檔，一輪剛好三次請求——再多就碰到證交所對請求次數的限制。
+const TW_HEAD = 5;
+const TW_BATCH = 50;
+const MIS_TIMEOUT_MS = 12_000;
+
 // 供應商每檔報價都要一次呼叫，而 Finnhub 免費層是 60 次/分。頁面上有
 // 四十幾個非台股代號，逐檔快取讓所有訪客共用同一次上游呼叫。
 const QUOTE_TTL_MS = 45_000;
+const FINNHUB_TIMEOUT_MS = 10_000;
+const US_LIVE_MS = 15 * 60_000;      // 最後成交在這段時間內才算開盤中
 
 const twCache = new Map();
 const quoteCache = new Map();
@@ -102,63 +120,93 @@ function shapeTaiwan(row) {
   };
 }
 
-async function misFetch(channels) {
-  const url = `${TWSE_MIS}?ex_ch=${encodeURIComponent(channels)}&json=1&delay=0`;
-  const response = await fetch(url, {
-    headers: { "User-Agent": UA, Referer: "https://mis.twse.com.tw/stock/index.jsp" },
-    signal: AbortSignal.timeout(12_000),
-  });
-  if (!response.ok) throw new Error(`TWSE HTTP ${response.status}`);
-  const payload = await response.json();
-  // 證交所限流時回的是 HTTP 200 加非 0000 的 rtcode，只看狀態碼會誤判成功
-  if (payload.rtcode !== "0000") throw new Error(`TWSE rtcode ${payload.rtcode}`);
-  return (payload.msgArray || []).filter((r) => r.c);
+/** 把抓取失敗寫成讀者看得懂的話——這句會直接出現在頁面的狀態列上。 */
+function plainReason(error, limitMs) {
+  if (error?.name === "TimeoutError" || error?.name === "AbortError") {
+    return `在 ${limitMs / 1000} 秒內沒有回應`;
+  }
+  if (error?.cause) return "連線失敗";      // fetch 的網路錯誤（被拒、斷線、DNS）都帶 cause
+  return error?.message || String(error);
 }
 
-async function fetchTaiwan(codes, indexSymbols) {
-  if (!codes.length && !indexSymbols.length) return [];
-  const key = "tw:" + codes.join(",") + "|" + indexSymbols.join(",");
+/** 一批代號問一次。整批不能用就丟例外。 */
+async function misFetch(symbols) {
+  const channels = symbols.flatMap((s) =>
+    TW_INDEX[s] ? [TW_INDEX[s].channel] : [`tse_${s}.tw`, `otc_${s}.tw`]);
+  const url = `${TWSE_MIS}?ex_ch=${encodeURIComponent(channels.join("|"))}&json=1&delay=0`;
+
+  const response = await fetch(url, {
+    headers: { "User-Agent": UA, Referer: "https://mis.twse.com.tw/stock/index.jsp" },
+    signal: AbortSignal.timeout(MIS_TIMEOUT_MS),
+  });
+  if (!response.ok) throw new Error(`回了 HTTP ${response.status}`);
+  const text = await response.text();
+  let payload;
+  try { payload = JSON.parse(text); } catch { throw new Error("回了看不懂的內容"); }
+  // 證交所限流時回的是 HTTP 200 加非 0000 的 rtcode，只看狀態碼會誤判成功
+  if (payload?.rtcode !== "0000") throw new Error(`回了錯誤代碼 ${payload?.rtcode}`);
+  const rows = (payload.msgArray || []).filter((r) => r.c);
+  if (!rows.length) throw new Error("回了空的清單");
+  return rows;
+}
+
+/** 台股：分批問，每一批各自成敗——一批逾時不能把其他批已經拿到的也丟掉。 */
+async function fetchTaiwan(symbols) {
+  const value = { data: [], missing: [], absent: [], why: null };
+  if (!symbols.length) return value;
+  const key = symbols.join(",");
   const hit = twCache.get(key);
-  if (hit && Date.now() - hit.at < UPSTREAM_TTL_MS) return hit.data;
+  if (hit && Date.now() - hit.at < UPSTREAM_TTL_MS) return hit.value;
 
-  // 每檔要 tse + otc 兩個 channel，熱力圖讓代號破百，單一請求會超過
-  // MIS 能接受的長度——40 檔一批並行送。
-  const allChannels = codes.flatMap((c) => [`tse_${c}.tw`, `otc_${c}.tw`])
-    .concat(indexSymbols.map((s) => TW_INDEX[s].channel));
-  const batches = [];
-  for (let i = 0; i < allChannels.length; i += 80) {
-    batches.push(misFetch(allChannels.slice(i, i + 80).join("|")));
+  const batches = [symbols.slice(0, TW_HEAD)];
+  for (let i = TW_HEAD; i < symbols.length; i += TW_BATCH) {
+    batches.push(symbols.slice(i, i + TW_BATCH));
   }
-  const found = new Map(
-    (await Promise.all(batches)).flat().map((r) => [r.c, r]));
+  const settled = await Promise.allSettled(batches.map(misFetch));
 
-  const data = codes.filter((c) => found.has(c)).map((c) => shapeTaiwan(found.get(c)));
-  for (const symbol of indexSymbols) {
-    const row = found.get(TW_INDEX[symbol].code);
-    if (!row) continue;
-    const shaped = shapeTaiwan(row);
-    shaped.symbol = symbol;               // t00 → ^TWII
-    data.push(shaped);
-  }
-  twCache.set(key, { at: Date.now(), data });
-  return data;
+  const reasons = new Set();
+  settled.forEach((outcome, i) => {
+    if (outcome.status === "rejected") {
+      value.missing.push(...batches[i]);
+      reasons.add(plainReason(outcome.reason, MIS_TIMEOUT_MS));
+      return;
+    }
+    const found = new Map(outcome.value.map((row) => [row.c, row]));
+    for (const symbol of batches[i]) {
+      const row = found.get(TW_INDEX[symbol]?.code ?? symbol);
+      if (row) value.data.push({ ...shapeTaiwan(row), symbol });   // t00 → ^TWII
+      else value.absent.push(symbol);
+    }
+  });
+  if (reasons.size) value.why = "證交所" + [...reasons].join("、");
+
+  // 沒拿到也記住這幾秒：塞車時每一次重問都是在幫它更塞
+  twCache.set(key, { at: Date.now(), value });
+  return value;
 }
 
 /* ------------------------------------------------------------- 其他市場 -- */
 
 async function quoteFinnhub(symbol, token) {
   const url = `https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(symbol)}&token=${token}`;
-  const response = await fetch(url, { signal: AbortSignal.timeout(10_000) });
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const response = await fetch(url, { signal: AbortSignal.timeout(FINNHUB_TIMEOUT_MS) });
+  if (!response.ok) throw new Error(`回了 HTTP ${response.status}`);
   const q = await response.json();
-  if (q.c === undefined || q.c === 0) throw new Error("no quote");
+  // Finnhub 對不存在的代號回 200、價格 0：這是「沒有這一檔」，不是「這次沒拿到」
+  if (q.c === undefined || q.c === 0) {
+    throw Object.assign(new Error("沒有這一檔"), { absent: true });
+  }
+  const quotedMs = q.t ? q.t * 1000 : null;
   return {
     symbol, price: q.c,
     change: q.d ?? null, change_percent: q.dp ?? null,
     open: q.o ?? null, high: q.h ?? null, low: q.l ?? null,
     previous_close: q.pc ?? null,
-    quoted_at: q.t ? new Date(q.t * 1000).toISOString() : null,
-    market_status: "", is_intraday: true, source: "finnhub.io",
+    quoted_at: quotedMs ? new Date(quotedMs).toISOString() : null,
+    // 供應商不說開盤沒有，看最後成交時間：開盤中這些大型股與 ETF 每幾秒就有成交
+    market_status: "",
+    is_intraday: quotedMs !== null && Date.now() - quotedMs < US_LIVE_MS,
+    source: "finnhub.io",
   };
 }
 
@@ -182,30 +230,32 @@ async function cachedQuote(symbol, token) {
 
 async function fetchOther(symbols) {
   const token = process.env.FINNHUB_API_KEY || process.env.MARKETDATA_API_KEY;
-  if (!token) return { supported: false, data: [] };
-  if (!symbols.length) return { supported: true, data: [] };
+  const value = { supported: !!token, provider: token ? "finnhub" : null,
+                  data: [], missing: [], absent: [], why: null };
+  if (!symbols.length) return value;
+  if (!token) {
+    value.missing = symbols;
+    value.why = "代理未設定 Finnhub 金鑰";
+    return value;
+  }
 
   // Finnhub 免費層不含指數，^ 開頭的一定失敗，別浪費額度去打
   const servable = symbols.filter((s) => !s.startsWith("^"));
-  const skipped = symbols.length - servable.length;
+  value.absent = symbols.filter((s) => s.startsWith("^"));
 
-  const results = await Promise.allSettled(
+  const settled = await Promise.allSettled(
     servable.map((symbol) => cachedQuote(symbol, token)));
-  const failures = results.filter((r) => r.status === "rejected");
-
-  const notes = [];
-  if (skipped) notes.push(`${skipped} 檔指數不在此供應商的免費層，維持建置快照`);
-  if (failures.length) {
-    notes.push(`${failures.length}/${servable.length} 檔取不到：`
-      + (failures[0].reason?.message || failures[0].reason));
-  }
-
-  return {
-    supported: true,
-    provider: "finnhub",
-    data: results.filter((r) => r.status === "fulfilled").map((r) => r.value),
-    note: notes.length ? notes.join("；") : undefined,
-  };
+  const reasons = new Set();
+  settled.forEach((outcome, i) => {
+    if (outcome.status === "fulfilled") value.data.push(outcome.value);
+    else if (outcome.reason?.absent) value.absent.push(servable[i]);
+    else {
+      value.missing.push(servable[i]);
+      reasons.add(plainReason(outcome.reason, FINNHUB_TIMEOUT_MS));
+    }
+  });
+  if (reasons.size) value.why = "Finnhub " + [...reasons].join("、");
+  return value;
 }
 
 // 上限 200：熱力圖讓台股頁的代號到了一百出頭，60 會把後半截掉
@@ -216,30 +266,20 @@ module.exports = async (req, res) => {
   setCors(res);
   if (req.method === "OPTIONS") return res.status(204).end();
 
-  const twRaw = splitParam(req.query.tw).map((c) => c.toUpperCase().split(".")[0]);
-  const twCodes = twRaw.filter((c) => /^\d{4,6}[A-Z]?$/.test(c));
-  const twIndices = twRaw.filter((c) => TW_INDEX[c]);
-  const others = splitParam(req.query.us);
+  // 順序照頁面排的：最上面的先問
+  const tw = [...new Set(splitParam(req.query.tw).map((s) => s.toUpperCase().split(".")[0]))]
+    .filter((s) => TW_INDEX[s] || /^\d{4,6}[A-Z]?$/.test(s));
+  const us = [...new Set(splitParam(req.query.us))];
 
-  const body = { fetched_at: new Date().toISOString(), tw: [], other: [], errors: [] };
+  const [twResult, usResult] = await Promise.all([fetchTaiwan(tw), fetchOther(us)]);
+  const gap = ({ missing, absent, why }) => ({ missing, absent, why });
 
-  const [twResult, otherResult] = await Promise.allSettled([
-    fetchTaiwan(twCodes, twIndices),
-    fetchOther(others),
-  ]);
-
-  if (twResult.status === "fulfilled") body.tw = twResult.value;
-  else body.errors.push(`tw: ${twResult.reason?.message || twResult.reason}`);
-
-  if (otherResult.status === "fulfilled") {
-    body.other = otherResult.value.data;
-    body.other_supported = otherResult.value.supported;
-    body.provider = otherResult.value.provider || null;
-    if (otherResult.value.note) body.errors.push(otherResult.value.note);
-  } else {
-    body.other_supported = false;
-    body.errors.push(`other: ${otherResult.reason?.message || otherResult.reason}`);
-  }
-
-  return res.status(200).json(body);
+  return res.status(200).json({
+    fetched_at: new Date().toISOString(),     // 拿到的時間，不是收到請求的時間：塞車時差十幾秒
+    tw: twResult.data,
+    other: usResult.data,
+    other_supported: usResult.supported,
+    provider: usResult.provider,
+    gaps: { tw: gap(twResult), other: gap(usResult) },
+  });
 };
