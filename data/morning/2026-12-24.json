@@ -1,0 +1,181 @@
+{
+ "date": "2026-12-24",
+ "written_at": "2026-12-24T11:00:10+08:00",
+ "model": "claude-opus-5-5",
+ "title": "核心PCE升至3.4%，晶片法案懸而未決",
+ "lede": "美國11月核心PCE年增3.4%，報導稱是三年新高，強化聯準會明年再緊縮的押注。國會一致通過的晶片出口管制法案仍等川普簽字，美中則把貿易休戰延長半年；台股前一天重挫，今天反彈。本站判定沒有變。",
+ "stories": [
+  {
+   "headline": "美國核心PCE年增3.4%創三年新高，第三季GDP維持4.3%",
+   "paragraphs": [
+    "美國經濟分析局12月23日同時公布11月PCE物價與第三季GDP第三次估算。Zacks整理，11月核心PCE月增0.2%，年增3.4%，為三年來最高；整體PCE年增3.8%。Market Chameleon整理，第三季實質GDP年化成長4.3%，與第二次估算相同，同季核心PCE年化漲幅由2.5%上修到2.6%。"
+   ],
+   "why": [
+    "Zacks形容，物價偏高加上接近充分就業，一起把GDP推在三年來最強的水準。通膨為何卡在高檔，這幾篇報導沒有進一步拆解，只指出月增率放慢、年增率仍高。"
+   ],
+   "impact": [
+    "路透（經Kitco轉載）報導，這份數據強化了聯準會明年進一步緊縮的押注，美股當天走勢反覆。Babypips認為偏黏的核心PCE與穩健的GDP可能推升美元，美元指數漲0.21%，10年期美債殖利率約5.02%、幾乎沒動。"
+   ],
+   "mechanism": "一般而言，物價指標持續偏高時，市場對政策利率路徑的定價通常往上調，先反映在短天期公債殖利率，再經由利差影響美元匯率與企業、家庭的借款成本。",
+   "sources": [
+    {
+     "title": "Big Morning for Economic Data, Pre-Markets Mixed - December 23, 2026",
+     "outlet": "Zacks",
+     "url": "https://www.zacks.com/stock/news/3049849/big-morning-for-economic-data-pre-markets-mixed"
+    },
+    {
+     "title": "Q3 GDP Grew 4.3% in Third Estimate, Unchanged; Core PCE Revised to 2.6%",
+     "outlet": "Market Chameleon",
+     "url": "https://marketchameleon.com/articles/b/2026/12/23/gdp-q3-2026-third-estimate"
+    },
+    {
+     "title": "Wall St rises with Nvidia but trade choppy as inflation data spurs caution",
+     "outlet": "路透（Kitco 轉載）",
+     "url": "http://www.kitco.com/news/off-the-wire/2026-12-23/wall-st-rises-nvidia-trade-choppy-inflation-data-spurs-caution"
+    }
+   ]
+  },
+  {
+   "headline": "國會一致通過晶片出口管制法案，川普未表態；台股前日重挫、輝達反彈",
+   "paragraphs": [
+    "Manufacturing Dive報導，美國眾議院12月21日以331票對0票通過《2026年出口管制現代化法案》，參議院已先一致通過。法案把AI晶片出口分兩級，輝達Blackwell這類先進處理器屬「受限」級；違規罰款由交易額2倍提高到4倍。ABC新聞報導，川普22日被問到是否簽署，只說「再看看」。"
+   ],
+   "why": [
+    "CNBC報導，法案因黃仁勳與一家被控把晶片轉運中國的新加坡公司主管的醜聞而重獲動能；華盛頓郵報則把它定位為國會要收回川普的對中晶片出口權力。"
+   ],
+   "impact": [
+    "經濟日報報導，台股23日受法案牽動AI供應鏈前景，加上標普調降輝達信評，重挫1,396點，台積電跌3.72%、聯發科跌5.89%。輝達23日反彈4.4%，The Company Chronicle引述Investing.com歸因於川普對簽署有所保留。Manufacturing Dive指出中方據報揚言反制；接下來看川普是否簽字。"
+   ],
+   "mechanism": "出口管制一般經由兩條路影響供應鏈：直接限縮受管制產品對特定市場的銷售，以及提高合規成本與不確定性；上游設計、代工與組裝的營收通常跟終端客戶的出貨許可連動。",
+   "sources": [
+    {
+     "title": "Congress passes bill that tightens chip export controls",
+     "outlet": "Manufacturing Dive",
+     "url": "https://www.manufacturingdive.com/news/congress-passes-bill-tightens-chip-export-controls-china-nvidia/886565/"
+    },
+    {
+     "title": "House passes AI export control bills, sending them to Trump amid Nvidia scandal fallout",
+     "outlet": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html"
+    },
+    {
+     "title": "12月24日盤前／美中延長休戰送暖 輝達領漲費半 台股力拚年底四萬關卡",
+     "outlet": "經濟日報",
+     "url": "https://money.udn.com/money/story/5607/9959341"
+    }
+   ]
+  },
+  {
+   "headline": "美中貿易休戰再延長六個月至2027年7月10日",
+   "paragraphs": [
+    "星島日報報導，美國財長貝森特與貿易代表葛里爾12月23日發表聯合聲明，把原定2027年1月10日到期的貿易休戰（釜山協議）延長六個月至2027年7月10日，維持較低關稅並放寬部分出口限制；北京尚未正式確認。這是2025年10月釜山協議後的第二度展延。"
+   ],
+   "why": [
+    "聯合聲明說，延長可避免不必要的經濟干擾，也讓美方加強重振關鍵產業。經濟日報分析，川普政府想爭取時間降低關鍵產業對中國的依賴。世界日報引述紐約時報，美方先前因中國供應的稀土數量不足而不願長期延長。"
+   ],
+   "impact": [
+    "世界日報引述紐時，延長暫時化解一場可能升級的衝突，但北京據報正研擬稀土出口反制，川普也還沒簽晶片法案；經濟日報同樣認為晶片管制仍可能讓美中再起貿易戰。經濟日報的台股盤前則把休戰延長列為今天的利多之一。"
+   ],
+   "mechanism": "關稅休戰延長通常降低進出口商面對的政策不確定性，讓企業較容易規劃庫存與訂單；涉及稀土等關鍵原料時，供應疑慮一般也會反映在原料與替代供應商的價格上。",
+   "sources": [
+    {
+     "title": "特朗普政府宣布中美貿易休戰延長半年",
+     "outlet": "星島日報",
+     "url": "https://www.singtaousa.com/2026/12/23/news/usa/trump-admin-extends-us-china-trade-truce-for-six-months/"
+    },
+    {
+     "title": "美中貿易休兵再延半年！為何比上次久？川普的盤算恐遭晶片戰攪局",
+     "outlet": "經濟日報",
+     "url": "https://money.udn.com/money/story/5599/9959290"
+    },
+    {
+     "title": "美中貿易休戰延長半年 分析：川普面臨政治挑戰 正與時間賽跑",
+     "outlet": "世界日報",
+     "url": "https://www.worldjournal.com/wj/story/124277/9959283"
+    }
+   ]
+  },
+  {
+   "headline": "川普稱無立即攻擊伊朗計畫，油價回落近3%",
+   "paragraphs": [
+    "Quartz報導，川普22日表示美國近期沒有對伊朗採取新軍事行動的計畫，23日油價下跌：布蘭特原油期貨一度跌2.7%至每桶91.35美元，西德州原油跌2.8%至82.02美元。兩者前一天才因中東油輪遇襲各漲逾3%。"
+   ],
+   "why": [
+    "Quartz指出，除了川普的表態，美元走強與美國原油庫存增加也壓低油價。"
+   ],
+   "impact": [
+    "Babypips整理，西德州原油當天收跌3.71%；The Company Chronicle報導航空股走高。報導沒有點名對台灣的影響。"
+   ],
+   "mechanism": "一般而言，地緣風險升溫時油價通常計入供應中斷的風險溢價，風險降溫時溢價隨之縮小；油價再經由燃料成本影響航空、運輸業與物價中的能源項目。",
+   "sources": [
+    {
+     "title": "Oil prices fall nearly 3% after Trump says there are no immediate plans to strike Iran",
+     "outlet": "Quartz",
+     "url": "https://qz.com/oil-prices-fall-trump-no-immediate-iran-strike-122326"
+    },
+    {
+     "title": "Financial & Forex Market Recap: Dec. 23, 2026 - Babypips.com",
+     "outlet": "Babypips",
+     "url": "https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-23"
+    },
+    {
+     "title": "Stocks close higher: Nvidia bounces 4.4% and the Dow is back above 50,000",
+     "outlet": "The Company Chronicle",
+     "url": "https://thecompanychronicle.com/story/stocks-close-nvidia-rebound-dow-50000-december-23-2026"
+    }
+   ]
+  }
+ ],
+ "sections": {
+  "us": {
+   "heading": "昨夜美國市場",
+   "paragraphs": [
+    "昨夜（12/23）美股收高，標普 500 收 7,378.44 點，距一年高點仍差 5.6%；那斯達克收 24,745.98 點，道瓊工業收 50,106.46 點。VIX 為 17.35，處於常態區間。",
+    "美國 10 年期公債殖利率 5.02%，10 年實質利率 2.86%，30 年期 5.41%；10 年減 2 年利差 0.17 個百分點。廣體美元指數最新一筆為 125.88（12/18），近一月漲 2.2%。",
+    "商品方面，本站序列最新一筆 WTI 原油 86.64 美元、布蘭特 93.05 美元；黃金 3,582.17 美元，近三月跌 19.0%；銅近一月跌 9.6%。"
+   ]
+  },
+  "markets": {
+   "heading": "台股美股",
+   "paragraphs": [
+    "台股今天盤中反彈，加權指數一度來到 38,105.58 點，漲 834.45 點（2.2%），昨收 37,271.13 點；櫃買指數 290.45，漲 0.2%。權值股中，台積電盤中 2,130 元、漲 65 元（3.1%），鴻海 224.5 元漲 5 元，聯發科 3,575 元漲 65 元，台達電 1,055 元漲 65 元（6.6%），廣達 293 元、中華電 171 元小漲。",
+    "美股權值股方面，輝達收 140.81 美元，漲 5.88 美元（4.4%）；蘋果 342.43 美元、微軟 460.21 美元各漲 0.3%，亞馬遜漲 0.2%；Alphabet 289.42 美元、Meta 730.22 美元各跌 0.2%。"
+   ]
+  },
+  "watch": {
+   "heading": "今天要看什麼",
+   "paragraphs": [
+    "今晚台北 21:30 美國公布初領失業金，是本週剩下唯一的重大美國數據。核心 PCE 與實質 GDP 已在 12/23 公布。",
+    "模型預估（克里夫蘭聯準銀行 Inflation Nowcasting，12/23 的估計）：下一次 CPI 年增 3.40%、核心 CPI 年增 2.93%；下一次核心 PCE 年增 3.38%。模型預估（亞特蘭大聯準銀行 GDPNow）第四季年化季增 0.8%。1/27 FOMC 這次沒有可用的期貨定價。",
+    "台灣今天沒有重大數據或政策決議。台灣央行 12/17 已升息半碼，重貼現率由 2% 調到 2.125%，下次理監事會在 2027-03-18。"
+   ]
+  },
+  "verdict": {
+   "heading": "本站判定",
+   "paragraphs": [
+    "本站判定與上一份存檔相同：九宮格仍是「通膨未解」（就業中 × 通膨高），政策重心通膨優先，傾向偏升息（score 5）。訊號共 11 條，偏升息 5、偏降息 4、中性 2，沒有新增或消失的訊號。",
+    "關鍵讀數只有小幅變動：10 年實質利率由 2.87% 下降到 2.86%，10 減 2 利差由 0.16 上升到 0.17 個百分點，衰退風險刻度由 55.67 降到 54.80。核心 PCE 3.41%、失業率 4.00%、三月均非農 47.00 千人都沒有變。",
+    "台灣的兩條規則（國發會景氣燈號紅燈 40 分、外銷訂單動向指數 49.0）也與上一份相同，這兩條不帶升降息方向。"
+   ]
+  }
+ },
+ "session": {
+  "us_date": "2026-12-23",
+  "overnight": true
+ },
+ "checks": {
+  "numbers": 89,
+  "sources": 12,
+  "searches": 6
+ },
+ "usage": {
+  "requests": 1,
+  "input_tokens": 26,
+  "output_tokens": 18663,
+  "cache_creation_input_tokens": 52958,
+  "cache_read_input_tokens": 339380,
+  "web_search_requests": 6,
+  "attempts": 1,
+  "cost_usd": 0.766
+ }
+}
