@@ -1,6 +1,6 @@
 {
  "date": "2026-12-25",
- "generated_at": "2026-12-25T02:10:06+08:00",
+ "generated_at": "2026-12-25T07:20:18+08:00",
  "signals": [
   {
    "key": "core_pce_above_target",
@@ -118,7 +118,7 @@
   "real_ten_year": 2.86,
   "policy_upper": 4.25,
   "curve_10_2": 0.16999999999999993,
-  "recession_gauge": 54.76883971892127,
+  "recession_gauge": 54.69513822659355,
   "composite_labor": -0.8608054220239554
  },
  "readings_tw": {
