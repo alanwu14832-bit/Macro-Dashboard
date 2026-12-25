@@ -1,0 +1,175 @@
+{
+ "date": "2026-12-25",
+ "written_at": "2026-12-25T10:51:22+08:00",
+ "model": "claude-opus-5-5",
+ "title": "美中休兵延半年，晶片法案仍待簽",
+ "lede": "美中把貿易休兵延長到 2027 年 7 月，但國會剛通過的晶片出口管制法案還在川普桌上，兩件事一鬆一緊。台股 23 日因法案重挫、24 日跟著美股反彈收復三萬八；美國初領失業金持平。本站判定沒有變，仍是「通膨未解」。",
+ "stories": [
+  {
+   "headline": "美中貿易休兵延長六個月，到期日延至 2027 年 7 月 10 日",
+   "paragraphs": [
+    "美國財政部長貝森特與貿易代表葛里爾週三（美東 23 日）發布聯合聲明，宣布美中貿易休兵延長六個月。TMGM 晨報整理，到期日由 1 月 10 日延到 2027 年 7 月 10 日；這份去年在釜山談成的協議，內容是中國供應稀土、採購美國農產品，美方維持較低關稅並放寬晶片出口限制。美聯社提醒，川普 2025 年初的貿易戰曾把對中關稅拉高到 145%。"
+   ],
+   "why": [
+    "美聯社與 NPR 報導，延長是在川普與習近平上週會面後宣布；川普說兩人關係好，因為中國是美國最大買家。Fortune 引述川普說這項協議「will allow us to continue our unprecedented progress」，並指出休兵讓美中貿易自 2025 年夏天以來大致穩定。"
+   ],
+   "impact": [
+    "美聯社報導，消息加上美股上漲，帶動週四亞股走高。但晶片摩擦沒有消失，國會本週通過法案限制中國取得高階晶片。亞洲協會政策研究院的 Wendy Cutler 對美聯社表示，休兵延長不代表 2027 年緊張不會升高。美聯社另指出，中國已表示美方不退讓就報復，分析師點名稀土限制。"
+   ],
+   "mechanism": "關稅休兵一般而言是降低政策不確定性：進出口商比較能規劃訂單與庫存，貿易相關產業的風險溢酬通常隨之調整。但休兵有期限，到期日前後通常又會成為市場重新評估的時點。",
+   "sources": [
+    {
+     "title": "U.S. and China agree to extend their trade truce for 6 months",
+     "outlet": "美聯社（Washington Times 轉載）",
+     "url": "https://www.washingtontimes.com/news/2026/dec/24/us-china-agree-extend-trade-truce-six-months/"
+    },
+    {
+     "title": "Trump, Xi extend U.S.-China trade truce, even as Congress passes sweeping chip controls",
+     "outlet": "Fortune",
+     "url": "https://fortune.com/2026/12/24/us-china-trade-truce-extended-july-2027-congress-chip-bills/"
+    },
+    {
+     "title": "Shares advance on US-China trade truce extension and a rally by US stocks",
+     "outlet": "美聯社（ClickOnDetroit 轉載）",
+     "url": "https://www.clickondetroit.com/business/2026/12/24/asian-shares-advance-on-us-china-trade-truce-extension-and-a-rally-by-us-stocks/"
+    }
+   ]
+  },
+  {
+   "headline": "國會通過《出口管制現代化法案》，晶片管制待川普簽署",
+   "paragraphs": [
+    "美國參議院週日清晨通過《出口管制現代化法案》，眾議院週一無異議通過，法案已送到川普桌上。ABC News 報導，法案把 AI 晶片分兩級：「受限」級含輝達 Blackwell，商務部不得對中國境內企業核發許可；「涵蓋」級含較舊的 H200，可核發但須提前 15 天通知國會。Manufacturing Dive 指出，違規民事罰款從交易額兩倍提高到四倍。"
+   ],
+   "why": [
+    "南華早報與 Manufacturing Dive 報導，法案是在國會就中國如何取得受管制晶片、多次傳喚輝達執行長黃仁勳聽證後快速通過。會不會簽仍未定：ABC News 報導白宮沒有回應，川普本月稍早只說正在「研究」。"
+   ],
+   "impact": [
+    "台股先受衝擊。VOCO 報導，費半 22 日重挫 4.57%，台股 23 日重挫 1396.36 點、收 37,271.13 點，台積電跌 80 元。永豐投顧對媒體表示，除了法案疑慮，輝達遭標普調降信評、美債殖利率站上 5% 也壓抑科技股評價，接下來要看簽署進度。中時報導，當天外資買超 103 億元，投信賣超逾 97 億元。"
+   ],
+   "mechanism": "出口管制一般是直接縮小晶片設計商可以銷售的市場，並提高合規成本；影響通常沿著供應鏈往上游傳，波及代工、封測與零組件廠的訂單能見度。實際範圍多半要看法條最後怎麼執行。",
+   "sources": [
+    {
+     "title": "House unanimously passes chip export control package after Nvidia chip-smuggling hearings - ABC News",
+     "outlet": "ABC News",
+     "url": "https://abcnews.com/Politics/house-vote-senate-passed-chip-export-control-package/story?id=139093252"
+    },
+    {
+     "title": "Congress passes bill that tightens chip export controls",
+     "outlet": "Manufacturing Dive",
+     "url": "https://www.manufacturingdive.com/news/congress-passes-bill-tightens-chip-export-controls-china-nvidia/886565/"
+    },
+    {
+     "title": "台股暴跌1396點！信驊一張蒸發118萬 外資逆勢買超百億",
+     "outlet": "Yahoo 新聞",
+     "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%9A%B4%E8%B7%8C1396%E9%BB%9E-%E4%BF%A1%E9%A9%8A-%E5%BC%B5%E8%92%B8%E7%99%BC118%E8%90%AC-%E5%A4%96%E8%B3%87%E9%80%86%E5%8B%A2%E8%B2%B7%E8%B6%85%E7%99%BE%E5%84%84-094015098.html"
+    }
+   ]
+  },
+  {
+   "headline": "台股 24 日反彈 768 點站回三萬八，台積電領漲",
+   "paragraphs": [
+    "中央社報導，台股 24 日盤中最高到 38,215.63 點，終場漲 768.89 點、收 38,040.02 點，成交金額 5,732.27 億元。台積電收 2,120 元漲 55 元，台達電漲 45 元、鴻海漲 5.5 元，聯發科只漲 5 元；1 月台指期漲 942 點。"
+   ],
+   "why": [
+    "中央社把反彈歸因於美股回升。中時新聞網報導，美國宣布延長美中休兵、費半反彈 1.75%，讓市場對年底耶誕行情的期待升溫。財經作者周佳青在方格子則提醒，這只是跌深反彈的第一天，成交量比前一天縮小。"
+   ],
+   "impact": [
+    "周佳青統計，當天上漲 665 家、下跌 329 家，記憶體與 CPO 族群偏弱，資金集中在電子權值與 AI 供應鏈。鉅亨網形容連假前量能急凍。中央社報導台積電 ADR 24 日收 348.11 美元、跌 0.50%，折合台股每股 2,300.52 元。"
+   ],
+   "mechanism": "台股權值高度集中在半導體，國際半導體股的漲跌通常會經由外資的跨市場配置、台指期與 ADR 的價差，在隔天反映到台股開盤。成交量縮小時，指數一般比較容易被少數權值股帶動。",
+   "sources": [
+    {
+     "title": "台積電上漲55元 台股收漲768點站穩38000點大關",
+     "outlet": "中央社",
+     "url": "https://www.cna.com.tw/news/afe/202612240146.aspx"
+    },
+    {
+     "title": "台股彈768點站回3萬8！台積電領軍、散熱PCB跟上，聯發科卻軟腳？12/24產業個股收盤筆記｜周佳青的沙龍",
+     "outlet": "方格子",
+     "url": "https://vocus.cc/article/6b2cdf36fd897800010312c8"
+    },
+    {
+     "title": "台積電ADR24日下跌1.74美元跌幅0.50%折台股2300.52元",
+     "outlet": "中央社（Yahoo 股市轉載）",
+     "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BBadr24%E6%97%A5%E4%B8%8B%E8%B7%8C1-74%E7%BE%8E%E5%85%83%E8%B7%8C%E5%B9%850-50-%E6%8A%98%E5%8F%B0%E8%82%A12300-52%E5%85%83-225607481.html"
+    }
+   ]
+  },
+  {
+   "headline": "美國初領失業金維持 18.1 萬人，四週均值續降",
+   "paragraphs": [
+    "美國勞工部本週公布，截至 12 月 19 日當週初領失業金 181,000 人，與前一週相同，去年同期是 215,000 人。Kalinga TV 整理，四週移動平均降 2,500 人到 184,500 人；保險失業率持平在 1.1%。"
+   ],
+   "why": [
+    "報導沒有說明初領人數為何持在低檔。Kalinga TV 指出，未經季調的州初領人數增加約 5.0%、到 218,957 人，屬年底常見的季節性變化。"
+   ],
+   "impact": [
+    "Investing.com 報導，在耶誕節前縮短的交易日裡，初領失業金是當天最受關注的數據。報導沒有進一步說明它對利率或股市的具體影響。"
+   ],
+   "mechanism": "初領失業金是週頻的裁員指標，一般被當作勞動市場轉折的早期訊號；它通常經由市場對就業、薪資與消費的判斷，影響短天期利率的定價。年底前後季節調整的誤差通常較大。",
+   "sources": [
+    {
+     "title": "U.S. Unemployment Claims Stay at 181,000; 4-Week Average Drops",
+     "outlet": "Kalinga TV",
+     "url": "https://kalingatv.com/world/u-s-unemployment-claims-stay-at-181000-4-week-average-drops/"
+    },
+    {
+     "title": "Weekly jobless claims headline thin pre-Christmas trading Thursday By Investing.com",
+     "outlet": "Investing.com",
+     "url": "https://au.investing.com/news/stock-market-news/weekly-jobless-claims-headline-thin-prechristmas-trading-thursday-93CH-4852154"
+    }
+   ]
+  }
+ ],
+ "sections": {
+  "us": {
+   "heading": "昨夜美國市場",
+   "paragraphs": [
+    "美股昨夜（12 月 24 日）收盤：標普 500 收 7,378，那斯達克 25,029，道瓊工業 50,539；三大指數距一年高點分別還有 5.6%、9.3%、7.0%。VIX 15.68。",
+    "利率與美元：10 年期公債殖利率 5.02%，30 年期 5.41%，10 年實質殖利率 2.86%，10 減 2 利差 0.17 個百分點，與上一份存檔相同。美元廣體指數 125.88（12 月 18 日資料），近一月漲 2.2%。",
+    "商品：WTI 原油 86.64 美元、布蘭特 93.05 美元；黃金 3,635.86 美元，近一月漲 5.0%；銅近一月跌 9.6%。"
+   ]
+  },
+  "markets": {
+   "heading": "台股美股",
+   "paragraphs": [
+    "台股最近交易日 12 月 24 日：加權指數收 38,040.02 點，漲 768.89 點（+2.1%）；櫃買指數收 290.22 點，漲 0.28 點。台積電收 2,120 元，漲 55 元（+2.7%）；台達電收 1,035 元，漲 45 元（+4.5%）；鴻海收 225 元，漲 5.5 元；聯發科收 3,515 元，漲 5 元。",
+    "美股權值股昨夜全數收漲：微軟 466.63 美元，漲 1.4%；Alphabet 292.91 美元，漲 1.2%；蘋果 345.67 美元與 Meta 736.89 美元各漲 0.9%；輝達 141.83 美元，漲 0.7%；亞馬遜 274.21 美元，漲 0.4%。"
+   ]
+  },
+  "watch": {
+   "heading": "今天要看什麼",
+   "paragraphs": [
+    "今天美國與台灣都沒有重大數據或政策決議；本週的美國初領失業金已在台北 12/24 21:30 公布。",
+    "聯準會下次會議 1/27，期貨定價升息機率 86%、不變 14%、降息 0%；到 2027/1 累計升息 22 bp。",
+    "通膨模型預估（克里夫蘭聯準銀行 Inflation Nowcasting，2026-12-24 的估計）：CPI 年增 3.40%，核心 CPI 年增 2.93%；PCE 年增 3.57%，核心 PCE 年增 3.38%。模型預估（亞特蘭大聯準銀行 GDPNow）：2026 年 Q4 年化季增 0.8%。"
+   ]
+  },
+  "verdict": {
+   "heading": "本站判定",
+   "paragraphs": [
+    "本站判定跟上一份存檔相比沒有變：九宮格仍是「通膨未解」（就業中、通膨高），政策重心通膨優先，傾向偏升息。訊號共 11 條，偏升息 5、偏降息 4、中性 2，沒有新增或消失。",
+    "關鍵讀數裡只有衰退風險刻度變動，從 54.77 降到 54.70；核心 PCE 3.41%、失業率 4.00% 等都與上一份相同。"
+   ]
+  }
+ },
+ "session": {
+  "us_date": "2026-12-24",
+  "overnight": true
+ },
+ "checks": {
+  "numbers": 82,
+  "sources": 11,
+  "searches": 6
+ },
+ "usage": {
+  "requests": 1,
+  "input_tokens": 32,
+  "output_tokens": 21828,
+  "cache_creation_input_tokens": 67095,
+  "cache_read_input_tokens": 534297,
+  "web_search_requests": 6,
+  "attempts": 1,
+  "cost_usd": 0.939
+ }
+}
