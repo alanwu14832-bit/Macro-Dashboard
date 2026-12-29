@@ -1,6 +1,6 @@
 {
  "date": "2026-12-30",
- "generated_at": "2026-12-30T02:42:19+08:00",
+ "generated_at": "2026-12-30T05:39:24+08:00",
  "signals": [
   {
    "key": "core_pce_above_target",
@@ -135,6 +135,6 @@
  "as_of": {
   "labor": "2026-11-01",
   "inflation": "2026-11-01",
-  "rates": "2026-12-24"
+  "rates": "2026-12-28"
  }
 }
