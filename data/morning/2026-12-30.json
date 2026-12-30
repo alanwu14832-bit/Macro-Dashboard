@@ -1,0 +1,178 @@
+{
+ "date": "2026-12-30",
+ "written_at": "2026-12-30T10:59:26+08:00",
+ "model": "claude-opus-5-5",
+ "title": "美債標售冷清，10年期殖利率站上5%",
+ "lede": "美國 7 年期公債標售需求創近三年最弱，10 年期殖利率站上 5%；美國空襲古巴、對中晶片出口管制法週五上路，美股 12 月 29 日連兩天收低，台股今早跟著開低。美東週三下午聯準會公布 12 月會議紀要，本站判定與上一份相同。",
+ "stories": [
+  {
+   "headline": "美債 7 年期標售需求疲弱，10 年期殖利率站上 5%",
+   "paragraphs": [
+    "CNBC 報導，美國財政部週二（12 月 29 日）標售 440 億美元 7 年期公債，需求疲弱；10 年期殖利率當天上升逾 2 個基點到 5.064%，30 年期到 5.459%。長橋（Longbridge）報導，得標殖利率 4.985%，比截標前次級市場高約 1.5 個基點，是 2023 年 12 月以來最差的 7 年期標售，投標倍數 2.296、為五年低點；週一的 2 年期與 5 年期標售也偏弱。"
+   ],
+   "why": [
+    "CNBC 把需求冷清歸因於年底交易清淡，以及投資人擔心 2027 年初公債發行量大增；市場同時在等週三公布的聯準會 12 月會議紀要——聯準會本月把利率目標區間升到 4.0%–4.25%，並示意 2027 年至少再升息兩次。BigGo Finance 報導，分析師大致同意財政壓力與高通膨會持續支撐殖利率。"
+   ],
+   "impact": [
+    "長橋認為，公債市場對標售結果的反應相對有限，顯示市場可能把需求不振歸於假期量能薄，而不是基本面惡化。BigGo 報導，高盛把明年升息次數預測從一次上調為兩次。CNBC 說，市場會從週三的紀要評估 2027 年還要升息多少。"
+   ],
+   "mechanism": "公債標售需求偏弱時，得標殖利率一般會高於標售前的次級市場水準，次級市場殖利率通常隨之調整；長天期殖利率又是房貸、公司債的定價基準，因此通常會傳到企業與家庭的融資成本。",
+   "sources": [
+    {
+     "title": "10-year Treasury yield tops 5.06% as investors look ahead to Fed minutes",
+     "outlet": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/29/treasury-yields-holiday-week.html"
+    },
+    {
+     "title": "Weak Demand for $44 Billion 7-Year U.S. Treasury Auction; Tail Spread Hits Three-Year High, Bid-to-Cover Ratio Falls to Five-Year Low",
+     "outlet": "長橋",
+     "url": "https://longbridge.com/en/news/310007578"
+    },
+    {
+     "title": "Fed's December Minutes Due Wednesday; Market Bets on at Least Two More Rate Hikes Next Year",
+     "outlet": "BigGo Finance",
+     "url": "https://finance.biggo.com/news/23a09ca2-1b0d-4e22-9251-926ab5c15a27"
+    }
+   ]
+  },
+  {
+   "headline": "美國空襲古巴，市場反應溫和、郵輪與航空股受壓",
+   "paragraphs": [
+    "Euronews（經雅虎財經轉載）報導，美國宣布攻擊古巴的無人機與飛彈計畫，週一美股小跌、美元走強；郵輪股重挫，挪威郵輪跌 5.3%，航空股走低，國防股小漲。Forbes 中東版報導，美國聯邦航空總署暫時禁止美籍航空器進入古巴空域，美國航空取消週一邁阿密—哈瓦那全部直飛航班。"
+   ],
+   "why": [
+    "Forbes 中東版的背景說明是：古巴正面臨燃料短缺與停電，美國限制對古巴的石油供應加重了壓力，並建立對向古巴供油國家加徵關稅的機制。美方為何選在此時出手，報導沒有進一步說明。"
+   ],
+   "impact": [
+    "CNBC 報導市場反應溫和：比特幣與黃金下跌，原油短暫走高，郵輪股波動最大。ING 的 Carsten Brzeski 指出，古巴經濟規模小、已陷入深度衰退，也不是石油出口國；StoneX 的 Matt Weller 認為初步反應顯示投資人看短期經濟衝擊有限，接下來要看古巴的下一步，以及能源或區域運輸路線是否受影響。"
+   ],
+   "mechanism": "地緣政治衝突一般經由風險溢酬、能源供給疑慮，以及直接相關產業（航線、觀光、國防）的營運變化影響資產價格；涉事經濟體規模小、又非能源出口國時，影響通常集中在直接相關產業。",
+   "sources": [
+    {
+     "title": "Markets shrug off U.S. strike on Cuba",
+     "outlet": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/29/cuba-strike-markets-muted-trump.html"
+    },
+    {
+     "title": "Wall Street slips and dollar rises after US strikes on Cuba",
+     "outlet": "雅虎財經（Euronews）",
+     "url": "https://finance.yahoo.com/markets/articles/wall-street-slips-dollar-rises-144540292.html"
+    },
+    {
+     "title": "Oil, Gold And US Stocks React To Cuba Strike",
+     "outlet": "Forbes 中東版",
+     "url": "https://www.forbesmiddleeast.com/money/markets/us-strikes-cuba-as-trump-warns-of-stronger-attack"
+    }
+   ]
+  },
+  {
+   "headline": "對中晶片出口管制法週五上路在即，美國晶片股再回檔",
+   "paragraphs": [
+    "美聯社報導，週二美股收低，大型科技股與 AI 晶片股拖累大盤：美光跌 4.5%、Astera Labs 跌 5.3%、超微跌 1.5%，輝達跌 1.2%。南華早報報導，這項法律是國會本月通過的《2026 年出口管制現代化法》，收緊先進 AI 晶片出口，川普表示雖可能造成很多問題，仍會簽署。"
+   ],
+   "why": [
+    "美聯社把晶片股近期走弱連到週五即將上路、進一步限制中國取得美國先進晶片的法律。南華早報報導，中國商務部聲明法案若實施必將造成全球供應鏈大規模混亂，責任由美方承擔。The Motley Fool 則把美光的跌勢歸因於記憶體價格漲勢放緩的疑慮。"
+   ],
+   "impact": [
+    "美聯社指出，本月稍早 AI 概念股走強，讓標普 500 仍在 10 月歷史高點的 5.5% 以內。The Motley Fool 報導，同一天思科因 AI 網通需求樂觀創歷史新高。來源點名的下一步是週五法律上路，以及中方表示會採取的反制措施。"
+   ],
+   "mechanism": "出口管制通常經由縮小可銷售市場、提高合規成本影響供應鏈；被管制國若採取反制，影響範圍一般會延伸到上游原料與設備廠。",
+   "sources": [
+    {
+     "title": "Stocks close lower on Wall Street as another pullback in big tech shares weighs on market",
+     "outlet": "美聯社（Pittsburgh Post-Gazette 轉載）",
+     "url": "https://www.post-gazette.com/business/economy/stock-markets-today-december-29-2026-V27NEM334B3E5T2WCBUPFT24R4/"
+    },
+    {
+     "title": "China warns of global supply chain chaos if Trump implements chip export control bill",
+     "outlet": "南華早報",
+     "url": "https://www.scmp.com/economy/china-economy/article/3379365/china-warns-global-supply-chain-chaos-if-trump-implements-chip-export-control-bill"
+    },
+    {
+     "title": "Stock Market Today, Dec. 29: Nasdaq Slides as Micron Leads Tech Sell-Off and Treasury Yields Rise",
+     "outlet": "The Motley Fool",
+     "url": "https://www.fool.com/coverage/stock-market-today/2026/12/29/stock-market-today-dec-29-nasdaq-slides-as-micron-leads-tech-sell-off-and-treasury-yields-rise/"
+    }
+   ]
+  },
+  {
+   "headline": "台股封關倒數開低，台積電 ADR 跌 1.56%",
+   "paragraphs": [
+    "ETtoday 報導，台積電 ADR 週二跌 1.56%、收 342.59 美元，台指期夜盤跌 370 點。加權指數週三以 38,719 點開出，一度跌逾 270 點、跌破 38,500 點；台積電開低後跌 10 元到 2,130 元，鴻海、廣達同步走低。"
+   ],
+   "why": [
+    "壹蘋新聞網的解釋是：聯準會即將公布會議紀要，美國空襲古巴又添不確定性，投資人擔心美國軍事支出與政府債務攀升，美債殖利率走高、避險情緒升溫，美股四大指數全面收黑。"
+   ],
+   "impact": [
+    "壹蘋新聞網形容台股在封關前面臨月線保衛戰；雅虎新聞的看盤重點提到台積電期貨盤後跌 19 點，今年只剩 4 個交易日。"
+   ],
+   "mechanism": "美國科技股與台積電 ADR 的收盤通常先反映在台指期夜盤，再於隔天開盤傳到台股現貨。",
+   "sources": [
+    {
+     "title": "快訊／台積電跌10元至2130 台股跌逾270點跌破38500",
+     "outlet": "ETtoday",
+     "url": "https://finance.ettoday.net/news/3296891"
+    },
+    {
+     "title": "台股下跌逾300點 台積電下跌10元報2130｜壹蘋新聞網",
+     "outlet": "壹蘋新聞網",
+     "url": "https://news.nextapple.com/finance/20261230/386E0EF78D3EF8D29D3CD4496D4B90D8"
+    },
+    {
+     "title": "台股12/30日看盤重點",
+     "outlet": "雅虎新聞",
+     "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A112-30%E6%97%A5%E7%9C%8B%E7%9B%A4%E9%87%8D%E9%BB%9E-163656105.html"
+    }
+   ]
+  }
+ ],
+ "sections": {
+  "us": {
+   "heading": "昨夜美國市場",
+   "paragraphs": [
+    "美聯社報導，美股 12 月 29 日（週二）三大指數連兩天收低，大型科技股與晶片股拖累；道瓊收 50,455.94 點。標普 500 近一月漲 3.3%、距一年高點 -5.1%，那斯達克近一月漲 6.4%。VIX 15.43，處於常態區間。",
+    "本站收錄的 10 年期殖利率 5.04%，近一月上升 0.19 個百分點；10 年實質 2.87%，10 減 2 年利差 0.19 個百分點。美元指數（廣體）125.37（2026-12-24）。WTI 原油 86.64 美元、近一月跌 1.1%，黃金 3,579.59 美元、近一月跌 1.6%，銅近一月跌 9.6%。"
+   ]
+  },
+  "markets": {
+   "heading": "台股美股",
+   "paragraphs": [
+    "美股權值股收盤全面走低：輝達收 140.11 美元、跌 1.2%，Alphabet 跌 1.6%，Meta 跌 1.0%，微軟跌 0.4%。",
+    "台股盤中（10:56）加權指數 38,635.25 點、跌 139.19 點，櫃買指數跌 0.7%。台積電 2,145 元、漲 5 元，鴻海跌 1.7%，廣達跌 2.2%，台達電跌 1.4%，中華電漲 0.9%。"
+   ]
+  },
+  "watch": {
+   "heading": "今天要看什麼",
+   "paragraphs": [
+    "今天美國與台灣都沒有排定的重大數據或決議；報導點名的焦點是聯準會 12 月會議紀要，台北時間週四清晨公布。下次 FOMC 在 1/27，期貨定價升息機率 86%、不變 14%；到 2027/1 累計升息 22 bp。",
+    "模型預估（克里夫蘭聯準銀行 Inflation Nowcasting）下一次核心 CPI 年增 2.93%、月增 0.24%，核心 PCE 年增 3.38%；模型預估（亞特蘭大聯準銀行 GDPNow）2026 年 Q4 年化季增 0.8%。"
+   ]
+  },
+  "verdict": {
+   "heading": "本站判定",
+   "paragraphs": [
+    "本站判定與上一份存檔相同：九宮格仍是「通膨未解」（就業 中 × 通膨 高），政策重心通膨優先，傾向偏升息（score 5）；訊號 11 條，偏升息 5、偏降息 4、中性 2，沒有增減。",
+    "關鍵讀數只有衰退風險刻度從 54.97 下降到 54.55；核心 PCE 3.41%、失業率 4.00%、10 年期 5.04% 都沒有變。"
+   ]
+  }
+ },
+ "session": {
+  "us_date": "2026-12-29",
+  "overnight": true
+ },
+ "checks": {
+  "numbers": 62,
+  "sources": 12,
+  "searches": 6
+ },
+ "usage": {
+  "requests": 1,
+  "input_tokens": 28,
+  "output_tokens": 22743,
+  "cache_creation_input_tokens": 57043,
+  "cache_read_input_tokens": 354401,
+  "web_search_requests": 6,
+  "attempts": 1,
+  "cost_usd": 0.8711
+ }
+}
