@@ -1,0 +1,178 @@
+{
+ "date": "2026-12-31",
+ "written_at": "2026-12-31T11:03:49+08:00",
+ "model": "claude-opus-5-5",
+ "title": "聯準會紀要：幾乎全員看再升息",
+ "lede": "聯準會12月會議紀要顯示，幾乎所有與會者認為後續再升息可能適當，短端殖利率小跌、長端續揚。美股在清淡交易中連三跌，晶片股受對中晶片限制法週五上路牽動；川普稱台灣屬於中國，在台北掀起波瀾；油價則無視古巴與中東事件續跌。",
+ "stories": [
+  {
+   "headline": "聯準會12月會議紀要：幾乎所有與會者認為後續再升息可能是適當的",
+   "paragraphs": [
+    "聯準會美東時間12月30日公布12月8至9日會議紀要。RTTNews報導，「幾乎所有」與會者判斷進一步升息可能適當，兩位認為若通膨未朝2%目標出現令人信服的進展，單次超過1碼的升息也可能適當。該次會議已把利率目標區間調升1碼至4%至4.25%。"
+   ],
+   "why": [
+    "RTTNews引述紀要，多數與會者評估降通膨進展已停滯，部分人因經濟活動較強、通膨壓力更廣更持久而調高利率路徑。A Digital Boom整理指出，官員普遍點名資料中心熱潮推高相關價格，多數提到能源價格偏高，少數提到先前關稅；但紀要並未承諾下次一定升息。"
+   ],
+   "impact": [
+    "CNBC報導，紀要公布後2年期殖利率降近2個基點至4.845%，交易員認為聯準會下一步是升息；10年期持平在5.064%，30年期升近2個基點至5.479%。"
+   ],
+   "mechanism": "一般而言，升息路徑被重新定價會先反映在對政策最敏感的短天期殖利率，再經由資金成本傳到房貸與企業借款利率；長天期殖利率另受通膨補償與期限溢酬左右，短端與長端不一定同向。",
+   "sources": [
+    {
+     "title": "Fed Minutes Reveal \"Almost All\" Participants Favor Further Rate Hikes",
+     "outlet": "RTTNews（Nasdaq）",
+     "url": "https://www.nasdaq.com/articles/fed-minutes-reveal-almost-all-participants-favor-further-rate-hikes"
+    },
+    {
+     "title": "Short-term Treasury yields inch lower as investors assess Fed minutes",
+     "outlet": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/30/us-treasurys-bonds-yields.html"
+    },
+    {
+     "title": "Fed Minutes Point to More Rate Hikes: What’s Next in 2027",
+     "outlet": "A Digital Boom",
+     "url": "https://adigitalboom.com/news/fed-minutes-december-2026/"
+    }
+   ]
+  },
+  {
+   "headline": "美股連三跌，科技與晶片股領跌，標普500月線朝連四黑前進",
+   "paragraphs": [
+    "美聯社報導，美股12月30日連三跌：標普500跌0.8%至7,331.44點，道瓊跌1%至49,962.51點，那斯達克跌0.8%至24,729.82點。約86%的標普500成分股收跌，該指數正朝連續第四個月下跌前進，今年以來仍漲約7.1%。"
+   ],
+   "why": [
+    "美聯社指出，賣壓由大型科技股帶頭，年底多數大型投資人已結清部位、成交偏低；晶片股近來走弱，時點在美國進一步限制中國取得先進晶片與設備的法律週五上路前，回檔也發生在聯準會紀要公布前。"
+   ],
+   "impact": [
+    "美聯社報導，輝達跌2.5%、美光跌2%、博通跌1.1%，Meta跌2.3%；Okta逆勢上漲。TheStreet指出，連三跌已抹去標普500的12月漲幅。美股與債市週五元旦休市。"
+   ],
+   "mechanism": "一般而言，出口管制收緊會經由限制可銷售市場，影響晶片與設備廠商營收，並沿供應鏈傳到代工與零組件廠。年底交易清淡時，較少的成交量就能推動價格。",
+   "sources": [
+    {
+     "title": "How major US stock indexes fared Wednesday 12/30/2026",
+     "outlet": "美聯社（Yahoo Finance）",
+     "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214225572.html"
+    },
+    {
+     "title": "U.S. stocks slide for third straight day as Wall Street rounds out final days of trading in 2026",
+     "outlet": "華盛頓時報",
+     "url": "https://www.washingtontimes.com/news/2026/dec/30/us-stocks-slide-3rd-straight-day-wall-street-rounds-final-days/"
+    },
+    {
+     "title": "Stock Market Today: December 30, 2026",
+     "outlet": "TheStreet",
+     "url": "https://pro.thestreet.com/stock-market-today/the-us-day-ahead-the-fomc-minutes-headline-another-light-day"
+    }
+   ]
+  },
+  {
+   "headline": "川普稱台灣屬於中國、警告晶片禁令恐讓攻台「無可避免」，台北震動",
+   "paragraphs": [
+    "路透報導，川普週日在Truth Social發文稱「幾乎所有晶片都在中國（台灣！）製造」，與華府長期立場不一致。Axios與華爾街日報也報導，他向部分共和黨議員表示，切斷中國取得AI晶片會讓中國入侵台灣「無可避免」。台北時報報導，賴清德回應「台灣就是台灣」。"
+   ],
+   "why": [
+    "路透指出，川普是在批評一項限制中國取得先進AI晶片的法案時發言；他與習近平經營密切關係、今年稍早凍結一筆140億美元對台軍售，早已在台北引發疑慮。"
+   ],
+   "impact": [
+    "路透報導，國民黨要求賴清德說明，執政黨則與川普言論保持距離並強調台美關係。中央社報導台股12月30日收漲0.78%至39,075.91點，由台積電領軍反彈但成交偏淡，外資賣超新台幣164.4億元；報導沒有把盤勢與川普言論連結。"
+   ],
+   "mechanism": "一般而言，地緣政治風險升溫會經由外資資金流向與避險需求，反映在當地股市、匯率與主權風險溢酬上。",
+   "sources": [
+    {
+     "title": "Trump's Remarks Raise Concerns in Taiwan Over US Policy Shift",
+     "outlet": "路透（U.S. News）",
+     "url": "https://www.usnews.com/news/world/articles/2026-12-28/trumps-taiwan-remarks-raise-concerns-over-us-policy-shift"
+    },
+    {
+     "title": "Lai defends Taiwan after Trump text",
+     "outlet": "台北時報",
+     "url": "https://www.taipeitimes.com/News/front/archives/2026/12/30/2003870311"
+    },
+    {
+     "title": "Taiwan shares end up as TSMC recoups losses but turnover thin",
+     "outlet": "中央社",
+     "url": "https://focustaiwan.tw/business/202612300014"
+    }
+   ]
+  },
+  {
+   "headline": "美軍打擊古巴、胡塞攻擊沙國，油價不漲反跌",
+   "paragraphs": [
+    "路透報導，美國週一對古巴軍事打擊後油價短暫走高、隨即收低。Political.org報導，週三亞洲盤布蘭特原油期貨跌1.4%至每桶88.15美元，WTI在77.96美元；週二結算布蘭特89.37美元、WTI 78.93美元，連兩天下跌。"
+   ],
+   "why": [
+    "Political.org引述分析師說，事件帶來的風險溢酬很快消退，美國原油庫存增加、美元走強也壓抑油價，國際能源總署仍估2027年供過於求。路透則說，投資人也在評估美伊外交突破的可能。"
+   ],
+   "impact": [
+    "Trading Economics指出，週二美國10年期殖利率升向5.07%、為12月3日以來最高，投資人擔心伊朗、古巴等緊張情勢推升通膨；美聯社說週三殖利率多數回落、油價下跌。"
+   ],
+   "mechanism": "一般而言，原油價格經由汽油、運輸與原料成本進入物價：能源項目先反映在整體通膨，再較慢地滲入核心價格。地緣事件若未實際影響供給，風險溢酬通常不易持久。",
+   "sources": [
+    {
+     "title": "Oil Falls More Than 1% as Traders Shrug Off Houthi Strikes and US Attack on Cuba",
+     "outlet": "Political.org",
+     "url": "https://political.org/2026/12/29/oil-falls-more-than-1-as-traders-shrug-off-houthi-strikes-and-us-attack-on-cuba/"
+    },
+    {
+     "title": "Oil prices settle lower, shaking off US strike on Cuba - SRN News",
+     "outlet": "路透（SRN News）",
+     "url": "https://srnnews.com/oil-falls-as-us-push-for-direct-talks-with-iran-reduces-middle-east-tensions/"
+    },
+    {
+     "title": "US 10 Year Treasury Note Yield - Quote - Chart - Historical Data - News",
+     "outlet": "Trading Economics",
+     "url": "https://tradingeconomics.com/united-states/government-bond-yield"
+    }
+   ]
+  }
+ ],
+ "sections": {
+  "us": {
+   "heading": "昨夜美國市場",
+   "paragraphs": [
+    "美股昨夜（12/30）連三跌，標普 500 收 7,331 點，距一年高點 -6.2%；道瓊工業收 49,962.51 點。VIX 15.55，在常態區間。",
+    "本站資料中 10 年期殖利率 5.07%，較上一份的 5.04% 上升；30 年期 5.46%；10 減 2 利差 0.22 個百分點。商品方面，WTI 每桶 80.90 美元、布蘭特 88.09 美元，黃金每盎司 3,553.59 美元，銅每噸 13,108.56 美元。"
+   ]
+  },
+  "markets": {
+   "heading": "台股美股",
+   "paragraphs": [
+    "台股今天盤中截至上午 11 點，加權指數 38,974.99 點，跌 100.92 點；櫃買指數 304.11，漲 4.15 點。台積電 2,155 元跌 20 元，聯發科 3,745 元漲 25 元，台達電 1,110 元漲 20 元，鴻海 224.50 元跌 1.00 元。",
+    "美股權值股多數收低：輝達 136.67 美元跌 2.5%，Meta 705.19 美元跌 2.3%，Alphabet 跌 1.2%，蘋果跌 1.0%；微軟 462.17 美元漲 0.1%。"
+   ]
+  },
+  "watch": {
+   "heading": "今天要看什麼",
+   "paragraphs": [
+    "美國今晚約台北 21:30 公布初領失業金人數；明天元旦美股休市。下一次 FOMC 在 1/27，期貨定價這次沒有可用的最新報價。",
+    "模型預估（克里夫蘭聯準銀行 Inflation Nowcasting）下一次 CPI 年增 3.39%、核心 CPI 年增 2.93%、核心 PCE 年增 3.38%；模型預估（亞特蘭大聯準銀行 GDPNow）2026 年 Q4 年化季增 0.8%。台灣今天沒有重大數據。"
+   ]
+  },
+  "verdict": {
+   "heading": "本站判定",
+   "paragraphs": [
+    "本站判定與上一份相同，沒有變：九宮格「通膨未解」（就業中 × 通膨高），政策重心通膨優先，傾向偏升息（score 5）；訊號 11 條，偏升息 5、偏降息 4、中性 2。",
+    "關鍵讀數方面，10 年期由 5.04% 升到 5.07%，10 年實質由 2.87% 升到 2.89%，10 減 2 由 0.19 升到 0.22 個百分點，衰退風險刻度由 54.55 降到 53.67；核心 PCE 3.41%、失業率 4.00% 不變。"
+   ]
+  }
+ },
+ "session": {
+  "us_date": "2026-12-30",
+  "overnight": true
+ },
+ "checks": {
+  "numbers": 64,
+  "sources": 12,
+  "searches": 6
+ },
+ "usage": {
+  "requests": 1,
+  "input_tokens": 28,
+  "output_tokens": 18561,
+  "cache_creation_input_tokens": 49108,
+  "cache_read_input_tokens": 342003,
+  "web_search_requests": 6,
+  "attempts": 1,
+  "cost_usd": 0.7453
+ }
+}
