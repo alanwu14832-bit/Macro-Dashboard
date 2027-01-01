@@ -1,0 +1,179 @@
+{
+ "date": "2027-01-01",
+ "written_at": "2027-01-01T11:12:37+08:00",
+ "model": "claude-opus-5-5",
+ "title": "油銅齊漲、Fed紀要偏鷹，美股收黑跨年",
+ "lede": "美股 2026 年最後一個交易日連四跌：川普傳考慮再轟伊朗推升油價，精煉銅 15% 關稅元旦生效讓銅價急漲，聯準會會議紀錄又顯示幾乎全員認為明年還要升息。台股封關小跌、全年大漲近萬點。本站判定不變。",
+ "stories": [
+  {
+   "headline": "川普傳考慮再轟伊朗，油價單日大漲約 6%",
+   "paragraphs": [
+    "路透報導，《紐約時報》12 月 31 日披露川普考慮對伊朗發動新一輪攻擊，布蘭特原油期貨盤中漲約 6.1% 至每桶 89.46 美元，WTI 漲至 81.12 美元；兩者全年分別漲約 47% 與 41%。UPI 指出川普尚未拍板。"
+   ],
+   "why": [
+    "半島電視台報導，美以 2 月下旬對伊朗開戰後，油價從約 72 美元一度衝上 122 美元以上；伊朗軍方稱兩天內有 13 艘船在荷莫茲海峽附近觸雷。路透指出胡塞組織攻擊沙烏地也推升油價；盛寶銀行韓森認為假期交投清淡放大了漲勢。"
+   ],
+   "impact": [
+    "TheStreet 報導，伊朗消息、銅關稅與殖利率走高，讓標普 500 在 12/31 跌 0.9%，是 2015 年來最差的年度最後交易日。韓森認為 2027 年開局的地緣不確定性會撐住油價；半島電視台引述分析師 Goh，若美國出手，伊朗可能報復荷莫茲海峽的船運。"
+   ],
+   "mechanism": "原油價格衝擊一般先反映在能源與運輸相關物價，通常推高整體通膨，進而影響央行對利率的評估與公債殖利率；對原油進口國，油價上升通常也會惡化貿易條件。",
+   "sources": [
+    {
+     "title": "Oil prices up 6% after report that US is weighing new Iran strikes",
+     "outlet": "路透（Euronext 轉載）",
+     "url": "https://live.euronext.com/en/financial-news/oil-prices-6-after-report-us-weighing-new-iran-strikes"
+    },
+    {
+     "title": "Oil prices spike after reports Trump considering new strikes on Iran",
+     "outlet": "半島電視台",
+     "url": "https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran"
+    },
+    {
+     "title": "Stock Market Today: December 31, 2026",
+     "outlet": "TheStreet",
+     "url": "https://pro.thestreet.com/stock-market-today/2026-12-31"
+    }
+   ]
+  },
+  {
+   "headline": "美國對精煉銅課 15% 關稅元旦生效，2028 年加到 30%",
+   "paragraphs": [
+    "川普 12 月 30 日簽署公告，自 2027 年 1 月 1 日起對進口精煉銅課 15% 關稅，2028 年提高到 30%。Investing.com 報導，LME 銅價一度漲 8% 至每噸 12,930 美元，美國銅期貨飆 14.2%；CNBC 說是 2025 年 7 月以來最大漲幅。"
+   ],
+   "why": [
+    "CNBC 報導，白宮理由是加快國內精煉產能、降低進口依賴；美國 2025 年約 57% 的精煉銅消費靠進口。英文虎報指出，政府保留與貿易夥伴談豁免的空間。"
+   ],
+   "impact": [
+    "CRU 分析師朗恩（Craig Lang）指出，智利佔美國進口 46%，料會爭取豁免；他認為 2028 年的 30% 稅率會讓 2027 年銅續流向美國，使其他地區供給偏緊。ING 說紐約與倫敦價差可能擴大。"
+   ],
+   "mechanism": "進口關稅一般會讓課稅國國內價格高於國際基準價，價差通常吸引貿易商把貨運往課稅國，使各地庫存重新分配；下游電線、電網設備、汽車等的原料成本通常跟著受影響。",
+   "sources": [
+    {
+     "title": "Copper prices jump the most since July 2025 after Trump's 15% tariff",
+     "outlet": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/31/copper-prices-trump-tariff.html"
+    },
+    {
+     "title": "Trump imposes 15% tariff on refined copper imports from January 1",
+     "outlet": "英文虎報",
+     "url": "https://www.thestandard.com.hk/finance/article/352771/Trump-imposes-15-tariff-on-refined-copper-imports-from-January-1"
+    },
+    {
+     "title": "U.S. to impose 15% tariff on refined copper imports; prices spike By Investing.com",
+     "outlet": "Investing.com",
+     "url": "https://www.investing.com/news/economy-news/us-to-impose-15-tariff-on-refined-copper-imports-prices-spike-5108453"
+    }
+   ]
+  },
+  {
+   "headline": "Fed 12 月會議紀錄：幾乎全員認為 2027 年還要升息",
+   "paragraphs": [
+    "聯準會 12 月 30 日公布 12 月 8–9 日會議紀錄。路透報導，幾乎所有官員認為 2027 年需要進一步升息，多數人評估通膨回落進展已經停滯，少數兩三位官員表示若通膨沒有明顯進展，願意一次升息超過 1 碼。該次會議一致升息 1 碼至 4% 至 4.25%。"
+   ],
+   "why": [
+    "中央社引述紀錄，官員認為全球能源市場尚未恢復正常、AI 投資需求強勁，加上又有新關稅，短期通膨壓力可能持續；路透指出紀錄說目前政策還沒有抑制總需求。不過數名官員擔心勞動市場活力異常低迷。"
+   ],
+   "impact": [
+    "路透報導，紀錄強化了投資人偏鷹的解讀，這些投資人押注 1 月 26–27 日會議再升息、3 或 4 月再升一次，利率期貨顯示 3 月前第二度升息的押注增加。TheStreet 把殖利率走高與升息押注升溫列為 12/31 美股下跌原因之一。"
+   ],
+   "mechanism": "政策利率路徑被上修時，一般先反映在短天期公債殖利率，再經由期限結構影響長端利率、美元與企業借款成本，股票評價的折現率通常也會跟著變動。",
+   "sources": [
+    {
+     "title": "Fed December meeting minutes show strong lean to more rate hikes, heightened inflation concern",
+     "outlet": "路透（Yahoo Finance 轉載）",
+     "url": "https://finance.yahoo.com/economy/policy/articles/fed-minutes-detail-debate-over-110136021.html"
+    },
+    {
+     "title": "聯準會官員憂通膨壓力持續 2027年可能再升息兩次",
+     "outlet": "中央社",
+     "url": "https://www.cna.com.tw/news/aopl/202612310022.aspx"
+    },
+    {
+     "title": "Fed December minutes signal more rate hikes in 2027 amid inflation concern",
+     "outlet": "Business Standard",
+     "url": "https://www.business-standard.com/amp/world-news/fed-december-minutes-signal-more-rate-hikes-in-2027-amid-inflation-concern-126123100141_1.html"
+    }
+   ]
+  },
+  {
+   "headline": "台股封關跌 240 點，全年仍大漲近萬點創紀錄",
+   "paragraphs": [
+    "中央社報導，台股 12 月 31 日封關，早盤最多跌逾 500 點，之後櫃買指數率先翻紅，終場加權指數跌 240.64 點、收 38,835.27 點；台積電跌 25 元收 2,150 元。方格子作者整理，全年加權漲約 9,871 點、漲幅 34.08%，是史上最大年度漲點，櫃買全年只漲 9% 多。"
+   ],
+   "why": [
+    "中央社說封關日主要受美股下跌拖累。方格子〈無聊財經報〉歸納為美股連跌、費半跌 1.49%、聯準會紀要偏鷹與台積電走弱，外資當天賣超 164.41 億元，靠內資撐盤。"
+   ],
+   "impact": [
+    "〈金秘書財經整理〉指出，外資全年賣超約 3.5 兆元創紀錄；新台幣封關收 33.088 元，是 2003 年以來最弱封關價，全年貶約 4.99%。〈無聊財經報〉提醒加權與櫃買漲幅落差大，中小型股投資人感受不同。"
+   ],
+   "mechanism": "外資賣超股票後匯出資金，通常需要賣新台幣換美元，一般會對新台幣形成貶值壓力；匯率變動也會反過來影響外資以美元計算的報酬。",
+   "sources": [
+    {
+     "title": "台股封關日下跌240點收38835點 全年大漲近萬點創紀錄",
+     "outlet": "中央社",
+     "url": "https://www.cna.com.tw/news/afe/202612310136.aspx"
+    },
+    {
+     "title": "台股全年漲9,871點、外資卻賣超3.5兆：新台幣還貶到23年最低封關，這一年到底誰在買？｜金秘書財經整理",
+     "outlet": "方格子",
+     "url": "https://vocus.cc/article/6b3653a4fd89780001b5221c"
+    },
+    {
+     "title": "台股封關跌240點、全年卻大漲近萬點，2027年開年先看什麼？｜無聊財經報",
+     "outlet": "方格子",
+     "url": "https://vocus.cc/article/6b3613a6fd89780001a73ff6"
+    }
+   ]
+  }
+ ],
+ "sections": {
+  "us": {
+   "heading": "昨夜美國市場",
+   "paragraphs": [
+    "12/31 美股收黑，道瓊工業收 49,521 點。本站取自 FRED 的標普 500 與那斯達克最新一筆是 7,331 與 24,730，與當天報導的收盤不一致，疑似未更新，以要聞為準。VIX 16.82。",
+    "10 年期公債殖利率 5.06%、實質殖利率 2.90%，10 減 2 年利差 0.23 個百分點。WTI 原油每桶 80.90 美元、布蘭特 88.09 美元，銅每噸 13,108.56 美元，黃金每盎司 3,575.27 美元。"
+   ]
+  },
+  "markets": {
+   "heading": "台股美股",
+   "paragraphs": [
+    "台股 12/31 封關，加權指數跌 240.64 點、收 38,835 點；櫃買指數逆勢漲 2.26 點至 302.22。台積電跌 25 元收 2,150 元，鴻海跌 1 元，廣達跌 1.9%；聯發科漲 20 元收 3,740 元，台達電漲 2.3% 收 1,115 元。",
+    "美股大型科技股全面收低：輝達跌 1.3% 至 134.85 美元，微軟跌 1.1%，蘋果跌 0.8%，亞馬遜跌 0.7%，Alphabet 與 Meta 各跌 0.3%。"
+   ]
+  },
+  "watch": {
+   "heading": "今天要看什麼",
+   "paragraphs": [
+    "今天元旦，美國與台灣都沒有重大數據或政策決議，報導指出兩地股市今天休市。下一次 FOMC 在 1/27，聯邦基金利率期貨報價這一輪沒有更新，期貨定價暫不引用。",
+    "模型預估（克里夫蘭聯準銀行 Inflation Nowcasting，2026-12-31 的估計）：下一期 CPI 年增 3.39%、核心 CPI 年增 2.93%、月增 0.24%，核心 PCE 年增 3.38%。模型預估（亞特蘭大聯準銀行 GDPNow）2026 年 Q4 年化季增 0.8%。台灣央行下次理監事會在 2027-03-18。"
+   ]
+  },
+  "verdict": {
+   "heading": "本站判定",
+   "paragraphs": [
+    "本站判定與上一份存檔相同：九宮格仍是「通膨未解」（就業 中 × 通膨 高），政策重心通膨優先，政策傾向偏升息（score 5）。訊號共 11 條，偏升息 5、偏降息 4、中性 2，沒有新增或消失。",
+    "關鍵讀數裡，核心 PCE 3.41%、核心 CPI 2.89%、失業率 4.00% 都沒變；10 年期殖利率從 5.07% 降到 5.06%，10 年實質殖利率從 2.89% 升到 2.90%，衰退風險刻度從 53.69 降到 52.65。",
+    "台灣讀數與上一份相同；國發會景氣對策信號 39 分、紅燈連 12 個月，這是國發會的燈號。"
+   ]
+  }
+ },
+ "session": {
+  "us_date": "2026-12-31",
+  "overnight": true
+ },
+ "checks": {
+  "numbers": 66,
+  "sources": 12,
+  "searches": 6
+ },
+ "usage": {
+  "requests": 1,
+  "input_tokens": 40,
+  "output_tokens": 24262,
+  "cache_creation_input_tokens": 61096,
+  "cache_read_input_tokens": 615936,
+  "web_search_requests": 6,
+  "attempts": 1,
+  "cost_usd": 0.9741
+ }
+}
