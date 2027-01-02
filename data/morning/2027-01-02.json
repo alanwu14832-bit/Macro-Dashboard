@@ -1,0 +1,177 @@
+{
+ "date": "2027-01-02",
+ "written_at": "2027-01-02T10:59:24+08:00",
+ "model": "claude-opus-5-5",
+ "title": "油價與美債殖利率急升，美股連四黑封關",
+ "lede": "美股 2026 年最後一個交易日連四黑收場：《紐約時報》報導白宮考慮再度大規模空襲伊朗，布蘭特原油單日大漲約 7%，美國 10 年期公債殖利率升到 5.2%。同一天川普宣布對精煉銅課 15% 關稅，銅礦股逆勢大漲。台股則以全年漲 34% 封關。元旦連假期間美台股市休市，今天沒有重大數據。",
+ "stories": [
+  {
+   "headline": "白宮傳考慮再襲伊朗，布蘭特油價單日漲 7%、美債 10 年期殖利率升到 5.2%",
+   "paragraphs": [
+    "CNBC 報導，12 月 31 日布蘭特原油近月期貨漲 7%，收每桶 90.33 美元，全年漲 48%，是 5 年來最大年度漲幅。美國 10 年期公債殖利率升逾 14 個基點到 5.20%，是 2000 年以來首次以高於 5.1% 結束一年；2 年期升到約 4.98%。"
+   ],
+   "why": [
+    "CNBC 與路透都把起因指向《紐約時報》週三晚間的報導：引述美、以官員，說川普政府正認真考慮重啟對伊朗的大規模空襲，背景是結束這場 10 個月戰爭的外交談判陷入僵局，伊朗又持續攻擊荷莫茲海峽船隻。報導說川普尚未做最後決定。路透指出，油價漲逾 5% 是推升殖利率的主因。"
+   ],
+   "impact": [
+    "路透報導，依 CME FedWatch，交易員認為 1 月升息機率約 85%，一個月前約 60%；10 年期殖利率全年上升約 100 個基點，是 2022 年以來最大。NBC 引述《紐約時報》，財政部長等官員擔心新攻擊招致伊朗報復、再度推高能源價格。"
+   ],
+   "mechanism": "地緣衝突推高油價時，一般而言會先反映在能源價格與通膨補償上；若市場認為央行因此維持緊縮，短端殖利率通常跟著政策路徑走，長端則同時受通膨補償與期限溢酬影響，再傳到房貸、企業借款成本與匯率。",
+   "sources": [
+    {
+     "title": "10-year Treasury yield jumps to 5.2% to end 2026 as oil rallies on Iran report",
+     "outlet": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/31/treasury-yields-iran-war.html"
+    },
+    {
+     "title": "Oil prices post biggest annual gain in 5 years as Trump weighs renewed Iran strikes",
+     "outlet": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html"
+    },
+    {
+     "title": "Yields jump after report says US is weighing new Iran strikes",
+     "outlet": "路透（Zawya）",
+     "url": "https://www.zawya.com/en/capital-markets/yields-jump-after-report-says-us-is-weighing-new-iran-strikes-3390485"
+    }
+   ]
+  },
+  {
+   "headline": "美股 2026 年以連四黑收尾，標普 500 全年漲約 6%",
+   "paragraphs": [
+    "CNBC 報導，12 月 31 日道瓊跌 0.88% 收 49,520.78 點，標普 500 跌 0.90% 收 7,265.61 點，那斯達克跌 0.96% 收 24,493.17 點，三大指數連四黑。美聯社統計，全年標普 500 漲 6.1%、那斯達克漲 5.4%、道瓊漲 3%，當天約 88% 的標普成分股收黑。"
+   ],
+   "why": [
+    "新華社報導，油價因可能再襲伊朗的消息大漲，推升公債殖利率，也強化了聯準會將進一步升息的看法，壓低股市。CNBC 提到，週三公布的聯準會 12 月會議紀要，已讓投資人確認 2027 年還會有更多升息。NBC 則指出，川普週三晚間突然宣布新關稅，凸顯總統政策難以預料對市場的風險。"
+   ],
+   "impact": [
+    "NBC 報導，標普 500 以連續 4 個月下跌結束這一年，是 1941 年以來首見。美股 1 月 1 日休市，1 月 4 日重新開盤；TYMtrades 整理的行事曆列出 1 月 8 日公布 12 月就業報告、聯準會 1 月 26 至 27 日開會。"
+   ],
+   "mechanism": "",
+   "sources": [
+    {
+     "title": "Stocks end 2026 on 4-day losing streak, cutting S&P 500's gain for the year to 6%",
+     "outlet": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/30/stock-market-today-live-updates.html"
+    },
+    {
+     "title": "Markets slide, oil prices soar and Treasury yields tick higher to close out a turbulent 2026",
+     "outlet": "美聯社（匹茲堡郵報）",
+     "url": "https://www.post-gazette.com/business/economy/stock-markets-today-december-31-2026-EBZMASGR7TWEXHQMARFKVTYICE/"
+    },
+    {
+     "title": "S&P stock index ends year on four-month losing streak for first time since 1941",
+     "outlet": "NBC News",
+     "url": "https://www.nbcnews.com/business/markets/trump-copper-tariffs-oil-iran-markets-rcna617217"
+    }
+   ]
+  },
+  {
+   "headline": "美國精煉銅 15% 關稅元旦上路，2028 年再升到 30%",
+   "paragraphs": [
+    "川普 12 月 30 日簽署公告，對精煉銅與銅合金進口課 15% 關稅，1 月 1 日生效，2028 年起改為 30%。標普全球指出，範圍涵蓋陰極銅、精煉銅線等；2025 年美國進口的適用產品約 166.4 億美元，其中來自智利約 89.1 億美元。"
+   ],
+   "why": [
+    "StockAnalysis 報導，川普 2025 年 7 月先對半成品銅課 50% 關稅、豁免精煉銅，並要求商務部提交精煉銅市場評估；商務部長盧特尼克早已主張 15%、30% 兩階段。Latin Times 報導，白宮把這項措施定位為安全保障。"
+   ],
+   "impact": [
+    "StockAnalysis 報導，自由港麥克莫蘭（自稱生產美國約 70% 的精煉銅）與南方銅業在盤後大漲，自由港一度漲 14.9%；報導也說關稅有利美國生產商，但會墊高大量用銅的製造商成本。智利佔美國精煉銅進口的比重，StockAnalysis 引美國地質調查局寫 68%（2021 至 2024 年），Latin Times 寫 46%；智利外交部表示關稅並非針對智利。"
+   ],
+   "mechanism": "進口關稅通常會拉開課稅國內外的價差：國內生產者的售價空間變大，下游用料廠商成本上升，出口國面臨需求轉向或價格讓步；關稅生效前，貿易商也常提前進口囤貨。",
+   "sources": [
+    {
+     "title": "FACTBOX: US 2027 refined copper tariffs set to impact billions in trade",
+     "outlet": "標普全球",
+     "url": "https://www.spglobal.com/energy/en/news-research/latest-news/metals/123126-factbox-us-2027-refined-copper-tariffs-set-to-impact-billions-in-trade"
+    },
+    {
+     "title": "Freeport, other copper stocks jump overnight as Trump sets 15% tariff",
+     "outlet": "StockAnalysis",
+     "url": "https://stockanalysis.com/news/us-tariff-refined-copper-imports/"
+    },
+    {
+     "title": "Chile faces higher costs as the U.S. targets refined copper with tariffs of up to 30%",
+     "outlet": "Latin Times",
+     "url": "https://www.latintimes.com/us-refined-copper-tariff-chile-2027-603774"
+    }
+   ]
+  },
+  {
+   "headline": "台股封關跌 240 點，2026 全年漲 34% 居亞洲之冠，外資全年賣超創紀錄",
+   "paragraphs": [
+    "台股 12 月 31 日封關，加權指數跌 240.64 點（0.62%）收 38,835.27 點。中國時報引金管會統計，台股全年漲 34.08%，領先韓國的 22.87%、日本的 21.30%；全年漲 9,871 點，工商時報列為史上最大年度漲點，同時寫下外資史上最大年度賣超。"
+   ],
+   "why": [
+    "工商時報報導，封關日受美股收黑拖累，早盤一度重挫逾 500 點，之後櫃買指數率先翻紅、大盤跌幅收斂；外資當天賣超 214.71 億元。風傳媒指出，美股半導體賣壓與美債殖利率走升，讓台股新年開盤承壓。"
+   ],
+   "impact": [
+    "工商時報引述分析師鍾國忠，認為週 KD 自低檔翻揚，外資歸隊、CES 與元月行情有助反彈。經濟日報整理的本土法人看法是行情「倒吃甘蔗」，高峰可能在第 4 季，理由包括 AI 雜音淡化與他們認為聯準會下半年轉鴿。"
+   ],
+   "mechanism": "",
+   "sources": [
+    {
+     "title": "台股封關締造九大紀錄 全年爆兆元天量、外資史上賣最大 專家喊明年反彈行情可期待",
+     "outlet": "工商時報",
+     "url": "https://www.ctee.com.tw/news/20261231701488-430201"
+    },
+    {
+     "title": "封關日亞股最弱又怎樣？台股2026年狂飆34％傲視亞洲",
+     "outlet": "中國時報",
+     "url": "https://www.chinatimes.com/realtimenews/20261231004460-260410"
+    },
+    {
+     "title": "1月1日 五件財經大事搶先看",
+     "outlet": "經濟日報",
+     "url": "https://money.udn.com/money/story/5607/9974273"
+    }
+   ]
+  }
+ ],
+ "sections": {
+  "us": {
+   "heading": "最近一個交易日的美國市場（12/31 週四）",
+   "paragraphs": [
+    "美股最近一次收盤是 12 月 31 日（週四），1 月 1 日元旦休市。道瓊收 49,520.78 點，近一月跌 2.8%、近一年漲 2.4%；那斯達克收 24,493.17 點，近一月跌 1.2%、近一年漲 5.4%。VIX 為 16.82，在常態區間。",
+    "本站序列的 10 年期殖利率讀數為 5.06%，還沒反映 12 月 31 日的急升；10 年實質 2.90%，10 減 2 年利差 0.23 個百分點。WTI 每桶 80.90 美元、布蘭特 88.09 美元，同樣未含封關日漲勢；銅每噸 13,108.56 美元，近一月跌 9.6%；黃金每盎司 3,577.17 美元。"
+   ]
+  },
+  "markets": {
+   "heading": "台股美股",
+   "paragraphs": [
+    "台股 12 月 31 日加權指數跌 240.64 點收 38,835.27 點，櫃買指數漲 2.26 點收 302.22 點。台積電跌 25 元收 2,150 元，鴻海跌 1 元，廣達跌 1.9%；聯發科漲 20 元收 3,740 元，台達電漲 2.3%。",
+    "美股大型科技股同日全面收低：輝達跌 1.3% 收 134.85 美元，微軟跌 1.1%，蘋果跌 0.8%，亞馬遜跌 0.7%，Alphabet 與 Meta 各跌 0.3%。"
+   ]
+  },
+  "watch": {
+   "heading": "今天要看什麼",
+   "paragraphs": [
+    "今天美台都沒有重大數據或政策決議，兩地股市 1 月 4 日重新開盤。聯準會下次會議在 1/27，期貨報價停在 12/24，不引用。模型預估（克里夫蘭聯準銀行 Inflation Nowcasting，12 月 31 日估計）：下一次 CPI 年增 3.39%，核心 CPI 年增 2.93%、月增 0.24%，核心 PCE 年增 3.38%。模型預估（亞特蘭大聯準銀行 GDPNow）2026 年 Q4 年化季增 0.8%。"
+   ]
+  },
+  "verdict": {
+   "heading": "本站判定",
+   "paragraphs": [
+    "本站判定與上一份存檔相同：九宮格「通膨未解」（就業 中 × 通膨 高），政策重心通膨優先，傾向偏升息（score 5）。訊號 11 條，偏升息 5、偏降息 4、中性 2，沒有增減。關鍵讀數持平：核心 PCE 3.41%、核心 CPI 2.89%、失業率 4.00%、10 年期 5.06%。",
+    "台灣讀數也與上一份相同：國發會景氣對策信號 39 分紅燈、連續 12 個月，外銷訂單動向指數 48.3。本站沒有替台灣訂情境規則。"
+   ]
+  }
+ },
+ "session": {
+  "us_date": "2026-12-31",
+  "overnight": false
+ },
+ "checks": {
+  "numbers": 69,
+  "sources": 12,
+  "searches": 6
+ },
+ "usage": {
+  "requests": 1,
+  "input_tokens": 28,
+  "output_tokens": 19046,
+  "cache_creation_input_tokens": 55437,
+  "cache_read_input_tokens": 371366,
+  "web_search_requests": 6,
+  "attempts": 1,
+  "cost_usd": 0.7925
+ }
+}
